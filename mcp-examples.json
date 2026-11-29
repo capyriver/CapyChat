@@ -1,5 +1,6 @@
 {
   "mcpServers": {
+    "capybrowser": {"command": "capybrowser"},
     "GitHub-readonly-example": {
       "type": "http",
       "url": "https://api.githubcopilot.com/mcp/x/all/readonly",
@@ -10,7 +11,7 @@
     "My-memory-example": {
       "command": "npx",
       "args": ["-y", "@modelcontextprotocol/server-memory@2.0.1"],
-      "env": {"MEMORY_FILE_PATH": "${NORA_MEMORY_PATH}"}
+      "env": {"MEMORY_FILE_PATH": "${CAPYCHAT_MEMORY_PATH}"}
     }
   }
 }

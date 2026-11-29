@@ -16,3 +16,4 @@
 *.suo
 tools/preview.html
 release/
+**/capyriver-core-4b/base/

@@ -17,8 +17,8 @@ class NoraV3Tests(unittest.TestCase):
         spec.loader.exec_module(module)
         with tempfile.TemporaryDirectory() as folder:
             p=Path(folder)
-            (p/'adapter_config.json').write_bytes((ROOT/'nora-v3'/'adapter_config.json').read_bytes())
-            (p/'adapter_model.safetensors').write_bytes((ROOT/'nora-v3'/'adapter_model.safetensors').read_bytes())
+            (p/'adapter_config.json').write_bytes((ROOT/'capyriver-core-4b'/'adapter_config.json').read_bytes())
+            (p/'adapter_model.safetensors').write_bytes((ROOT/'capyriver-core-4b'/'adapter_model.safetensors').read_bytes())
             module.verify_adapter(p)
             (p/'adapter_model.safetensors').write_bytes(b'incorrect')
             with self.assertRaises(ValueError): module.verify_adapter(p)
