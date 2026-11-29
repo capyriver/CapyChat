@@ -26,11 +26,11 @@ partial class MainWindow {
   foreach(var name in new[]{"adapter_config.json","adapter_model.safetensors"}){
    var destination=Path.Combine(NoraV3Adapter,name);
    using var source=Assembly.GetExecutingAssembly().GetManifestResourceStream("LocalChat.nora-v3."+name)
-    ??throw new Exception("Не найден ресурс оригинальной NORA v3: "+name);
+    ??throw new Exception("Не найден ресурс оригинальной CapyChat AI v3: "+name);
    // A malformed existing adapter is NOT silently overwritten; verify and stop.
    if(File.Exists(destination)){
     if(name=="adapter_model.safetensors"&&FileHash(destination)!=NoraV3Sha256)
-     throw new Exception("Адаптер NORA v3 был изменён. Убери повреждённый файл вручную (резервную копию сохрани), затем повтори установку.");
+     throw new Exception("Адаптер CapyChat AI v3 был изменён. Убери повреждённый файл вручную (резервную копию сохрани), затем повтори установку.");
     continue;
    }
    var temporary=destination+".tmp";
@@ -38,22 +38,22 @@ partial class MainWindow {
    finally{if(File.Exists(temporary))File.Delete(temporary);}
   }
   if(FileHash(Path.Combine(NoraV3Adapter,"adapter_model.safetensors"))!=NoraV3Sha256)
-   throw new Exception("Не совпал SHA256 встроенного адаптера NORA v3");
+   throw new Exception("Не совпал SHA256 встроенного адаптера CapyChat AI v3");
   File.WriteAllText(NoraV3Script,Resource("nora_v3_backend.py"),new UTF8Encoding(false));
  }
  async Task ChooseNoraV3(){
   RequireIdle();if(importing)throw new Exception("Дождись импорта репозитория.");
   if(!NoraV3Ready()){
    if(!await ConfirmAsync("CapyRiver Core 4B · установка",
-      "Подключить ОРИГИНАЛЬНУ NORA AI v3 (Qwen3.5-4B + проверенный LoRA)?\n\n"
+      "Подключить ОРИГИНАЛЬНУ CapyChat AI v3 (Qwen3.5-4B + проверенный LoRA)?\n\n"
      +"Базовая модель: около 9,4 ГБ (Hugging Face); дополнительно Python/CUDA-библиотеки — несколько ГБ. "
      +"Понадобятся интернет и много свободного места на диске. Видеопамять 8 ГБ — режим NF4 4-bit. "
      +"Скорость и запуск на твоём ноутбуке пока не проверены.\n\n"
-     +"Модель будет скачана в %LOCALAPPDATA%\\NORA\\nora-v3; исходный адаптер встроен в приложение. "
+     +"Модель будет скачана в %LOCALAPPDATA%\\CapyChat AI\\nora-v3; исходный адаптер встроен в приложение. "
      +"Чаты и старые модели сохранятся. Продолжить?"))return;
    string python=settings.Python;
    if(!File.Exists(python)){
-    using var picker=new OpenFileDialog{Filter="Python|python.exe",Title="Выбери Python 3.10–3.13 x64 (не pythonw.exe)"};
+    using var picker=new OpenFileDialog{Filter="Python|python.exe",Title=Loc.T("Выбери Python 3.10–3.13 x64 (не pythonw.exe)")};
     if(picker.ShowDialog(this)!=DialogResult.OK)return;
     python=picker.FileName;
    }
@@ -63,7 +63,7 @@ partial class MainWindow {
    try{
     PrepareNoraV3Assets();
     if(!File.Exists(NoraV3Python)){
-     Post("setupProgress","Создаю отдельную среду Python для NORA v3...");
+     Post("setupProgress","Создаю отдельную среду Python для CapyChat AI v3...");
      await PeftProcess(python,new(){"-m","venv",Path.Combine(root,"nora-v3-runtime")},token);
     }
     await PeftProcess(NoraV3Python,new(){"-m","pip","install","--no-input","--disable-pip-version-check","--only-binary=:all:","--index-url","https://download.pytorch.org/whl/cu128","torch==2.8.0"},token);
@@ -72,12 +72,12 @@ partial class MainWindow {
     // Only this explicit, user-approved process can access Hugging Face.
     await PeftProcess(NoraV3Python,new(){"-u",NoraV3Script,NoraV3Home,"prepare"},token,true);
     token.ThrowIfCancellationRequested();
-    if(!NoraV3Ready())throw new Exception("Файлы NORA v3 неполные. Установку можно повторить.");
+    if(!NoraV3Ready())throw new Exception("Файлы CapyChat AI v3 неполные. Установку можно повторить.");
     SelectNoraV3();committed=true;
-    Post("status","NORA v3 установлена. Первая генерация загрузит модель в VRAM.");
-    Post("toast","NORA v3 4B подключена. Инференс пока не проверен на твоём GPU.");
+    Post("status","CapyChat AI v3 установлена. Первая генерация загрузит модель в VRAM.");
+    Post("toast","CapyChat AI v3 4B подключена. Инференс пока не проверен на твоём GPU.");
    }catch(OperationCanceledException){Post("status","Установка остановлена. Прежняя модель и чаты сохранены.");}
-    catch(Exception ex){Post("toast","NORA v3: "+ex.Message);Post("status","Ошибка установки NORA v3 · прежняя модель сохранена");}
+    catch(Exception ex){Post("toast","CapyChat AI v3: "+ex.Message);Post("status","Ошибка установки CapyChat AI v3 · прежняя модель сохранена");}
    finally{
     if(!committed){settings=previous;try{SaveSettings();}catch{}}
     settingUp=false;setupCancel.Dispose();setupCancel=null;
@@ -91,7 +91,7 @@ partial class MainWindow {
   SaveSettings();State();Post("catalogChanged");Post("toast","Выбрана оригинальная CapyRiver Core 4B · NF4 / CUDA");
  }
  async Task<string> NoraV3Reply(List<ChatMessage> messages,Action<string> chunk,CancellationToken token,int? maximum,bool fit){
-  if(!NoraV3Ready())throw new Exception("NORA v3 не установлена. Открой «Модели → CapyRiver Core 4B».");
+  if(!NoraV3Ready())throw new Exception("CapyChat AI v3 не установлена. Открой «Модели → CapyRiver Core 4B».");
   string key="nora-v3|"+NoraV3Python;
   if(air is not{HasExited:false}||airKey!=key){
    StopAir();PrepareNoraV3Assets();
@@ -104,7 +104,7 @@ partial class MainWindow {
   await process.StandardInput.WriteLineAsync(request.AsMemory(),token);await process.StandardInput.FlushAsync(token);
   while(true){
    string? line=await process.StandardOutput.ReadLineAsync(token);
-   if(line==null)throw new Exception("NORA v3 завершилась. "+(airErrors==null?"":await airErrors));
+   if(line==null)throw new Exception("CapyChat AI v3 завершилась. "+(airErrors==null?"":await airErrors));
    JsonDocument doc;try{doc=JsonDocument.Parse(line);}catch(JsonException){continue;}
    using(doc){var r=doc.RootElement;string type=r.GetProperty("type").GetString()??"",text=r.GetProperty("text").GetString()??"";
     if(type=="token")chunk(text);
@@ -114,7 +114,7 @@ partial class MainWindow {
      if(r.TryGetProperty("limit_reached",out var limit)&&limit.GetBoolean()){
       var last=current.Messages.LastOrDefault(m=>m.Role=="assistant");if(last!=null)last.LimitReached=true;
      }
-     if(text.Length==0)throw new Exception("NORA v3 не вернула текст");
+     if(text.Length==0)throw new Exception("CapyChat AI v3 не вернула текст");
      return text;
     }
    }

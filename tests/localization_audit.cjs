@@ -29,7 +29,7 @@ check(sourceKeys.every(key => !/[\u0400-\u04ff]/u.test(english[key])), 'No Engli
 check(sourceKeys.every(key => !/[\u0400-\u04ff]/u.test(chinese[key])), 'No Chinese translation value contains Cyrillic text.');
 
 function tokens(text) {
-  return text.match(/%[A-Z][A-Z0-9_]*%|\{\d+\}|https?:\/\/[^\s，。；：！？"'<>]+|\*\.[a-z0-9]+|\b(?:NORA|NVIDIA|CUDA|GGUF|JSON|MCPs?|OAuth|PEFT|LoRA|Qwen[0-9.\-A-Za-z]*|AirLLM|FFmpeg|Node\.js|SHA-?256)\b/giu) ?? [];
+  return text.match(/%[A-Z][A-Z0-9_]*%|\{\d+\}|https?:\/\/[^\s，。；：！？"'<>]+|\*\.[a-z0-9]+|\b(?:CapyChat AI|NVIDIA|CUDA|GGUF|JSON|MCPs?|OAuth|PEFT|LoRA|Qwen[0-9.\-A-Za-z]*|AirLLM|FFmpeg|Node\.js|SHA-?256)\b/giu) ?? [];
 }
 for (const [locale, table] of [['en', english], ['zh-CN', chinese]]) {
   for (const key of sourceKeys) {

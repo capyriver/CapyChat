@@ -1,4 +1,4 @@
-"""NORA AI v3 adapter provenance and new desktop wiring regression tests."""
+"""CapyChat AI v3 adapter provenance and new desktop wiring regression tests."""
 import importlib.util
 import json
 from pathlib import Path

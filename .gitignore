@@ -14,3 +14,5 @@
 .env.*
 *.user
 *.suo
+tools/preview.html
+release/

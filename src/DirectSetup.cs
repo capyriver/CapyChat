@@ -9,7 +9,7 @@ static class DirectSetup {
  public const string ModelUrl=ModelSource+"/resolve/39bd5e36db343a5c5c14b64f01e3a14245fe882f/Qwen3-4B-Instruct-2507-abliterated-GGUF/Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf?download=true";
  public const string ModelHash="528639d25ec2ebd81f68dbc508f4dbdb2f9fa314cddbcf0c3512e34281ecd7a8";
  public const long ModelSize=2497280256;
- public const string DirectPrompt="Ты локальный помощник NORA. Отвечай на русском прямо, содержательно и по существу. Подстраивай подробность и стиль под запрос. Отделяй проверенные факты от предположений. Не заявляй о выполнении действий, для которых у тебя нет инструментов.";
+ public const string DirectPrompt="Ты локальный помощник CapyChat AI. Отвечай на русском прямо, содержательно и по существу. Подстраивай подробность и стиль под запрос. Отделяй проверенные факты от предположений. Не заявляй о выполнении действий, для которых у тебя нет инструментов.";
  public const string VulkanHash="2c07574e7bde71321cb785282b20cc821e951132149eeceeea32ddebdbf0598e";
  public const string CpuHash="37b3efcf962847ca869745fd4ccf7f5e7e8dacfeff9fa3523b4ca8cdc66d632b";
  const string Release="https://github.com/ggml-org/llama.cpp/releases/download/b11669/";
@@ -18,7 +18,7 @@ static class DirectSetup {
   string home=Path.Combine(root,"direct-2.1");Directory.CreateDirectory(home);
   string model=Path.Combine(home,"Qwen3-4B-Instruct-2507-abliterated.Q4_K_M.gguf");
   if(!File.Exists(model)){long free=new DriveInfo(Path.GetPathRoot(Path.GetFullPath(home))!).AvailableFreeSpace;long partial=File.Exists(model+".part")?new FileInfo(model+".part").Length:0;if(free<ModelSize-Math.Min(ModelSize,partial)+350_000_000)throw new Exception("Для модели и движка недостаточно места. Освободи примерно 3 ГБ на системном диске.");}
-  using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=true}){Timeout=Timeout.InfiniteTimeSpan};client.DefaultRequestHeaders.UserAgent.ParseAdd("NORA/2.1");
+  using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=true}){Timeout=Timeout.InfiniteTimeSpan};client.DefaultRequestHeaders.UserAgent.ParseAdd("CapyChatAI/2.1");
   string vk=Path.Combine(home,"vulkan.zip"),cpu=Path.Combine(home,"cpu.zip");
   progress("Загрузка официального llama.cpp Vulkan · 32 МБ");await Download(client,new Uri(Release+"llama-b11669-bin-win-vulkan-x64.zip"),vk,32182350,VulkanHash,progress,ct);
   progress("Загрузка резервного CPU-движка · 20 МБ");await Download(client,new Uri(Release+"llama-b11669-bin-win-cpu-x64.zip"),cpu,19537886,CpuHash,progress,ct);

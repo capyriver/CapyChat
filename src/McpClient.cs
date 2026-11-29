@@ -28,7 +28,7 @@ sealed class McpClient:IDisposable {
   }catch(OperationCanceledException)when(!ct.IsCancellationRequested){Dispose();throw new TimeoutException("MCP не ответил за "+timeoutSeconds+" секунд. Подключи сервер заново.");}catch{Dispose();throw;}finally{gate.Release();}
  }
  public async Task Initialize(CancellationToken ct){
-  var init=await Request("initialize",new{protocolVersion="2025-06-18",capabilities=new{},clientInfo=new{name="NORA",version="3.18.0"}},ct,300);
+  var init=await Request("initialize",new{protocolVersion="2025-06-18",capabilities=new{},clientInfo=new{name="CapyChat AI",version="3.18.0"}},ct,300);
   if(!init.TryGetProperty("protocolVersion",out var v)||!new[]{"2024-11-05","2025-03-26","2025-06-18","2025-11-25"}.Contains(v.GetString()))throw new Exception("Несовместимая версия протокола MCP");
   await Send(new{jsonrpc="2.0",method="notifications/initialized"},ct);
   string? cursor=null;var cursors=new HashSet<string>();

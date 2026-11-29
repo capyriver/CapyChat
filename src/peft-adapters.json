@@ -1,6 +1,6 @@
 {
   "enabled": true,
-  "reason": "NORA 3.10: separate PEFT runtime, one adapter at a time; download and verify before selection.",
+  "reason": "CapyChat AI 3.10: separate PEFT runtime, one adapter at a time; download and verify before selection.",
   "models": [
     {
       "id": "stratplans/x3d-qwen2.5-coder-7b-lora",

@@ -29,7 +29,7 @@ partial class MainWindow {
  public void PutCheckpoint(AgentTask task)=>Disk.Save(AgentTaskPath(current.Id),task);
  public async Task<Message> Run(string question,CancellationToken token=default){
   toolActions=0;activeAgentTask=null;var response=new Message{Role="assistant",State="streaming"};current.Messages.Add(new(){Role="user",Text=question});current.Messages.Add(response);
-  var messages=new List<ChatMessage>{new("system","You are NORA. Answer latest request."),new("user",question)};
+  var messages=new List<ChatMessage>{new("system","You are CapyChat AI. Answer latest request."),new("user",question)};
   try{response.Text=await ToolReply(messages,response,_=>{},token);response.State="complete";}
   finally{if(activeAgentTask is {Status:"running"}){activeAgentTask.Status="paused";response.TaskPending=true;SaveAgentTask();}SaveCurrent();}return response;
  }

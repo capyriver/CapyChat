@@ -21,7 +21,7 @@ partial class MainWindow {
  }
  async Task SetupPeft(){
   RequireIdle();string python=settings.Python;
-  if(!File.Exists(python)){using var picker=new OpenFileDialog{Filter="Python|python.exe",Title="Выбери Python 3.10–3.13 x64 (не pythonw.exe)"};if(picker.ShowDialog(this)!=DialogResult.OK)return;python=picker.FileName;}
+  if(!File.Exists(python)){using var picker=new OpenFileDialog{Filter="Python|python.exe",Title=Loc.T("Выбери Python 3.10–3.13 x64 (не pythonw.exe)")};if(picker.ShowDialog(this)!=DialogResult.OK)return;python=picker.FileName;}
   await PeftJob(async(folder,token)=>{
    Post("setupProgress","Создаю отдельную среду. Веса и AirLLM не меняются. Загружаются официальные Python-пакеты…");
    await PeftProcess(python,new(){"-m","venv",Path.Combine(root,"peft-runtime")},token);

@@ -2,9 +2,9 @@ import ast,asyncio,base64,copy,json,pathlib,shutil
 from playwright.async_api import async_playwright
 ROOT=pathlib.Path(__file__).resolve().parent.parent;OUT=ROOT/'out';checks=[]
 tree=ast.parse((ROOT/'tests/ui_test.py').read_text());fixture=eval(compile(ast.Expression(next(n.value for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='fixture' for t in n.targets))),'<local-test-fixture>','eval'),{'__builtins__':{}})
-fixture['settings'].update(mode=2,fastQwenMode=True,accessMode=1,toolMode=True,screenAllowed=False,outputFolder='E:\\NORA-файлы')
+fixture['settings'].update(mode=2,fastQwenMode=True,accessMode=1,toolMode=True,screenAllowed=False,outputFolder='E:\\CapyChat-AI-файлы')
 fixture['current']['title']='Архив проекта';fixture['sessions'][0]['title']='Архив проекта';fixture['current']['messages'][0]['text']='Собери код в ZIP и покажи, что было сделано.'
-m=fixture['current']['messages'][1];m.update(text='Архив с ответом и кодом подготовлен. Его можно сохранить или скопировать в выбранную папку.',startedAt='2026-01-01T12:00:00Z',elapsedSeconds=11,work=[{'at':'2026-01-01T12:00:00Z','text':'Запрос принят · подготовка контекста'},{'at':'2026-01-01T12:00:03Z','text':'Создан ZIP с ответом и кодом'},{'at':'2026-01-01T12:00:11Z','text':'Готово · переписка сохранена на этом ПК'}],artifacts=[{'id':'d'*32,'name':'NORA-проект.zip','bytes':18432,'kind':'zip','relativePath':'demo/project.zip'}])
+m=fixture['current']['messages'][1];m.update(text='Архив с ответом и кодом подготовлен. Его можно сохранить или скопировать в выбранную папку.',startedAt='2026-01-01T12:00:00Z',elapsedSeconds=11,work=[{'at':'2026-01-01T12:00:00Z','text':'Запрос принят · подготовка контекста'},{'at':'2026-01-01T12:00:03Z','text':'Создан ZIP с ответом и кодом'},{'at':'2026-01-01T12:00:11Z','text':'Готово · переписка сохранена на этом ПК'}],artifacts=[{'id':'d'*32,'name':'CapyChat-AI-проект.zip','bytes':18432,'kind':'zip','relativePath':'demo/project.zip'}])
 async def run():
  async with async_playwright() as p:
   browser=await p.chromium.launch(executable_path=shutil.which('chromium'),headless=True,args=['--no-sandbox']);page=await browser.new_page(viewport={'width':1440,'height':940});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))

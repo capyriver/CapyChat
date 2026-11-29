@@ -1,4 +1,4 @@
-"""NORA PEFT worker. Only pinned data files; never import code from model repos."""
+"""CapyChat AI PEFT worker. Only pinned data files; never import code from model repos."""
 import hashlib
 import json
 import os
@@ -91,7 +91,7 @@ def download_record(record, home, base=False):
     allowed = {f['name'] for f in record['files']} | {'verified.json'}
     allowed |= {f['name'] + '.part' for f in record['files']}
     if any(p.name not in allowed for p in home.iterdir()):
-        raise ValueError('Unexpected files in cache; use a clean NORA cache')
+        raise ValueError('Unexpected files in cache; use a clean CapyChat AI cache')
     for f in record['files']:
         path = safe_file(home, f['name'])
         if verified(path, f):
@@ -108,7 +108,7 @@ def download_record(record, home, base=False):
             try:
                 offset = part.stat().st_size if part.exists() else 0
                 if offset < f['bytes']:
-                    headers = {'User-Agent': 'NORA/3.10', 'Accept-Encoding': 'identity'}
+                    headers = {'User-Agent': 'CapyChatAI/3.10', 'Accept-Encoding': 'identity'}
                     if offset:
                         headers['Range'] = f'bytes={offset}-'
                     req = urllib.request.Request(f['url'], headers=headers)

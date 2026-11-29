@@ -12,7 +12,7 @@ static class CudaRuntime {
  public static async Task<string> Install(string root,Action<string> progress,CancellationToken ct){
   ModelCatalog.SafeHome(root,Spec);if(Ready(root))return Server(root);string home=Home(root);Directory.CreateDirectory(home);
   long free=new DriveInfo(Path.GetPathRoot(Path.GetFullPath(home))!).AvailableFreeSpace;if(free<2_000_000_000)throw new IOException("Для CUDA-движка нужно ещё около 2 ГБ свободного места. Можно использовать Vulkan.");
-  using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=true}){Timeout=Timeout.InfiniteTimeSpan};client.DefaultRequestHeaders.UserAgent.ParseAdd("NORA/3.3");
+  using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=true}){Timeout=Timeout.InfiniteTimeSpan};client.DefaultRequestHeaders.UserAgent.ParseAdd("CapyChatAI/3.3");
   progress("NVIDIA CUDA 12.4 · общий движок для всех моделей · 658 МБ загрузки");
   string engine=Path.Combine(home,EngineFile),libraries=Path.Combine(home,LibrariesFile);
   await DirectSetup.Download(client,new Uri(Release+EngineFile),engine,EngineBytes,EngineHash,progress,ct);

@@ -7,7 +7,7 @@ program = (ROOT / "src" / "Program.cs").read_text(encoding="utf-8")
 assert not (ROOT / "src" / "StartupView.cs").exists(), "obsolete startup-view source must stay removed"
 assert "startupPanel" not in host + program and "InitStartupPanel" not in host + program
 assert "WatchStartup" not in host and "Подготавливаю интерфейс" not in host
-assert '"https://nora-ui.local/index.html"' in host
+assert '"https://capychat-ui.local/index.html"' in host
 assert "IsLocalUiAddress(e.Uri)" in host and "IsLocalUiAddress(e.Source)" in host
 assert "HostResourceAccessKind.DenyCors" in host
 assert "noraI18nOriginals" in (ROOT / "src" / "ui.html").read_text(encoding="utf-8")

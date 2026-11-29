@@ -7,7 +7,7 @@ static class FastQwenSetup {
  public static async Task<DirectSetup.Result> Install(string root,Action<string> progress,CancellationToken ct){
   string home=Path.Combine(root,"qwen-fast-2.3");Directory.CreateDirectory(home);string model=Path.Combine(home,"Qwen3-8B-Q4_K_M.gguf");
   if(!File.Exists(model)){long free=new DriveInfo(Path.GetPathRoot(Path.GetFullPath(home))!).AvailableFreeSpace;long partial=File.Exists(model+".part")?new FileInfo(model+".part").Length:0;if(free<ModelSize-Math.Min(ModelSize,partial)+350_000_000)throw new Exception("Для GGUF Qwen3-8B нужно около 6 ГБ свободного диска.");}
-  using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=true}){Timeout=Timeout.InfiniteTimeSpan};client.DefaultRequestHeaders.UserAgent.ParseAdd("NORA/2.3");string vk=Path.Combine(home,"vulkan.zip"),cpu=Path.Combine(home,"cpu.zip");
+  using var client=new HttpClient(new HttpClientHandler{AllowAutoRedirect=true}){Timeout=Timeout.InfiniteTimeSpan};client.DefaultRequestHeaders.UserAgent.ParseAdd("CapyChatAI/2.3");string vk=Path.Combine(home,"vulkan.zip"),cpu=Path.Combine(home,"cpu.zip");
   progress("Загрузка официального llama.cpp Vulkan · 32 МБ");await DirectSetup.Download(client,new Uri("https://github.com/ggml-org/llama.cpp/releases/download/b11669/llama-b11669-bin-win-vulkan-x64.zip"),vk,32182350,DirectSetup.VulkanHash,progress,ct);
   progress("Загрузка резервного CPU-движка · 20 МБ");await DirectSetup.Download(client,new Uri("https://github.com/ggml-org/llama.cpp/releases/download/b11669/llama-b11669-bin-win-cpu-x64.zip"),cpu,19537886,DirectSetup.CpuHash,progress,ct);
   string vkDir=Path.Combine(home,"runtime-vulkan"),cpuDir=Path.Combine(home,"runtime-cpu");DirectSetup.Extract(vk,vkDir);DirectSetup.Extract(cpu,cpuDir);

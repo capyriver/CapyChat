@@ -1,6 +1,6 @@
 namespace LocalChat;
 static class StartupLog {
- internal static string Path => System.IO.Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"NORA","logs","startup.log");
+ internal static string Path => System.IO.Path.Combine(AppPaths.Root,"logs","startup.log");
  static readonly object gate=new();
  internal static void Write(string stage,Exception error)=>Write(stage,error.GetType().Name+" (0x"+error.HResult.ToString("X8")+"): "+error.Message);
  internal static void Write(string stage,string detail=""){

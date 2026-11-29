@@ -3,8 +3,8 @@ from playwright.async_api import async_playwright
 R=pathlib.Path(__file__).resolve().parent.parent
 tr=ast.parse((R/'tests/ui_test.py').read_text());fixture=eval(compile(ast.Expression(next(n.value for n in tr.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='fixture' for t in n.targets))),'fixture','eval'),{'__builtins__':{}})
 fixture['settings'].update(mode=2,fastQwenMode=True,unifiedAgent=True,maxTokens=512,contextTokens=4096,responseMode=0,reasoning=False)
-fixture['activeModelName']='Qwen2.5 Coder 3B';fixture['unifiedProfileCount']=433;fixture['agents']=[{'id':'nora-agent','name':'НОРА Агент','description':'Все 429 специализаций объединены внутри'}]
-fixture['current']['title']='НОРА Агент';fixture['sessions'][0]['title']='НОРА Агент';fixture['current']['messages'][0]['text']='Включи НОРА Агент и проверь мой код.';fixture['current']['messages'][1]['text']='Один агент: реализация и самопроверка в одном ответе. Переключатель находится под сообщением и в правой панели.'
+fixture['activeModelName']='Qwen2.5 Coder 3B';fixture['unifiedProfileCount']=433;fixture['agents']=[{'id':'nora-agent','name':'CapyChat Агент','description':'Все 429 специализаций объединены внутри'}]
+fixture['current']['title']='CapyChat Агент';fixture['sessions'][0]['title']='CapyChat Агент';fixture['current']['messages'][0]['text']='Включи CapyChat Агент и проверь мой код.';fixture['current']['messages'][1]['text']='Один агент: реализация и самопроверка в одном ответе. Переключатель находится под сообщением и в правой панели.'
 checks=[]
 async def run():
  async with async_playwright() as p:
@@ -16,7 +16,7 @@ async def run():
    checks.append(n)
   await check(await page.locator('#agent-select').is_hidden(),'individual role selector removed from interface')
   await check(await page.locator('#agent-library-btn').is_hidden(),'429-role catalogue removed from interface')
-  await check(await page.locator('#nora-agent-toggle').get_attribute('aria-checked')=='true','NORA agent starts enabled')
+  await check(await page.locator('#nora-agent-toggle').get_attribute('aria-checked')=='true','CapyChat AI agent starts enabled')
   await page.locator('#nora-agent-toggle').click();await check(await page.evaluate('__sent.at(-1).action==="noraAgent"&&__sent.at(-1).data.enabled===false'),'off switch posts explicit disable')
   fixture['settings']['unifiedAgent']=False;fixture['current']['agentId']='team';await page.evaluate('(d)=>receive({type:"state",data:d})',fixture)
   await check(await page.locator('#nora-agent-toggle').get_attribute('aria-checked')=='false','off state shown even for old team chat')

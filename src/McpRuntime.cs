@@ -11,10 +11,10 @@ static class McpRuntime {
  }
  public static async Task CheckNode(bool windows,CancellationToken ct){
   var portable=BundledDirectory(windows);var info=new ProcessStartInfo(portable==null?"node":Path.Combine(portable,"node.exe")){UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};info.ArgumentList.Add("--version");
-  Process process;try{process=Process.Start(info)??throw new Exception();}catch{throw new McpRuntimeException("Node.js не найден. Распакуй ВЕСЬ архив NORA 3.11 вместе с папкой runtime рядом с EXE либо установи Node.js 24 LTS с nodejs.org и перезапусти NORA.");}
+  Process process;try{process=Process.Start(info)??throw new Exception();}catch{throw new McpRuntimeException("Node.js не найден. Распакуй ВЕСЬ архив CapyChat AI 3.11 вместе с папкой runtime рядом с EXE либо установи Node.js 24 LTS с nodejs.org и перезапусти CapyChat AI.");}
   using var p=process;using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(10));using var stop=timeout.Token.Register(()=>{try{if(!p.HasExited)p.Kill(true);}catch{}});
   var output=p.StandardOutput.ReadToEndAsync(timeout.Token);var error=p.StandardError.ReadToEndAsync(timeout.Token);await p.WaitForExitAsync(timeout.Token);string v=(await output).Trim();await error;
-  var m=Regex.Match(v,@"^v(\d+)\.");if(p.ExitCode!=0||!m.Success||!int.TryParse(m.Groups[1].Value,out int major)||major<24)throw new McpRuntimeException("Нужен Node.js 24+. Распакуй папку runtime из архива рядом с EXE либо обнови Node.js и перезапусти NORA.");
+  var m=Regex.Match(v,@"^v(\d+)\.");if(p.ExitCode!=0||!m.Success||!int.TryParse(m.Groups[1].Value,out int major)||major<24)throw new McpRuntimeException("Нужен Node.js 24+. Распакуй папку runtime из архива рядом с EXE либо обнови Node.js и перезапусти CapyChat AI.");
  }
  static string AuthPath(string root,string id){if(!Regex.IsMatch(id,@"^[a-z0-9-]{1,80}$"))throw new ArgumentException("Некорректный ID подключения");return Path.Combine(root,"mcp-auth",id);}
  static void NoLinks(string path){for(var p=new DirectoryInfo(path);p!=null;p=p.Parent)if(p.Exists&&(p.Attributes&FileAttributes.ReparsePoint)!=0)throw new IOException("OAuth-каталог не может находиться в папке-ссылке");}

@@ -1,7 +1,7 @@
 using System.Runtime.InteropServices;
 using System.Diagnostics;
 namespace LocalChat;
-// Own only NORA's child processes. Windows closes the job handle on app exit/crash.
+// Own only CapyChat AI's child processes. Windows closes the job handle on app exit/crash.
 sealed class ChildProcessJob:IDisposable {
  IntPtr handle;
  [StructLayout(LayoutKind.Sequential)]struct Basic {public long Time1,Time2;public uint Flags;public UIntPtr Working1,Working2;public uint Count;public UIntPtr Affinity;public uint Priority,Scheduling;}

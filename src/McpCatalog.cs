@@ -12,6 +12,7 @@ sealed class McpConfiguration {public string[] Enabled {get;set;}=Array.Empty<st
 static class McpCatalog {
  public const string Bridge="mcp-remote@0.15.2";
  public static readonly McpPreset[] All={
+  CapyBrowser.Preset,
   new("cloudflare","Cloudflare · API аккаунта","Workers, DNS, R2 и другие операции, доступные аккаунту. Подтверждение зависит от режима доступа. В режиме автодействий операции выполняются без запроса.","https://developers.cloudflare.com/agents/model-context-protocol/mcp-servers-for-cloudflare","","","OAuth в браузере; нужны права на аккаунт Cloudflare. Это управление аккаунтом, не только поиск документации.","https://mcp.cloudflare.com/mcp","oauth"),
   new("github","GitHub","Репозитории, файлы, issues, pull requests, Actions и другие доступные toolsets.","https://github.com/github/github-mcp-server","","","Личный GitHub PAT с нужными правами. По умолчанию сервер только для чтения; запись включается отдельно.","https://api.githubcopilot.com/mcp/x/all/readonly","bearer","GITHUB_PERSONAL_ACCESS_TOKEN"),
   new("notion","Notion","Страницы, базы и поиск в разрешённом рабочем пространстве.","https://developers.notion.com/guides/mcp/get-started-with-mcp","","","Вход в Notion и согласие на доступ в браузере на твоём ПК. Доступ зависит от workspace policy.","https://mcp.notion.com/mcp","oauth"),
@@ -27,7 +28,7 @@ static class McpCatalog {
   new("memory-bank","Memory Bank · память проектов","Постоянные файлы памяти по проектам: читать, записывать и обновлять заметки.","https://github.com/alioshr/memory-bank-mcp","@allpepper/memory-bank-mcp","0.2.2","Node.js 24+. Локальная папка memory-bank. Включается отдельно; запись — с подтверждением."),
   new("aim-memory","AIM · постоянный граф памяти","Сущности, факты и связи; отдельные хранилища и поиск без облачной LLM.","https://github.com/shaneholloman/mcp-knowledge-graph","mcp-knowledge-graph","1.3.2","Node.js 24+. Локальная папка aim-memory; не обучение весов. Включается отдельно."),
   new("filesystem","Файлы · рабочая папка","Чтение, поиск и запись в выбранной папке.","https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem","@modelcontextprotocol/server-filesystem","2.1.0","Node.js 24+. Выбери отдельную рабочую папку, не весь диск."),
-  new("playwright","Playwright · браузер","Навигация, формы, клики и тестирование в отдельном браузере.","https://github.com/microsoft/playwright-mcp","@playwright/mcp","0.0.83","Node.js 24+ и Google Chrome. Не управляет встроенным WebView NORA.")
+  new("playwright","Playwright · браузер","Навигация, формы, клики и тестирование в отдельном браузере.","https://github.com/microsoft/playwright-mcp","@playwright/mcp","0.0.83","Node.js 24+ и Google Chrome. Не управляет встроенным WebView CapyChat AI.")
  };
  public static McpPreset Find(string id)=>All.SingleOrDefault(p=>p.Id==id)??throw new Exception("Неизвестное MCP-подключение");
  public static Uri ValidateUrl(string text){
@@ -48,6 +49,7 @@ static class McpCatalog {
  public static ProcessStartInfo Start(McpPreset p,string root,string folder,bool windows)=>Start(p,root,folder,windows,null,"",false);
  public static ProcessStartInfo Start(McpPreset p,string root,string folder,bool windows,McpCustom? custom,string bearer,bool githubWrite){
   ProcessStartInfo info;
+  if(p.Id==CapyBrowser.Id&&custom==null)return CapyBrowser.Start(root);
   if(p.Url!=""){
    string url=p.Id=="github"&&githubWrite?"https://api.githubcopilot.com/mcp/x/all":p.Url;ValidateUrl(url);
    var args=new List<string>{"-y",Bridge,url,"--transport","http-first","--auth-timeout","240","--silent"};
@@ -70,7 +72,7 @@ static class McpCatalog {
   if(p.Id=="memory-bank"){string home=Path.Combine(root,"memory-bank");Directory.CreateDirectory(home);info.Environment["MEMORY_BANK_ROOT"]=home;}
   if(p.Id=="memory")info.Environment["MEMORY_FILE_PATH"]=Path.Combine(root,"mcp-memory.jsonl");return info;
  }
- public static string Expand(string value)=>Regex.Replace(value,@"\$\{([A-Za-z_][A-Za-z0-9_]*)\}",m=>Environment.GetEnvironmentVariable(m.Groups[1].Value)??throw new Exception("Не задана переменная окружения "+m.Groups[1].Value+". Задай её в Windows и перезапусти NORA; не вводи секрет в чат."));
+ public static string Expand(string value)=>Regex.Replace(value,@"\$\{([A-Za-z_][A-Za-z0-9_]*)\}",m=>Environment.GetEnvironmentVariable(m.Groups[1].Value)??throw new Exception("Не задана переменная окружения "+m.Groups[1].Value+". Задай её в Windows и перезапусти CapyChat AI; не вводи секрет в чат."));
  public static List<McpCustom> Import(string json){
   if(json.Length>300000)throw new Exception("Конфигурация больше 300 КБ");using var doc=JsonDocument.Parse(json);var root=doc.RootElement;
   if(root.TryGetProperty("mcpServers",out var servers)||root.TryGetProperty("servers",out servers))root=servers;

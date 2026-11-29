@@ -14,17 +14,17 @@ partial class MainWindow {
   if(attempt!=startupAttempt||closing||IsDisposed||startupFailed)return;
   startupFailed=true;startupReady=false;StartupLog.Write("UI startup failed",message);
   var language=settings.InterfaceLanguage;
-  var title=language switch{"en"=>"NORA — startup error","zh-CN"=>"NORA — 启动错误",_=>"NORA — ошибка запуска"};
-  var detail=language switch{"en"=>"NORA could not open its interface. Your chats and model files were not changed.","zh-CN"=>"NORA 无法打开界面。聊天记录和模型文件均未更改。",_=>"Не удалось открыть интерфейс NORA. Чаты и файлы моделей не изменены。"};
-  var logLabel=language switch{"en"=>"Log:","zh-CN"=>"日志：",_=>"Журнал:"};
-  MessageBox.Show(this,$"{detail}\n\n{message}\n\n{logLabel} {StartupLog.Path}",title,MessageBoxButtons.OK,MessageBoxIcon.Error);
+  var title=language switch{"en"=>"CapyChat AI — startup error","zh-CN"=>"CapyChat AI — 启动错误","kk"=>"CapyChat AI — іске қосу қатесі",_=>"CapyChat AI — ошибка запуска"};
+  var detail=language switch{"en"=>"CapyChat AI could not open its interface. Your chats and model files were not changed.","zh-CN"=>"CapyChat AI 无法打开界面。聊天记录和模型文件均未更改。","kk"=>"CapyChat AI интерфейсін ашу мүмкін болмады. Чаттар мен модель файлдары өзгерген жоқ.",_=>"Не удалось открыть интерфейс CapyChat AI. Чаты и файлы моделей не изменены."};
+  var logLabel=language switch{"en"=>"Log:","zh-CN"=>"日志：","kk"=>"Журнал:",_=>"Журнал:"};
+  LocBox.Show(this,$"{detail}\n\n{message}\n\n{logLabel} {StartupLog.Path}",title,MessageBoxButtons.OK,MessageBoxIcon.Error);
  }
  void CompleteStartup(){if(closing||IsDisposed||startupReady||startupFailed)return;startupReady=true;StartupLog.Write("UI ready");}
 
  static bool IsLocalUiAddress(string address){
   return Uri.TryCreate(address,UriKind.Absolute,out var uri)
    &&uri.Scheme==Uri.UriSchemeHttps
-   &&uri.Host.Equals("nora-ui.local",StringComparison.OrdinalIgnoreCase)
+   &&uri.Host.Equals("capychat-ui.local",StringComparison.OrdinalIgnoreCase)
    &&uri.AbsolutePath.Equals("/index.html",StringComparison.OrdinalIgnoreCase);
  }
 
@@ -42,7 +42,7 @@ partial class MainWindow {
    core.PermissionRequested+=(_,e)=>e.State=CoreWebView2PermissionState.Deny;
    core.NewWindowRequested+=(_,e)=>e.Handled=true;
    core.DownloadStarting+=(_,e)=>e.Cancel=true;
-   const string uiUrl="https://nora-ui.local/index.html";
+   const string uiUrl="https://capychat-ui.local/index.html";
    core.NavigationStarting+=(_,e)=>{
     StartupLog.Write("Navigation starting",e.Uri);
     if(!IsLocalUiAddress(e.Uri)){e.Cancel=true;StartupLog.Write("Blocked navigation",e.Uri);}
@@ -56,7 +56,7 @@ partial class MainWindow {
    };
 
    string uiFolder=Path.Combine(root,"ui-4.0");Directory.CreateDirectory(uiFolder);File.WriteAllText(Path.Combine(uiFolder,"index.html"),Resource("ui.html"),new UTF8Encoding(false));
-   core.SetVirtualHostNameToFolderMapping("nora-ui.local",uiFolder,CoreWebView2HostResourceAccessKind.DenyCors);
+   core.SetVirtualHostNameToFolderMapping("capychat-ui.local",uiFolder,CoreWebView2HostResourceAccessKind.DenyCors);
    StartupStage(attempt,"Opening bundled interface");core.Navigate(uiUrl);
   }catch(Exception e){if(attempt!=startupAttempt||closing||IsDisposed)return;StartupLog.Write("WebView initialization",e);FailStartup(attempt,(e is TimeoutException?"WebView2 did not respond in time.":e.Message)+"\nInstall Microsoft Edge WebView2 Runtime if it is missing: https://developer.microsoft.com/microsoft-edge/webview2/");}
  }

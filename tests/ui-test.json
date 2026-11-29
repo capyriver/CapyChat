@@ -1,7 +1,7 @@
 {
   "passed": 36,
   "checks": [
-    "NORA title",
+    "CapyChat AI title",
     "saved chats shown",
     "code block formatted",
     "repo shown",

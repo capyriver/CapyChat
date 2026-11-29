@@ -4,7 +4,7 @@ using System.Text.Json;
 int passed=0;void Check(bool value,string name){if(!value)throw new Exception(name);Console.WriteLine("PASS "+name);passed++;}
 void Reject(Action a,string name){try{a();}catch{Check(true,name);return;}throw new Exception("Not rejected: "+name);}
 JsonElement J(string s)=>JsonDocument.Parse(s).RootElement.Clone();
-var chat=new ChatSession{MemoryNote="Моё имя Вася; приложение NORA"};
+var chat=new ChatSession{MemoryNote="Моё имя Вася; приложение CapyChat AI"};
 for(int i=0;i<20;i++){chat.Messages.Add(new(){Role="user",Text=i==0?"Моя видеокарта RTX 3060, 12 ГБ":"вопрос номер "+i});chat.Messages.Add(new(){Role="assistant",Text="ответ "+i});}
 chat.Messages.Add(new(){Role="user",Text="текущий вопрос"});chat.Messages.Add(new(){Role="assistant",State="streaming"});
 Check(Disk.History(chat).Count==40,"only completed user/assistant pairs");Check(ChatMemory.Recall(chat,"Вспомни, какая видеокарта?").Contains("RTX 3060"),"old relevant message retrieved");Check(ChatMemory.Recall(chat,"Привет").Contains("Вася"),"pinned note always included");Check(!ChatMemory.Recall(new(),"Привет").Contains("Вася"),"no cross-chat memory leakage");Check(ChatMemory.Search(chat,"RTX").Contains("3060"),"history search finds early fact");

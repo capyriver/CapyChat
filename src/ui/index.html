@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+<title>CapyChat AI</title>
+<style>/*@@CSS@@*/</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none">
+ <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+ <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 20h8"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="M3 11h16M11 3c2.4 2.5 3.4 5.2 3.4 8M11 3C8.6 5.5 7.6 8.2 7.6 11s1 5.5 3.4 8"/><path d="m15.5 15.5 5.5 1.9-2.4 1-1 2.4z"/></symbol>
+ <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 7V3m6 4V3M7 7h10v4a5 5 0 0 1-10 0Z"/><path d="M12 16v5"/></symbol>
+ <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/></symbol>
+ <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></symbol>
+ <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+ <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+ <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+ <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor" stroke="none"/></symbol>
+ <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+ <symbol id="i-like" viewBox="0 0 24 24"><path d="M7 10v11H4V10Zm0 0 4-7a2 2 0 0 1 3 2l-1 5h6a2 2 0 0 1 2 2.3l-1.4 7A2 2 0 0 1 17.6 21H7"/></symbol>
+ <symbol id="i-dislike" viewBox="0 0 24 24"><path d="M17 14V3h3v11Zm0 0-4 7a2 2 0 0 1-3-2l1-5H5a2 2 0 0 1-2-2.3l1.4-7A2 2 0 0 1 6.4 3H17"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+ <symbol id="i-min" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+ <symbol id="i-max" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+ <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12m-5-7 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></symbol>
+ <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5"/></symbol>
+ <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-3 3.5-6 3.5H8.4"/></symbol>
+ <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol>
+ <symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3"/></symbol>
+ <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+ <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6Z"/></symbol>
+ <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 8-5 4 5 4m8-8 5 4-5 4M14 4l-4 16"/></symbol>
+ <symbol id="i-agent" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4m-3 9h.01M15 13h.01M9 16.5h6"/></symbol>
+ <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 4a3 3 0 0 0-3 3v.2A3 3 0 0 0 4 10a3 3 0 0 0 1 2.2A3 3 0 0 0 6 17a3 3 0 0 0 3 3h0a3 3 0 0 0 3-3V7a3 3 0 0 0-3-3Zm6 0a3 3 0 0 1 3 3v.2a3 3 0 0 1 2 2.8 3 3 0 0 1-1 2.2A3 3 0 0 1 18 17a3 3 0 0 1-3 3h0a3 3 0 0 1-3-3"/></symbol>
+ <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+ <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16Z"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 19h16"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5v14l11-7Z"/></symbol>
+ <symbol id="i-zip" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M11 5h1m-1 3h1m-1 3h1m-1 3h2v3h-2Z"/></symbol>
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 3 20h18Z"/><path d="M12 10v4m0 3h.01"/></symbol>
+ <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+</svg>
+
+<div class="app" id="app">
+ <!-- ============ Sidebar ============ -->
+ <aside class="sidebar" id="sidebar" data-i18n-aria="nav.label">
+  <div class="side-top">
+   <button class="side-logo" id="logo-btn" data-i18n-title="nav.newChat"><img class="avatar" alt="" data-avatar></button>
+   <div class="grow"></div>
+   <button class="icon-btn" id="collapse-btn" data-i18n-title="nav.collapse" data-i18n-aria="nav.collapse"><svg><use href="#i-sidebar"/></svg></button>
+  </div>
+  <nav class="side-nav">
+   <button class="side-item" id="new-chat"><svg><use href="#i-new"/></svg><span data-i18n="nav.newChat"></span><kbd>Ctrl N</kbd></button>
+   <button class="side-item" id="search-toggle"><svg><use href="#i-search"/></svg><span data-i18n="nav.search"></span></button>
+   <div class="side-search" id="side-search" hidden><input id="search" type="search" data-i18n-placeholder="nav.searchPlaceholder" data-i18n-aria="nav.search"></div>
+   <button class="side-item" id="nav-capybrowser"><svg><use href="#i-globe"/></svg><span>CapyBrowser</span><i class="dot-state" id="nav-capy-dot"></i></button>
+   <button class="side-item" id="nav-connections"><svg><use href="#i-plug"/></svg><span data-i18n="nav.connections"></span><b class="count" id="nav-connection-count">0</b></button>
+   <button class="side-item" id="nav-models"><svg><use href="#i-cube"/></svg><span data-i18n="nav.models"></span></button>
+  </nav>
+  <div class="history" id="history"></div>
+  <div class="side-bottom">
+   <button class="profile" id="profile-btn" aria-haspopup="menu">
+    <img class="avatar sm" alt="" data-avatar>
+    <span class="profile-text"><strong>CapyChat AI</strong><small id="profile-sub"></small></span>
+    <svg class="chev"><use href="#i-chevron"/></svg>
+   </button>
+  </div>
+ </aside>
+
+ <!-- ============ Main ============ -->
+ <main class="main" id="main">
+  <header class="topbar" id="topbar">
+   <div class="top-left">
+    <button class="icon-btn when-collapsed" id="expand-btn" data-i18n-title="nav.expand" data-i18n-aria="nav.expand"><svg><use href="#i-sidebar"/></svg></button>
+    <button class="icon-btn when-collapsed" id="new-chat-top" data-i18n-title="nav.newChat" data-i18n-aria="nav.newChat"><svg><use href="#i-new"/></svg></button>
+    <button class="model-picker" id="model-picker" aria-haspopup="menu"><span class="mp-name">CapyChat AI</span><span class="mp-model" id="model-label"></span><svg><use href="#i-chevron"/></svg></button>
+   </div>
+   <div class="top-right">
+    <button class="pill-status" id="capy-pill" data-i18n-title="capy.title"><svg><use href="#i-globe"/></svg><span id="capy-pill-text"></span></button>
+    <button class="icon-btn" id="share-btn" aria-haspopup="menu" data-i18n-title="top.export" data-i18n-aria="top.export"><svg><use href="#i-share"/></svg></button>
+    <span class="win-sep"></span>
+    <button class="icon-btn win" id="win-min" data-i18n-title="top.minimize" data-i18n-aria="top.minimize"><svg><use href="#i-min"/></svg></button>
+    <button class="icon-btn win" id="win-max" data-i18n-title="top.fullscreen" data-i18n-aria="top.fullscreen"><svg><use href="#i-max"/></svg></button>
+    <button class="icon-btn win close" id="win-close" data-i18n-title="top.close" data-i18n-aria="top.close"><svg><use href="#i-close"/></svg></button>
+   </div>
+  </header>
+
+  <div class="scroll" id="scroll">
+   <div class="thread" id="thread"></div>
+   <div class="approvals" id="approvals" aria-live="polite"></div>
+  </div>
+
+  <div class="composer-dock" id="composer-dock">
+   <div class="hero" id="hero" hidden>
+    <img class="avatar hero-avatar" alt="" data-avatar>
+    <h1 id="hero-title"></h1>
+   </div>
+   <form class="composer" id="composer" autocomplete="off">
+    <div class="attachments" id="attachments" hidden></div>
+    <div class="context-chip" id="repo-chip" hidden><svg><use href="#i-git"/></svg><span id="repo-chip-name"></span><button type="button" id="repo-chip-remove" data-i18n-aria="repo.detach"><svg><use href="#i-close"/></svg></button></div>
+    <textarea id="prompt" rows="1" data-i18n-placeholder="composer.placeholder" data-i18n-aria="composer.placeholder"></textarea>
+    <div class="composer-bar">
+     <button type="button" class="round-btn" id="plus-btn" aria-haspopup="menu" data-i18n-title="composer.add" data-i18n-aria="composer.add"><svg><use href="#i-plus"/></svg></button>
+     <button type="button" class="tool-pill" id="agent-pill" role="switch" aria-checked="false"><svg><use href="#i-agent"/></svg><span data-i18n="composer.agent"></span></button>
+     <button type="button" class="tool-pill" id="mode-pill" aria-haspopup="menu"><svg><use href="#i-brain"/></svg><span id="mode-label"></span><svg class="chev"><use href="#i-chevron"/></svg></button>
+     <button type="button" class="tool-pill" id="access-pill" aria-haspopup="menu"><svg><use href="#i-shield"/></svg><span id="access-label"></span><svg class="chev"><use href="#i-chevron"/></svg></button>
+     <div class="grow"></div>
+     <button type="submit" class="send-btn" id="send-btn" data-i18n-aria="composer.send" data-i18n-title="composer.send"><svg><use href="#i-up"/></svg></button>
+    </div>
+   </form>
+   <div class="suggestions" id="suggestions" hidden>
+    <button type="button" data-suggest="code"><svg><use href="#i-code"/></svg><span data-i18n="suggest.code"></span></button>
+    <button type="button" data-suggest="web"><svg><use href="#i-globe"/></svg><span data-i18n="suggest.web"></span></button>
+    <button type="button" data-suggest="repo"><svg><use href="#i-git"/></svg><span data-i18n="suggest.repo"></span></button>
+    <button type="button" data-suggest="explain"><svg><use href="#i-brain"/></svg><span data-i18n="suggest.explain"></span></button>
+   </div>
+   <div class="footnote"><span id="status"></span><span class="sep" id="status-sep" hidden>·</span><span data-i18n="composer.disclaimer"></span></div>
+  </div>
+ </main>
+</div>
+
+<!-- ============ Popover menus ============ -->
+<div class="menu" id="menu" role="menu" hidden></div>
+
+<!-- ============ Toast ============ -->
+<div class="toast" id="toast" role="status" hidden><span id="toast-text"></span><button type="button" id="toast-action" hidden></button></div>
+
+<!-- ============ Dialogs ============ -->
+<div class="overlay" id="overlay" hidden>
+
+ <!-- Settings -->
+ <section class="dialog settings" id="dlg-settings" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+  <header class="dlg-head"><h2 id="settings-title" data-i18n="settings.title"></h2><button class="icon-btn" data-close data-i18n-aria="common.close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="settings-body">
+   <nav class="tabs-v" id="settings-tabs">
+    <button data-tab="general" class="on"><svg><use href="#i-settings"/></svg><span data-i18n="settings.tab.general"></span></button>
+    <button data-tab="model"><svg><use href="#i-cube"/></svg><span data-i18n="settings.tab.model"></span></button>
+    <button data-tab="agent"><svg><use href="#i-agent"/></svg><span data-i18n="settings.tab.agent"></span></button>
+    <button data-tab="access"><svg><use href="#i-shield"/></svg><span data-i18n="settings.tab.access"></span></button>
+    <button data-tab="tools"><svg><use href="#i-code"/></svg><span data-i18n="settings.tab.tools"></span></button>
+    <button data-tab="about"><img class="avatar xs" alt="" data-avatar><span data-i18n="settings.tab.about"></span></button>
+   </nav>
+   <div class="tab-panels">
+    <!-- General -->
+    <div class="panel" data-panel="general">
+     <div class="row"><div><strong data-i18n="settings.theme"></strong></div>
+      <select id="theme-select"><option value="system" data-i18n="theme.system"></option><option value="dark" data-i18n="theme.dark"></option><option value="light" data-i18n="theme.light"></option></select></div>
+     <div class="row"><div><strong data-i18n="settings.language"></strong></div>
+      <select id="lang-select"><option value="ru">Русский</option><option value="en">English</option><option value="zh-CN">简体中文</option><option value="kk">Қазақша</option></select></div>
+     <div class="row"><div><strong data-i18n="settings.crossMemory"></strong><p data-i18n="settings.crossMemoryHint"></p></div><label class="switch"><input type="checkbox" id="cross-memory"><i></i></label></div>
+     <div class="block"><strong data-i18n="settings.chatMemory"></strong><p data-i18n="settings.chatMemoryHint"></p><textarea id="memory-note" rows="3" maxlength="2000"></textarea><div class="actions"><button class="btn" id="memory-save" data-i18n="common.save"></button></div></div>
+     <div class="row"><div><strong data-i18n="settings.dataFolder"></strong><p data-i18n="settings.dataFolderHint"></p></div><button class="btn" id="open-folder" data-i18n="common.open"></button></div>
+    </div>
+    <!-- Model -->
+    <form class="panel" data-panel="model" id="model-form" hidden>
+     <div class="row"><div><strong data-i18n="model.engine"></strong></div>
+      <select id="s-mode"><option value="2" data-i18n="engine.2"></option><option value="0" data-i18n="engine.0"></option><option value="1" data-i18n="engine.1"></option><option value="3" data-i18n="engine.3"></option><option value="4" data-i18n="engine.4"></option></select></div>
+     <div class="fields" data-engine="0"><label><span data-i18n="model.python"></span><input id="s-python"></label><label><span data-i18n="model.modelPath"></span><input id="s-path"></label></div>
+     <div class="fields" data-engine="1"><label><span data-i18n="model.endpoint"></span><input id="s-endpoint"></label><label><span data-i18n="model.modelId"></span><div class="inline"><input id="s-model" list="model-ids"><datalist id="model-ids"></datalist><button type="button" class="btn" id="fetch-models" data-i18n="model.fetch"></button></div></label></div>
+     <div class="fields" data-engine="2"><label><span data-i18n="model.llama"></span><div class="inline"><input id="s-llama"><button type="button" class="btn" id="browse-llama" data-i18n="common.browse"></button></div></label><label><span data-i18n="model.gguf"></span><div class="inline"><input id="s-gguf"><button type="button" class="btn" id="browse-gguf" data-i18n="common.browse"></button></div></label>
+      <label><span data-i18n="model.device"></span><select id="s-cpu"><option value="0" data-i18n="model.gpu"></option><option value="1" data-i18n="model.cpu"></option></select></label></div>
+     <div class="fields" data-engine="3"><p class="hint" data-i18n="model.peftHint"></p></div>
+     <div class="fields" data-engine="4"><p class="hint" data-i18n="model.v3Hint"></p></div>
+     <div class="grid3">
+      <label><span data-i18n="model.context"></span><select id="s-context"><option>512</option><option>1024</option><option>2048</option><option>4096</option><option>8192</option><option>16384</option><option>24576</option></select></label>
+      <label><span data-i18n="model.maxTokens"></span><input id="s-tokens" type="number" min="1" max="8192"></label>
+      <label><span data-i18n="model.temperature"></span><input id="s-temp" type="number" min="0.1" max="2" step="0.1"></label>
+     </div>
+     <label class="block"><span data-i18n="model.system"></span><textarea id="s-system" rows="5" maxlength="6000"></textarea><button type="button" class="link-btn" id="default-prompt" data-i18n="model.defaultPrompt"></button></label>
+     <div class="grid2"><label><span data-i18n="model.visionEndpoint"></span><input id="s-vision-endpoint"></label><label><span data-i18n="model.visionModel"></span><input id="s-vision-model"></label></div>
+     <div class="actions"><button type="submit" class="btn primary" data-i18n="common.save"></button></div>
+     <div class="quick-setup"><strong data-i18n="model.quick"></strong><div class="actions wrap"><button type="button" class="btn" id="setup-direct" data-i18n="model.setupDirect"></button><button type="button" class="btn" id="setup-fast" data-i18n="model.setupFast"></button><button type="button" class="btn" id="qwen-prompt" data-i18n="model.qwenPrompt"></button></div></div>
+    </form>
+    <!-- Agent -->
+    <div class="panel" data-panel="agent" hidden>
+     <div class="row"><div><strong data-i18n="agent.unified"></strong><p data-i18n="agent.unifiedHint"></p></div><label class="switch"><input type="checkbox" id="agent-switch"><i></i></label></div>
+     <div class="row"><div><strong data-i18n="agent.experimental"></strong><p data-i18n="agent.experimentalHint"></p></div><select id="experimental-select"></select></div>
+     <div class="block"><div class="row tight"><strong data-i18n="agent.skills"></strong><div class="checks"><label><input type="checkbox" id="skills-enabled"><span data-i18n="agent.skillsOn"></span></label><label><input type="checkbox" id="skills-auto"><span data-i18n="agent.skillsAuto"></span></label></div></div>
+      <div class="skill-list" id="skill-list"></div><div class="actions"><button class="btn" id="skills-save" data-i18n="common.save"></button></div></div>
+     <div class="block"><strong data-i18n="agent.profiles"></strong><p data-i18n="agent.profilesHint"></p><div class="profile-list" id="profile-list"></div>
+      <div class="actions wrap"><button class="btn" id="import-agent" data-i18n="agent.importFile"></button><button class="btn" id="repo-agents" data-i18n="agent.fromRepo"></button><button class="btn" id="install-agency" data-i18n="agent.agency"></button></div></div>
+    </div>
+    <!-- Access -->
+    <div class="panel" data-panel="access" hidden>
+     <div class="choice-list" id="access-choices">
+      <label class="choice"><input type="radio" name="access" value="0"><span><strong data-i18n="access.0"></strong><small data-i18n="access.0hint"></small></span></label>
+      <label class="choice"><input type="radio" name="access" value="1"><span><strong data-i18n="access.1"></strong><small data-i18n="access.1hint"></small></span></label>
+      <label class="choice"><input type="radio" name="access" value="2"><span><strong data-i18n="access.2"></strong><small data-i18n="access.2hint"></small></span></label>
+     </div>
+     <div class="row"><div><strong data-i18n="access.tools"></strong><p data-i18n="access.toolsHint"></p></div><label class="switch"><input type="checkbox" id="tool-mode"><i></i></label></div>
+     <div class="row"><div><strong data-i18n="access.screen"></strong><p data-i18n="access.screenHint"></p></div><label class="switch"><input type="checkbox" id="allow-screen"><i></i></label></div>
+     <div class="row"><div><strong data-i18n="access.output"></strong><p id="output-folder"></p></div><button class="btn" id="choose-output" data-i18n="common.choose"></button></div>
+     <div class="actions"><button class="btn primary" id="access-save" data-i18n="common.apply"></button></div>
+    </div>
+    <!-- Tools -->
+    <div class="panel" data-panel="tools" hidden>
+     <div class="row"><div><strong>ffmpeg</strong><p id="ffmpeg-path"></p></div><button class="btn" id="choose-ffmpeg" data-i18n="common.choose"></button></div>
+     <div class="row"><div><strong>Bandit</strong><p id="bandit-path"></p></div><button class="btn" id="choose-bandit" data-i18n="common.choose"></button></div>
+     <div class="row"><div><strong data-i18n="tools.video"></strong><p data-i18n="tools.videoHint"></p></div><button class="btn" id="create-video" data-i18n="tools.create"></button></div>
+     <div class="row"><div><strong data-i18n="tools.check"></strong><p data-i18n="tools.checkHint"></p></div><button class="btn" id="check-code" data-i18n="tools.run"></button></div>
+    </div>
+    <!-- About -->
+    <div class="panel about" data-panel="about" hidden>
+     <img class="avatar about-avatar" alt="" data-avatar>
+     <h3>CapyChat AI <span id="about-version"></span></h3>
+     <p data-i18n="about.text"></p>
+     <ul class="facts"><li data-i18n="about.local"></li><li data-i18n="about.models"></li><li data-i18n="about.training"></li><li data-i18n="about.browser"></li></ul>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Models -->
+ <section class="dialog wide" id="dlg-models" role="dialog" aria-modal="true" aria-labelledby="models-title" hidden>
+  <header class="dlg-head"><div><h2 id="models-title" data-i18n="models.title"></h2><p class="sub" data-i18n="models.sub"></p></div><button class="icon-btn" data-close data-i18n-aria="common.close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="dlg-body">
+   <div class="featured">
+    <article class="feature"><span class="eyebrow">CAPYRIVER · 2B</span><h3>CapyRiver Core 2B</h3><p data-i18n="models.f2b"></p><button class="btn primary" id="pick-2b" data-i18n="models.getSelect"></button></article>
+    <article class="feature"><span class="eyebrow">CAPYRIVER · 4B</span><h3>CapyRiver Core 4B</h3><p data-i18n="models.f4b"></p><button class="btn primary" id="pick-4b" data-i18n="models.getSelect"></button></article>
+   </div>
+   <div class="tabs-h" id="model-tabs"><button data-mtab="gguf" class="on">GGUF</button><button data-mtab="air">AirLLM</button><button data-mtab="peft">LoRA</button></div>
+   <input type="search" id="model-filter" class="search-input" data-i18n-placeholder="models.filter" data-i18n-aria="models.filter">
+   <div class="peft-bar" id="peft-bar" hidden><span id="peft-summary"></span><button class="btn" id="setup-peft" data-i18n="models.setupPeft"></button><button class="btn" id="download-all-peft" data-i18n="models.downloadAllPeft"></button></div>
+   <div class="model-list" id="model-list"></div>
+   <div class="dlg-foot"><span class="hint" data-i18n="models.note"></span><button class="btn danger" id="delete-all-models"></button></div>
+  </div>
+ </section>
+
+ <!-- Download / setup progress -->
+ <section class="dialog narrow" id="dlg-progress" role="dialog" aria-modal="true" aria-labelledby="progress-title" hidden>
+  <header class="dlg-head"><h2 id="progress-title" data-i18n="progress.title"></h2><button class="icon-btn" data-close data-i18n-aria="common.close" data-i18n-title="common.close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="dlg-body"><p class="progress-name" id="progress-name"></p><progress id="progress-meter" max="100"></progress><p class="progress-text" id="progress-text"></p>
+   <div class="actions"><button class="btn" id="progress-stop" data-i18n="common.stop"></button></div></div>
+ </section>
+
+ <!-- Connections -->
+ <section class="dialog wide" id="dlg-connections" role="dialog" aria-modal="true" aria-labelledby="conn-title" hidden>
+  <header class="dlg-head"><div><h2 id="conn-title" data-i18n="conn.title"></h2><p class="sub" id="conn-summary"></p></div><button class="icon-btn" data-close data-i18n-aria="common.close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="dlg-body">
+   <div class="tabs-h" id="conn-tabs"><button data-ctab="catalog" class="on" data-i18n="conn.catalog"></button><button data-ctab="connected" data-i18n="conn.connected"></button><button data-ctab="add" data-i18n="conn.add"></button><button data-ctab="tools" data-i18n="conn.tools"></button></div>
+   <div data-cpanel="catalog"><input type="search" id="conn-filter" class="search-input" data-i18n-placeholder="conn.filter" data-i18n-aria="conn.filter"><div class="conn-list" id="conn-list"></div></div>
+   <div data-cpanel="connected" hidden><div class="conn-list" id="conn-connected"></div></div>
+   <div data-cpanel="add" hidden>
+    <div class="block"><strong data-i18n="conn.byUrl"></strong><div class="grid2"><input id="mcp-new-name" data-i18n-placeholder="conn.name"><input id="mcp-new-url" placeholder="https://example.com/mcp"></div><div class="actions"><button class="btn primary" id="mcp-add-url" data-i18n="conn.addBtn"></button></div></div>
+    <div class="row"><div><strong data-i18n="conn.import"></strong><p data-i18n="conn.importHint"></p></div><button class="btn" id="mcp-import" data-i18n="conn.importBtn"></button></div>
+    <div class="block"><strong data-i18n="conn.registry"></strong><div class="inline"><input id="registry-query" type="search" data-i18n-placeholder="conn.registryPlaceholder"><button class="btn" id="registry-search" data-i18n="common.find"></button></div><div class="conn-list" id="registry-results"></div><button class="btn" id="registry-next" hidden data-i18n="common.more"></button></div>
+    <div class="row"><div><strong data-i18n="conn.folder"></strong><p id="mcp-folder-label"></p></div><button class="btn" id="mcp-folder" data-i18n="common.choose"></button></div>
+    <div class="row"><div><strong data-i18n="conn.githubWrite"></strong><p data-i18n="conn.githubWriteHint"></p></div><label class="switch"><input type="checkbox" id="mcp-github-write"><i></i></label></div>
+   </div>
+   <div data-cpanel="tools" hidden>
+    <div class="inline"><input id="mcp-query" type="search" data-i18n-placeholder="conn.toolQuery"><button class="btn" id="mcp-find" data-i18n="common.find"></button></div>
+    <div class="conn-list" id="mcp-matches"></div>
+    <div class="grid2"><label><span data-i18n="conn.server"></span><select id="mcp-server"></select></label><label><span data-i18n="conn.tool"></span><input id="mcp-tool"></label></div>
+    <div class="actions"><button class="btn" id="mcp-describe" data-i18n="conn.schema"></button></div>
+    <pre class="schema" id="mcp-schema"></pre>
+    <label class="block"><span data-i18n="conn.args"></span><textarea id="mcp-args" rows="4" spellcheck="false">{}</textarea></label>
+    <div class="actions"><button class="btn primary" id="mcp-run" data-i18n="conn.run"></button></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- CapyBrowser -->
+ <section class="dialog wide" id="dlg-capy" role="dialog" aria-modal="true" aria-labelledby="capy-title" hidden>
+  <header class="dlg-head"><div class="capy-head"><span class="capy-icon"><svg><use href="#i-globe"/></svg></span><div><h2 id="capy-title">CapyBrowser</h2><p class="sub" data-i18n="capy.sub"></p></div></div><button class="icon-btn" data-close data-i18n-aria="common.close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="dlg-body">
+   <div class="steps">
+    <div class="step" id="capy-step-install"><span class="n">1</span><h3 data-i18n="capy.install"></h3><p id="capy-install-state"></p><button class="btn primary" id="capy-install"></button></div>
+    <div class="step" id="capy-step-connect"><span class="n">2</span><h3 data-i18n="capy.connect"></h3><p id="capy-connect-state"></p><button class="btn primary" id="capy-connect"></button></div>
+    <div class="step" id="capy-step-panel"><span class="n">3</span><h3 data-i18n="capy.panel"></h3><p data-i18n="capy.panelHint"></p><button class="btn" id="capy-panel" data-i18n="capy.openPanel"></button></div>
+   </div>
+   <h4 class="section" data-i18n="capy.how"></h4>
+   <ol class="learn"><li data-i18n-html="capy.l1"></li><li data-i18n-html="capy.l2"></li><li data-i18n-html="capy.l3"></li><li data-i18n-html="capy.l4"></li></ol>
+   <div class="chips"><button data-capy-try="t1" data-i18n="capy.try1"></button><button data-capy-try="t2" data-i18n="capy.try2"></button><button data-capy-try="t3" data-i18n="capy.try3"></button></div>
+   <h4 class="section" data-i18n="capy.toolsTitle"></h4>
+   <div class="tool-grid" id="capy-tools"></div>
+   <h4 class="section" data-i18n="capy.commands"></h4>
+   <div class="cmds" id="capy-cmds"></div>
+   <p class="hint" data-i18n="capy.note"></p>
+  </div>
+ </section>
+
+ <!-- Repositories -->
+ <section class="dialog" id="dlg-repo" role="dialog" aria-modal="true" aria-labelledby="repo-title" hidden>
+  <header class="dlg-head"><div><h2 id="repo-title" data-i18n="repo.title"></h2><p class="sub" data-i18n="repo.sub"></p></div><button class="icon-btn" data-close data-i18n-aria="common.close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="dlg-body">
+   <form class="inline" id="repo-form"><input id="repo-url" placeholder="https://github.com/owner/repo" required><button class="btn primary" id="repo-import" data-i18n="repo.import"></button></form>
+   <progress id="repo-progress" hidden></progress>
+   <div class="repo-list" id="repo-list"></div>
+  </div>
+ </section>
+
+ <!-- Read a web page -->
+ <section class="dialog narrow" id="dlg-page" role="dialog" aria-modal="true" aria-labelledby="page-title" hidden>
+  <header class="dlg-head"><h2 id="page-title" data-i18n="page.title"></h2><button class="icon-btn" data-close data-i18n-aria="common.close"><svg><use href="#i-close"/></svg></button></header>
+  <form class="dlg-body" id="page-form"><p class="sub" data-i18n="page.sub"></p><input id="page-url" type="url" placeholder="https://" required><div class="actions"><button class="btn primary" data-i18n="page.read"></button></div></form>
+ </section>
+
+ <!-- Agent files from repository -->
+ <section class="dialog" id="dlg-repo-agents" role="dialog" aria-modal="true" aria-labelledby="ra-title" hidden>
+  <header class="dlg-head"><h2 id="ra-title" data-i18n="agent.fromRepo"></h2><button class="icon-btn" data-close data-i18n-aria="common.close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="dlg-body"><select id="ra-path"></select><pre class="schema" id="ra-preview"></pre><div class="actions"><button class="btn primary" id="ra-add" data-i18n="common.add"></button></div></div>
+ </section>
+
+ <!-- Rename -->
+ <section class="dialog narrow" id="dlg-rename" role="dialog" aria-modal="true" aria-labelledby="rename-title" hidden>
+  <header class="dlg-head"><h2 id="rename-title" data-i18n="chat.rename"></h2><button class="icon-btn" data-close data-i18n-aria="common.close"><svg><use href="#i-close"/></svg></button></header>
+  <form class="dlg-body" id="rename-form"><input id="rename-input" maxlength="120" required><div class="actions"><button type="button" class="btn" data-close data-i18n="common.cancel"></button><button class="btn primary" data-i18n="common.save"></button></div></form>
+ </section>
+
+ <!-- Confirm -->
+ <section class="dialog narrow" id="dlg-confirm" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
+  <header class="dlg-head"><h2 id="confirm-title"></h2></header>
+  <div class="dlg-body"><p id="confirm-text"></p><div class="actions"><button class="btn" data-close data-i18n="common.cancel"></button><button class="btn danger-solid" id="confirm-yes" data-i18n="common.delete"></button></div></div>
+ </section>
+
+ <!-- Feedback -->
+ <section class="dialog narrow" id="dlg-feedback" role="dialog" aria-modal="true" aria-labelledby="fb-title" hidden>
+  <header class="dlg-head"><h2 id="fb-title" data-i18n="feedback.title"></h2><button class="icon-btn" data-close data-i18n-aria="common.close"><svg><use href="#i-close"/></svg></button></header>
+  <div class="dlg-body"><textarea id="feedback-note" rows="4" maxlength="2000" data-i18n-placeholder="feedback.placeholder"></textarea><div class="actions"><button class="btn" data-close data-i18n="common.cancel"></button><button class="btn primary" id="feedback-save" data-i18n="feedback.send"></button></div></div>
+ </section>
+</div>
+
+<script>/*@@DATA@@*/</script>
+<script>/*@@JS@@*/</script>
+</body>
+</html>

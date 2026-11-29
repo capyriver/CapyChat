@@ -1,4 +1,5 @@
 @echo off
+rem Builds CapyChat AI: interface (src\ui -> src\ui.html), locale check, then the Windows EXE.
 cd /d "%~dp0"
 where dotnet >nul 2>nul
 if errorlevel 1 (
@@ -6,11 +7,16 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-dotnet publish src\LocalChat.csproj -c Release -r win-x64 -o publish
-if errorlevel 1 (
-  echo Build failed. See errors above.
-) else (
-  xcopy /E /I /Y runtime publish\runtime >nul
-  echo EXE: %~dp0publish\NORA.exe - keep publish\runtime next to it
-)
+set NODE=%~dp0runtime\node\node.exe
+"%NODE%" tools\extract-backend-text.cjs || goto failed
+"%NODE%" tools\check-i18n.cjs || goto failed
+"%NODE%" tools\build-ui.cjs || goto failed
+dotnet publish src\LocalChat.csproj -c Release -r win-x64 -o publish || goto failed
+xcopy /E /I /Y runtime publish\runtime >nul
+echo EXE: %~dp0publish\CapyChatAI.exe - keep publish\runtime next to it
 pause
+exit /b 0
+:failed
+echo Build failed. See errors above.
+pause
+exit /b 1
