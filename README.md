@@ -62,7 +62,9 @@ When the model needs the internet, CapyChat.ai uses **[CapyBrowser](https://gith
 - **Model catalog:** GGUF models with SHA-256 checks, AirLLM, LoRA adapters and the two CapyRiver models. Engines: llama.cpp (GPU or CPU), AirLLM, PEFT/CUDA, or your local LM Studio server.
 - **CapyChat Agent:** one agent with built-in skills and profiles. Three answer modes: quick, short reasoning, auto actions.
 - **You stay in control:** three access levels (always ask, ask if risky, don't ask) and an inline permission card for every risky action.
-- **Connections (MCP):** GitHub, Notion, Linear, Jira/Confluence, Sentry, Hugging Face, DeepWiki, Microsoft Learn, Cloudflare, Context7, memory and file servers. You can also search the official MCP registry or import your own JSON.
+- **Connections (MCP):** an app gallery of 66 services: CapyBrowser, Cloudflare (nine servers), Vercel, Netlify, Supabase, Notion, Linear, Jira/Confluence, Airtable, Figma, Canva, Miro, Sentry, Hugging Face, AWS, Microsoft Learn, memory and file servers and more. Every service works without sign-in or signs in through OAuth in your browser: no API keys or tokens. You can also search the official MCP registry or import your own JSON.
+- **Soup (Models → Soup):** fine-tune a model on your own examples, even on a laptop with a 4 GB GPU. One click installs the [Soup](https://github.com/MakazhanAlpamys/Soup) engine and sets it up; the trained model then runs in the chat.
+- **Load panel:** CPU, GPU, VRAM and RAM bars in the sidebar and the processes that use the most.
 - **Work with files:** text, code, PDF, DOCX, PPTX, XLSX, ZIP and images (with a vision model). A public GitHub repository can be added as read-only context, and a web page can be read into the chat.
 - **Tools:** Ruff and Bandit checks for Python, video frame analysis, MP4 slideshows with FFmpeg, ZIP export of answers.
 - **Four complete languages:** Russian, English, Simplified Chinese and Kazakh. Messages from the app core and native Windows dialogs are translated too, not only the buttons.
@@ -96,7 +98,7 @@ Open **CapyBrowser** in the sidebar. The window guides you through three steps:
 | **2. Connect** | CapyChat.ai starts the `capybrowser` MCP server and gives its tools to the model. |
 | **3. Ask** | Turn on **Agent** under the input box and write normally. The model calls `web_search` → `open_url` → `click` / `type_text` in your browser. |
 
-Mail, GitHub, files and any other MCP server go into `capy.yaml`. The model finds them with `find_tools` and runs them with `call_tool`. Passwords and confirmation codes are always typed by you.
+Other services (Notion, Cloudflare, Figma and more) are connected in **Connections**, each through its own OAuth sign-in. Passwords and confirmation codes are always typed by you.
 
 <a id="models"></a>
 
@@ -114,7 +116,7 @@ Faster, quantized inference changes speed, not what a model knows. Small local m
 
 - Chats, settings and models are stored only on your PC.
 - A connection to an MCP service, LM Studio, a model download or a web page sends that request to that destination. Nothing else leaves the computer.
-- Tokens are never stored in chats or in JSON; MCP secrets must be `${ENV_NAME}` references.
+- No API keys, tokens or secrets are stored: services sign in through OAuth, and the sign-in stays on this PC.
 - Moving from NORA: existing data in `%LOCALAPPDATA%\NORA` is moved once to `%LOCALAPPDATA%\CapyChat AI` and never deleted.
 
 <a id="faq"></a>
@@ -169,7 +171,9 @@ CapyChat.ai — чат с ИИ для Windows. Вы выбираете моде�
 - **Каталог моделей:** GGUF с проверкой SHA-256, AirLLM, LoRA-адаптеры и две модели CapyRiver. Движки: llama.cpp (видеокарта или процессор), AirLLM, PEFT/CUDA или ваш локальный LM Studio.
 - **CapyChat Агент:** один агент со встроенными навыками и профилями. Три режима: быстрый ответ, короткое рассуждение, автодействия.
 - **Контроль за вами:** три уровня доступа (всегда спрашивать, спрашивать о рискованном, без вопросов) и карточка подтверждения на каждое рискованное действие.
-- **Подключения (MCP):** GitHub, Notion, Linear, Jira/Confluence, Sentry, Hugging Face, DeepWiki, Microsoft Learn, Cloudflare, Context7, память и файлы. Также поиск по официальному реестру MCP и импорт своего JSON.
+- **Подключения (MCP):** галерея из 66 сервисов: CapyBrowser, Cloudflare (девять серверов), Vercel, Netlify, Supabase, Notion, Linear, Jira/Confluence, Airtable, Figma, Canva, Miro, Sentry, Hugging Face, AWS, Microsoft Learn, память, файлы и другие. Каждый работает без входа или через вход OAuth в браузере — без API-ключей и токенов. Также поиск по официальному реестру MCP и импорт своего JSON.
+- **Soup («Модели» → Soup):** дообучение модели на своих примерах даже на ноутбуке с видеокартой 4 ГБ. Одна кнопка ставит и настраивает движок [Soup](https://github.com/MakazhanAlpamys/Soup), обученная модель потом работает в чате.
+- **Панель нагрузки:** полосы ЦП, ГП, видеопамяти и ОЗУ в боковой панели и самые тяжёлые процессы.
 - **Работа с файлами:** текст, код, PDF, DOCX, PPTX, XLSX, ZIP и картинки (с vision-моделью). Публичный репозиторий GitHub можно подключить как контекст только для чтения, а веб-страницу — прочитать прямо в чат.
 - **Инструменты:** проверка Python через Ruff и Bandit, разбор кадров видео, MP4-слайд-шоу через FFmpeg, ZIP с ответами.
 - **Четыре полных языка:** русский, английский, китайский и казахский. Переводятся не только кнопки, но и сообщения ядра и системные окна Windows.
@@ -199,7 +203,7 @@ Get-FileHash .\CapyChat.ai-2.0.0-win-x64-portable.zip -Algorithm SHA256
 | **2. Подключение** | CapyChat.ai запускает MCP-сервер `capybrowser` и передаёт модели его инструменты. |
 | **3. Вопрос** | Включите **Агент** под полем ввода и пишите как обычно. Модель сама вызывает `web_search` → `open_url` → `click` / `type_text` в вашем браузере. |
 
-Почту, GitHub, файлы и любые другие MCP-серверы добавьте в `capy.yaml`. Модель найдёт их через `find_tools` и вызовет через `call_tool`. Пароли и коды подтверждения всегда вводите вы.
+Остальные сервисы (Notion, Cloudflare, Figma и другие) подключаются в окне **Подключения**, каждый через свой вход OAuth. Пароли и коды подтверждения всегда вводите вы.
 
 ### <img src="assets/icons/capy-box.svg" width="40" height="40" alt="" align="absmiddle" /> Модели: что это на самом деле
 
@@ -215,7 +219,7 @@ Get-FileHash .\CapyChat.ai-2.0.0-win-x64-portable.zip -Algorithm SHA256
 
 - Чаты, настройки и модели хранятся только на вашем ПК.
 - Подключение к MCP-сервису, LM Studio, загрузка модели или чтение страницы отправляют запрос только туда. Больше ничего с компьютера не уходит.
-- Токены не сохраняются ни в чатах, ни в JSON; секреты MCP — только ссылки `${ENV_NAME}`.
+- API-ключи, токены и секреты не хранятся: сервисы входят через OAuth, вход остаётся на этом ПК.
 - Переход с NORA: данные из `%LOCALAPPDATA%\NORA` один раз переносятся в `%LOCALAPPDATA%\CapyChat AI` и не удаляются.
 
 ### <img src="assets/icons/capy-question.svg" width="40" height="40" alt="" align="absmiddle" /> Вопросы и ответы
@@ -268,7 +272,9 @@ CapyChat.ai 是一款 Windows 桌面 AI 聊天应用。选择一个模型，下�
 - **模型目录：** 带 SHA-256 校验的 GGUF 模型、AirLLM、LoRA 适配器和两个 CapyRiver 模型。推理引擎：llama.cpp（显卡或 CPU）、AirLLM、PEFT/CUDA，或本地 LM Studio 服务器。
 - **CapyChat 智能体：** 一个内置技能和配置的智能体。三种回答模式：快速回答、简短推理、自动操作。
 - **由你掌控：** 三种访问级别（始终询问、仅询问有风险的操作、无需询问），每个有风险的操作都会显示确认卡片。
-- **连接（MCP）：** GitHub、Notion、Linear、Jira/Confluence、Sentry、Hugging Face、DeepWiki、Microsoft Learn、Cloudflare、Context7、记忆和文件服务器。也可以搜索官方 MCP 注册表或导入自己的 JSON。
+- **连接（MCP）：** 包含 66 个服务的应用库：CapyBrowser、Cloudflare（九个服务器）、Vercel、Netlify、Supabase、Notion、Linear、Jira/Confluence、Airtable、Figma、Canva、Miro、Sentry、Hugging Face、AWS、Microsoft Learn、记忆和文件服务器等。每个服务要么无需登录，要么在浏览器中通过 OAuth 登录，无需 API 密钥或令牌。也可以搜索官方 MCP 注册表或导入自己的 JSON。
+- **Soup（模型 → Soup）：** 即使在 4 GB 显存的笔记本上，也能用自己的示例微调模型。一键安装并配置 [Soup](https://github.com/MakazhanAlpamys/Soup) 引擎，训练好的模型随后可在聊天中使用。
+- **负载面板：** 侧边栏显示 CPU、GPU、显存和内存占用以及占用最多的进程。
 - **文件处理：** 文本、代码、PDF、DOCX、PPTX、XLSX、ZIP 以及图片（需视觉模型）。可将公开 GitHub 仓库作为只读上下文，或把网页内容读入聊天。
 - **工具：** 用 Ruff 和 Bandit 检查 Python，分析视频帧，用 FFmpeg 制作 MP4 幻灯片，将回答导出为 ZIP。
 - **完整的四种语言：** 俄语、英语、简体中文和哈萨克语。不仅是按钮，应用内核的消息和 Windows 系统对话框也会翻译。
@@ -298,7 +304,7 @@ Get-FileHash .\CapyChat.ai-2.0.0-win-x64-portable.zip -Algorithm SHA256
 | **2. 连接** | CapyChat.ai 启动 `capybrowser` MCP 服务器，并把它的工具交给模型。 |
 | **3. 提问** | 打开输入框下方的**智能体**，像平常一样提问。模型会在你的浏览器中调用 `web_search` → `open_url` → `click` / `type_text`。 |
 
-邮件、GitHub、文件和其他 MCP 服务器写入 `capy.yaml`。模型通过 `find_tools` 找到它们，并用 `call_tool` 调用。密码和验证码始终由你自己输入。
+其他服务（Notion、Cloudflare、Figma 等）在“连接”中添加，每个服务都通过自己的 OAuth 登录。密码和验证码始终由你自己输入。
 
 ### <img src="assets/icons/capy-box.svg" width="40" height="40" alt="" align="absmiddle" /> 模型说明
 
@@ -314,7 +320,7 @@ Get-FileHash .\CapyChat.ai-2.0.0-win-x64-portable.zip -Algorithm SHA256
 
 - 聊天、设置和模型只保存在你的电脑上。
 - 连接 MCP 服务、LM Studio、下载模型或读取网页时，请求只会发送到对应的目标，其他内容不会离开你的电脑。
-- 令牌不会保存在聊天或 JSON 中；MCP 密钥必须写成 `${ENV_NAME}` 引用。
+- 不保存任何 API 密钥、令牌或机密：服务通过 OAuth 登录，登录状态只保存在本机。
 - 从 NORA 迁移：`%LOCALAPPDATA%\NORA` 中的数据会一次性移动到 `%LOCALAPPDATA%\CapyChat AI`，不会被删除。
 
 ### <img src="assets/icons/capy-question.svg" width="40" height="40" alt="" align="absmiddle" /> 常见问题
@@ -367,7 +373,9 @@ CapyChat.ai — Windows-қа арналған ИИ чаты. Модельді т
 - **Модельдер каталогы:** SHA-256 тексерісі бар GGUF, AirLLM, LoRA адаптерлері және CapyRiver-дің екі моделі. Қозғалтқыштар: llama.cpp (бейнекарта немесе процессор), AirLLM, PEFT/CUDA немесе жергілікті LM Studio.
 - **CapyChat Агенті:** кірістірілген дағдылары мен профильдері бар бір агент. Үш режим: жылдам жауап, қысқа ойлау, автоәрекеттер.
 - **Бақылау сізде:** үш қолжетімділік деңгейі (әрқашан сұрау, қауіп болса сұрау, сұрамау) және әр қауіпті әрекетке растау картасы.
-- **Қосылымдар (MCP):** GitHub, Notion, Linear, Jira/Confluence, Sentry, Hugging Face, DeepWiki, Microsoft Learn, Cloudflare, Context7, жад және файл серверлері. Ресми MCP тізілімінен іздеуге немесе өз JSON-ыңызды импорттауға болады.
+- **Қосылымдар (MCP):** 66 қызметтен тұратын галерея: CapyBrowser, Cloudflare (тоғыз сервер), Vercel, Netlify, Supabase, Notion, Linear, Jira/Confluence, Airtable, Figma, Canva, Miro, Sentry, Hugging Face, AWS, Microsoft Learn, жад, файлдар және басқалар. Әр қызмет кірусіз немесе браузерде OAuth арқылы жұмыс істейді — API кілттері мен токендерсіз. Ресми MCP тізілімінен іздеуге немесе өз JSON файлыңызды импорттауға болады.
+- **Soup («Модельдер» → Soup):** модельді өз мысалдарыңызбен қосымша оқыту, тіпті 4 ГБ бейнекартасы бар ноутбукта да. Бір батырма [Soup](https://github.com/MakazhanAlpamys/Soup) қозғалтқышын орнатып, баптайды; оқытылған модель кейін чатта жұмыс істейді.
+- **Жүктеме панелі:** бүйір панельде ОП, ГП, бейнежад және жедел жад жолақтары және ең көп жүктейтін процестер.
 - **Файлдармен жұмыс:** мәтін, код, PDF, DOCX, PPTX, XLSX, ZIP және суреттер (vision-модельмен). Ашық GitHub репозиторийін тек оқуға арналған контекст ретінде қосуға, ал веб-бетті тікелей чатқа оқуға болады.
 - **Құралдар:** Python кодын Ruff пен Bandit арқылы тексеру, бейне кадрларын талдау, FFmpeg арқылы MP4 слайд-шоу, жауаптарды ZIP етіп сақтау.
 - **Төрт толық тіл:** орыс, ағылшын, қытай және қазақ. Тек түймелер ғана емес, ядро хабарламалары мен Windows жүйелік терезелері де аударылады.
@@ -397,7 +405,7 @@ Get-FileHash .\CapyChat.ai-2.0.0-win-x64-portable.zip -Algorithm SHA256
 | **2. Қосу** | CapyChat.ai `capybrowser` MCP-серверін іске қосып, оның құралдарын модельге береді. |
 | **3. Сұрау** | Енгізу өрісінің астындағы **Агент** қосып, әдеттегідей жазыңыз. Модель браузеріңізде `web_search` → `open_url` → `click` / `type_text` шақырады. |
 
-Поштаны, GitHub-ты, файлдарды және басқа MCP серверлерін `capy.yaml` ішіне қосыңыз. Модель оларды `find_tools` арқылы тауып, `call_tool` арқылы шақырады. Құпиясөздер мен растау кодтарын әрқашан өзіңіз енгізесіз.
+Басқа қызметтер (Notion, Cloudflare, Figma және т.б.) **Қосылымдар** терезесінде, әрқайсысы өз OAuth кіруі арқылы қосылады. Құпиясөздер мен растау кодтарын әрқашан өзіңіз енгізесіз.
 
 ### <img src="assets/icons/capy-box.svg" width="40" height="40" alt="" align="absmiddle" /> Модельдер: шын мәнінде не
 
@@ -413,7 +421,7 @@ Get-FileHash .\CapyChat.ai-2.0.0-win-x64-portable.zip -Algorithm SHA256
 
 - Чаттар, баптаулар мен модельдер тек сіздің компьютеріңізде сақталады.
 - MCP қызметіне, LM Studio-ға қосылу, модель жүктеу немесе бетті оқу сұрауды тек сол мекенжайға жібереді. Басқа ештеңе компьютерден шықпайды.
-- Токендер чаттарда да, JSON-да да сақталмайды; MCP құпиялары тек `${ENV_NAME}` сілтемелері ретінде жазылады.
+- API кілттері, токендер мен құпиялар сақталмайды: қызметтер OAuth арқылы кіреді, кіру осы компьютерде қалады.
 - NORA-дан көшу: `%LOCALAPPDATA%\NORA` ішіндегі деректер `%LOCALAPPDATA%\CapyChat AI` қалтасына бір рет көшіріледі және жойылмайды.
 
 ### <img src="assets/icons/capy-question.svg" width="40" height="40" alt="" align="absmiddle" /> Сұрақтар мен жауаптар

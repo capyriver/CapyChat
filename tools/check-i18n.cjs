@@ -38,6 +38,8 @@ const families = {
   'access.': ['0', '1', '2', '0hint', '1hint', '2hint', 'short.0', 'short.1', 'short.2'],
   'theme.': ['system', 'dark', 'light'],
   'suggest.': ['codePrompt', 'webPrompt', 'explainPrompt'],
+  'conn.cat.': ['all', 'browser', 'cloud', 'dev', 'docs', 'search', 'work', 'design', 'data', 'memory', 'custom'],
+  'conn.auth.': ['oauth', 'none', 'local'],
   'capy.': ['t1Prompt', 't2Prompt', 't3Prompt', ...['web_search', 'open_url', 'click', 'type_text', 'scroll', 'go_back'].map(x => 'tool.' + x), 'cmd.install', 'cmd.uvx', 'cmd.json'],
 };
 for (const [prefix, names] of Object.entries(families)) for (const n of names) used.add(prefix + n);

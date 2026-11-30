@@ -1,4 +1,6 @@
 **/bin/
+# The portable Node.js keeps npm's own bin folders (npx-cli.js runs every remote MCP connector).
+!runtime/node/node_modules/**/bin/
 **/obj/
 **/publish/
 **/verification-*/

@@ -255,7 +255,7 @@ $('search-toggle').onclick = () => { const box = $('side-search'); box.hidden = 
 $('rename-form').onsubmit = e => { e.preventDefault(); host('renameChat', { id: e.target.dataset.id, title: $('rename-input').value.trim() }); closeDialog(); };
 function newChat() { if (busy) return; flushDraft(); host('newChat'); setTimeout(() => $('prompt').focus({ preventScroll: true }), 50); }
 $('new-chat').onclick = newChat; $('new-chat-top').onclick = newChat; $('logo-btn').onclick = newChat;
-function setCollapsed(v) { $('app').classList.toggle('collapsed', v); try { localStorage.setItem('capychat.sidebar', v ? '1' : '0'); } catch { } }
+function setCollapsed(v) { $('app').classList.toggle('collapsed', v); try { localStorage.setItem('capychat.sidebar', v ? '1' : '0'); } catch { } if (uiReady) watchLoad(); }
 $('collapse-btn').onclick = () => setCollapsed(true); $('expand-btn').onclick = () => setCollapsed(false);
 try { if (localStorage.getItem('capychat.sidebar') === '1') setCollapsed(true); } catch { }
 $('nav-capybrowser').onclick = () => openCapy();
@@ -615,7 +615,9 @@ function renderModels() {
   const list = $('model-list'); list.replaceChildren();
   const q = $('model-filter').value.trim().toLocaleLowerCase();
   const match = (...parts) => !q || parts.join(' ').toLocaleLowerCase().includes(q);
-  $('peft-bar').hidden = modelTab !== 'peft'; $('delete-all-models').hidden = modelTab === 'peft';
+  $('peft-bar').hidden = modelTab !== 'peft'; $('delete-all-models').hidden = modelTab === 'peft' || modelTab === 'soup';
+  $('soup-intro').hidden = modelTab !== 'soup';
+  if (modelTab === 'soup') { renderSoup(list, match); if (!list.children.length) list.append(el('p', 'empty-list', t('models.noMatches'))); return; }
   $('delete-all-models').textContent = modelTab === 'air' ? t('models.deleteAllAir') : t('models.deleteAll');
   $('delete-all-models').disabled = busy || !(modelTab === 'air' ? S.airManagedFilesPresent : S.managedFilesPresent);
   $('pick-2b').disabled = $('pick-4b').disabled = busy;
@@ -647,6 +649,55 @@ function renderModels() {
   }
   if (!list.children.length) list.append(el('p', 'empty-list', q ? t('models.noMatches') : t('models.loading')));
 }
+/* Soup: fine-tuning on a small laptop GPU. Download installs and configures the engine; chat stays on GGUF. */
+function renderSoup(list, match) {
+  const soup = S.soup || { models: [] };
+  $('soup-engine').textContent = soup.installed ? t('soup.engineOn', { v: soup.version }) : t('soup.engineOff');
+  $('soup-engine').classList.toggle('ok', !!soup.installed);
+  for (const m of soup.models.filter(m => match(m.name, m.repo, m.id))) {
+    const buttons = [];
+    if (!m.prepared) { const d = btn(t('soup.download'), () => host('soupDownload', { id: m.id }), 'btn primary'); d.prepend(icon('download')); d.disabled = busy; buttons.push(d); }
+    else {
+      const tr_ = btn(t('soup.train'), () => host('soupTrain', { id: m.id }), 'btn primary'); tr_.disabled = busy; buttons.push(tr_);
+      if (m.trained) { const x = btn(t('soup.export'), () => host('soupExport', { id: m.id })); x.disabled = busy; buttons.push(x); }
+      if (m.exported) { const u = btn(t('soup.use'), () => host('soupUse', { id: m.id })); u.disabled = busy || m.active; buttons.push(u); }
+    }
+    const chat = btn(t('soup.chatGguf'), () => host('chooseModel', { id: m.gguf })); chat.disabled = busy; chat.title = t('soup.chatHint'); buttons.push(chat);
+    buttons.push(iconBtn('folder', t('soup.folder'), () => host('soupFolder', { id: m.id })));
+    if (m.prepared) { const del = iconBtn('trash', t('models.deleteOne', { name: m.name }), () => host('soupDelete', { id: m.id })); del.disabled = busy; buttons.push(del); }
+    const badges = m.active ? [{ text: t('soup.inChat'), ok: true }] : m.exported ? [{ text: t('soup.exported'), ok: true }] : m.trained ? [{ text: t('soup.trained'), ok: true }] : m.prepared ? [{ text: t('soup.ready'), ok: true }] : [];
+    list.append(modelItem({ title: m.name + ' · Soup', active: m.active, badges, desc: m.repo + ' · ' + m.license + ' · ' + t('soup.fits', { p: m.size }), small: fmtBytes(m.bytes) + ' · ' + t('soup.weights') + (m.ggufInstalled ? ' · ' + t('soup.ggufReady') : ''), buttons }));
+  }
+}
+document.querySelectorAll('[data-soup-link]').forEach(b => b.onclick = () => host('soupLink', { id: b.dataset.soupLink }));
+
+/* Load panel: CPU, GPU, RAM and VRAM bars plus the heaviest processes, polled only while visible. */
+let loadOpen = false;
+try { loadOpen = localStorage.getItem('capy.loadOpen') === '1'; } catch { }
+function loadRow(label, pct, text, missing) {
+  const row = el('div', 'load-row' + (missing ? ' missing' : '')); const bar = el('span', 'load-bar'); const fill = el('i');
+  const v = Math.max(0, Math.min(100, pct || 0)); fill.style.width = v + '%'; if (v >= 90) fill.className = 'crit'; else if (v >= 70) fill.className = 'hot';
+  bar.append(fill); bar.setAttribute('role', 'meter'); bar.setAttribute('aria-label', label); bar.setAttribute('aria-valuemin', '0'); bar.setAttribute('aria-valuemax', '100'); bar.setAttribute('aria-valuenow', String(Math.round(v)));
+  row.append(el('span', 'load-label', label), bar, el('span', 'load-val', text)); return row;
+}
+function gb(mb) { return (mb / 1024).toFixed(mb >= 10240 ? 0 : 1); }
+function renderLoad(d) {
+  if (!d) return;
+  const rows = [loadRow(t('load.cpu'), d.cpu, Math.round(d.cpu) + '%')];
+  if (d.gpu) { rows.push(loadRow(t('load.gpu'), d.gpu.load, d.gpu.load + '%')); rows.push(loadRow(t('load.vram'), d.gpu.usedMb / d.gpu.totalMb * 100, gb(d.gpu.usedMb) + '/' + gb(d.gpu.totalMb) + ' ' + t('load.gb'))); }
+  else rows.push(loadRow(t('load.gpu'), 0, '—', true));
+  rows.push(loadRow(t('load.ram'), d.ramUsedMb / d.ramTotalMb * 100, gb(d.ramUsedMb) + '/' + gb(d.ramTotalMb) + ' ' + t('load.gb')));
+  $('load-bars').replaceChildren(...rows);
+  const top = $('load-top'); top.replaceChildren(el('strong', null, t('load.top')));
+  for (const p of d.top || []) { const r = el('div', 'load-proc'); r.append(el('span', 'n', p.name), el('span', 'v', (p.cpu ? p.cpu.toFixed(0) + '% · ' : '') + (p.mb >= 1024 ? gb(p.mb) + ' ' + t('load.gb') : p.mb + ' ' + t('load.mb')))); top.append(r); }
+  if (d.gpu) top.append(el('small', null, d.gpu.name));
+}
+function watchLoad() { const on = document.visibilityState === 'visible' && !$('app').classList.contains('collapsed'); host('sysStats', { on }); }
+function setLoadOpen(open) { loadOpen = open; $('load-top').hidden = !open; $('load-toggle').setAttribute('aria-expanded', String(open)); $('load-panel').classList.toggle('open', open); try { localStorage.setItem('capy.loadOpen', open ? '1' : '0'); } catch { } }
+$('load-toggle').onclick = () => setLoadOpen(!loadOpen);
+document.addEventListener('visibilitychange', watchLoad);
+setLoadOpen(loadOpen);
+
 function setupProgress(text) {
   $('progress-text').textContent = tr(text);
   const m = String(text).match(/(\d+(?:[.,]\d+)?)\s*%/);
@@ -656,36 +707,89 @@ $('progress-stop').onclick = () => host('stop');
 
 /* ---------------- connections ---------------- */
 function capyPreset() { return S.mcp?.presets?.find(p => p.id === 'capybrowser'); }
-function openConnections(tab) { if (tab) connTab = tab; selectConnTab(connTab); openDialog('dlg-connections'); }
-function selectConnTab(tab) { connTab = tab; document.querySelectorAll('#conn-tabs button').forEach(b => b.classList.toggle('on', b.dataset.ctab === tab)); document.querySelectorAll('[data-cpanel]').forEach(p => { p.hidden = p.dataset.cpanel !== tab; }); renderConnections(); }
+function openConnections(tab) { if (tab) connTab = tab; connDetail = null; selectConnTab(connTab); openDialog('dlg-connections'); }
+function selectConnTab(tab) { connTab = tab; connDetail = null; document.querySelectorAll('#conn-tabs button').forEach(b => b.classList.toggle('on', b.dataset.ctab === tab)); renderConnections(); }
 document.querySelectorAll('#conn-tabs button').forEach(b => b.onclick = () => selectConnTab(b.dataset.ctab));
 $('conn-filter').oninput = () => renderConnections();
-function connectorCard(p) {
-  const connecting = p.phase === 'connecting';
-  const status = p.connected ? { text: t('conn.state.on', { n: p.tools }), ok: true } : connecting ? { text: t('conn.state.connecting') } : p.phase === 'error' ? { text: t('conn.state.error') } : null;
-  const buttons = [];
-  if (connecting) buttons.push(btn(t('common.cancel'), () => host('mcpCancel', { id: p.id })));
-  else if (p.connected) { const d = btn(t('common.disconnect'), () => host('mcpDisconnect', { id: p.id })); d.disabled = busy; buttons.push(d); }
-  else { const c = btn(t('common.connect'), () => host('mcpConnect', { id: p.id }), 'btn primary'); c.disabled = busy; buttons.push(c); }
-  if (p.id === 'capybrowser') buttons.push(btn(t('conn.capyPanel'), () => openCapy()));
-  if (p.auth === 'oauth' && !connecting) { const f = iconBtn('close', t('conn.forget'), () => host('mcpForget', { id: p.id })); f.disabled = busy; buttons.push(f); }
-  if (p.custom) { const r = iconBtn('trash', t('conn.remove'), () => host('mcpRemove', { id: p.id })); r.disabled = busy; buttons.push(r); }
-  const row = modelItem({ title: tr(p.name), active: p.connected, badges: status ? [status] : [], desc: tr(p.description), small: p.url || (p.id === 'capybrowser' ? 'capybrowser · uv' : p.package ? p.package + '@' + p.version : ''), buttons });
-  if (p.phase === 'error' && p.error) { const e = el('p', 'err', tr(p.error)); row.querySelector('.meta').append(e); }
-  return row;
+/* App gallery: every connector is a card with its brand mark; a click opens the connector's own page. */
+const MCP_ICONS = window.CAPY_DATA?.mcpIcons || {};
+const CONN_CATS = ['all', 'browser', 'cloud', 'dev', 'docs', 'search', 'work', 'design', 'data', 'memory', 'custom'];
+let connCat = 'all', connDetail = null;
+function hexLuma(hex) { const n = parseInt(hex, 16); const c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; }
+function mcpLogo(p, big) {
+  const box = el('span', 'app-logo' + (big ? ' big' : '')); box.setAttribute('aria-hidden', 'true');
+  const mark = MCP_ICONS[p.icon];
+  if (p.icon === 'capy') { const img = el('img'); img.src = window.CAPY_DATA.avatar; img.alt = ''; box.append(img); box.classList.add('photo'); }
+  else if (mark) {
+    const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg'), path = document.createElementNS(ns, 'path');
+    svg.setAttribute('viewBox', '0 0 24 24'); path.setAttribute('d', mark.path); path.setAttribute('fill', '#' + mark.hex); svg.append(path); box.append(svg);
+    if (hexLuma(mark.hex) > .6) box.classList.add('dark');
+  } else {
+    const words = tr(p.name).replace(/[·(].*$/, '').trim().split(/\s+/).filter(Boolean);
+    box.textContent = ((words[0]?.[0] || '?') + (words[1]?.[0] || '')).toUpperCase();
+    let h = 0; for (const ch of p.id) h = (h * 31 + ch.charCodeAt(0)) % 360; box.style.background = `hsl(${h} 45% 38%)`; box.classList.add('mono');
+  }
+  return box;
+}
+function connState(p) { return p.connected ? { text: t('conn.state.on', { n: p.tools }), ok: true } : p.phase === 'connecting' ? { text: t('conn.state.connecting') } : p.phase === 'error' ? { text: t('conn.state.error'), err: true } : null; }
+function appCard(p) {
+  const card = el('button', 'app-card' + (p.connected ? ' on' : '')); card.type = 'button';
+  const text = el('span', 'app-text'); text.append(el('strong', null, tr(p.name)), el('span', 'app-desc', tr(p.description)));
+  card.append(mcpLogo(p), text);
+  const s = connState(p); if (s) card.append(el('span', 'app-state' + (s.ok ? ' ok' : s.err ? ' err' : ''), s.ok ? '●' : s.err ? '!' : '…'));
+  card.title = tr(p.name); card.onclick = () => { connDetail = p.id; renderConnections(); };
+  return card;
+}
+function connActions(p) {
+  const connecting = p.phase === 'connecting', box = el('div', 'app-actions');
+  if (connecting) box.append(btn(t('common.cancel'), () => host('mcpCancel', { id: p.id })));
+  else if (p.connected) { const d = btn(t('common.disconnect'), () => host('mcpDisconnect', { id: p.id })); d.disabled = busy; box.append(d); }
+  else { const c = btn(t('common.connect'), () => host('mcpConnect', { id: p.id }), 'btn primary big'); c.disabled = busy; box.append(c); }
+  if (p.id === 'capybrowser') box.append(btn(t('conn.capyPanel'), () => openCapy()));
+  if (p.auth === 'oauth' && !connecting) { const f = btn(t('conn.forget'), () => host('mcpForget', { id: p.id })); f.disabled = busy; box.append(f); }
+  if (p.custom) { const r = iconBtn('trash', t('conn.remove'), () => { connDetail = null; host('mcpRemove', { id: p.id }); }); r.disabled = busy; box.append(r); }
+  return box;
+}
+function connInfo(label, value, link) {
+  const row = el('div', 'app-info-row'); row.append(el('span', null, label));
+  const v = link ? btn(value, link, 'linkish') : el('span', 'v', value); row.append(v); return row;
+}
+function renderConnDetail(p) {
+  const box = $('conn-detail'); box.replaceChildren();
+  const back = btn('', () => { connDetail = null; renderConnections(); }, 'btn ghost back'); back.append(icon('chevron'), document.createTextNode(t('conn.back'))); box.append(back);
+  const head = el('div', 'app-head'), title = el('div', 'app-title');
+  title.append(el('h3', null, tr(p.name)), el('p', 'sub', t(p.auth === 'oauth' ? 'conn.auth.oauth' : p.url ? 'conn.auth.none' : 'conn.auth.local') + ' · ' + t('conn.cat.' + (p.category || 'custom'))));
+  head.append(mcpLogo(p, true), title, connActions(p)); box.append(head);
+  const s = connState(p); if (s) box.append(el('p', 'app-status' + (s.ok ? ' ok' : s.err ? ' err' : ''), s.text));
+  if (p.phase === 'error' && p.error) box.append(el('p', 'err', tr(p.error)));
+  box.append(el('p', 'app-about', tr(p.description)));
+  const info = el('div', 'app-info');
+  info.append(connInfo(t('conn.detail.requirement'), tr(p.requirement || '')));
+  info.append(connInfo(t('conn.detail.address'), p.url || (p.id === 'capybrowser' ? 'capybrowser · uv' : p.package ? p.package + '@' + p.version : '')));
+  if (p.source && /^https:\/\//.test(p.source)) info.append(connInfo(t('conn.detail.source'), p.source.replace(/^https:\/\//, '').replace(/\/$/, ''), () => host('mcpOpenSource', { id: p.id })));
+  box.append(info);
+  if (p.connected && p.toolNames?.length) { const tools = el('div', 'app-tools'); tools.append(el('strong', null, t('conn.detail.tools', { n: p.tools }))); const wrap = el('div', 'chips'); p.toolNames.slice(0, 60).forEach(n => wrap.append(el('code', 'chip', n))); tools.append(wrap); box.append(tools); }
 }
 function renderConnections() {
   const presets = S.mcp?.presets || [];
   $('conn-summary').textContent = t('conn.summary', { n: S.mcp?.connected || 0, tools: S.mcp?.totalTools || 0 });
+  const detail = connDetail && presets.find(p => p.id === connDetail);
+  if (connDetail && !detail) connDetail = null;
+  $('conn-detail').hidden = !detail; $('conn-tabs').hidden = !!detail;
+  document.querySelectorAll('[data-cpanel]').forEach(panel => { panel.hidden = !!detail || panel.dataset.cpanel !== connTab; });
+  if (detail) renderConnDetail(detail);
+  const cats = CONN_CATS.filter(c => c === 'all' || presets.some(p => (p.category || 'custom') === c));
+  if (!cats.includes(connCat)) connCat = 'all';
+  $('conn-cats').replaceChildren(...cats.map(c => { const b = btn(t('conn.cat.' + c), () => { connCat = c; renderConnections(); }, 'chip-btn' + (c === connCat ? ' on' : '')); b.setAttribute('aria-pressed', String(c === connCat)); return b; }));
   const q = $('conn-filter').value.trim().toLocaleLowerCase();
-  const list = $('conn-list'); list.replaceChildren(...presets.filter(p => !q || (tr(p.name) + ' ' + tr(p.description)).toLocaleLowerCase().includes(q)).map(connectorCard));
+  const shown = presets.filter(p => (connCat === 'all' || (p.category || 'custom') === connCat) && (!q || (tr(p.name) + ' ' + tr(p.description) + ' ' + p.id).toLocaleLowerCase().includes(q)));
+  $('conn-list').replaceChildren(...(shown.length ? shown.map(appCard) : [el('p', 'empty-list', t('conn.noApps'))]));
   const connected = presets.filter(p => p.connected || p.phase === 'connecting');
-  $('conn-connected').replaceChildren(...(connected.length ? connected.map(connectorCard) : [el('p', 'empty-list', t('conn.none'))]));
+  $('conn-connected').replaceChildren(...(connected.length ? connected.map(appCard) : [el('p', 'empty-list', t('conn.none'))]));
   $('mcp-folder-label').textContent = S.mcp?.folder || t('conn.noFolder');
-  $('mcp-github-write').checked = !!S.mcp?.githubWrite;
   const server = $('mcp-server'), prior = server.value; server.replaceChildren(...presets.filter(p => p.connected).map(p => new Option(tr(p.name), p.id)));
   if ([...server.options].some(o => o.value === prior)) server.value = prior;
-  for (const id of ['mcp-add-url', 'mcp-import', 'registry-search', 'mcp-folder', 'mcp-github-write', 'mcp-find', 'mcp-describe', 'mcp-run']) $(id).disabled = busy;
+  for (const id of ['mcp-add-url', 'mcp-import', 'registry-search', 'mcp-folder', 'mcp-find', 'mcp-describe', 'mcp-run']) $(id).disabled = busy;
 }
 $('mcp-add-url').onclick = () => host('mcpAddUrl', { name: $('mcp-new-name').value.trim(), url: $('mcp-new-url').value.trim() });
 $('mcp-import').onclick = () => host('mcpImport');
@@ -693,7 +797,6 @@ $('registry-search').onclick = () => { registryCursor = ''; host('registrySearch
 $('registry-query').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('registry-search').click(); } };
 $('registry-next').onclick = () => host('registrySearch', { query: $('registry-query').value.trim(), cursor: registryCursor });
 $('mcp-folder').onclick = () => host('mcpFolder');
-$('mcp-github-write').onchange = () => host('mcpGitHubWrite', { enabled: $('mcp-github-write').checked });
 $('mcp-find').onclick = () => host('mcpFindTools', { query: $('mcp-query').value.trim() });
 $('mcp-query').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); $('mcp-find').click(); } };
 $('mcp-describe').onclick = () => host('mcpDescribe', { server: $('mcp-server').value, name: $('mcp-tool').value.trim() });
@@ -781,8 +884,9 @@ function applyState(data) {
 function receive(m) {
   const d = m.data;
   switch (m.type) {
-    case 'state': applyState(d); if (!uiReady) { uiReady = true; setTimeout(() => host('uiReady'), 0); } break;
+    case 'state': applyState(d); if (!uiReady) { uiReady = true; setTimeout(() => { host('uiReady'); watchLoad(); }, 0); } break;
     case 'busy': setBusy(d); break;
+    case 'sysStats': renderLoad(d); break;
     case 'status': setStatus(d); break;
     case 'token': queueToken(d); break;
     case 'work': updateWork(d); break;

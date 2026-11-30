@@ -66,6 +66,11 @@
    <button class="side-item" id="nav-models"><svg><use href="#i-cube"/></svg><span data-i18n="nav.models"></span></button>
   </nav>
   <div class="history" id="history"></div>
+  <section class="load" id="load-panel" data-i18n-aria="load.title">
+   <button class="load-head" id="load-toggle" type="button" aria-expanded="false" aria-controls="load-top"><span data-i18n="load.title"></span><svg class="chev"><use href="#i-chevron"/></svg></button>
+   <div class="load-bars" id="load-bars"></div>
+   <div class="load-top" id="load-top" hidden></div>
+  </section>
   <div class="side-bottom">
    <button class="profile" id="profile-btn" aria-haspopup="menu">
     <img class="avatar sm" alt="" data-avatar>
@@ -226,7 +231,19 @@
     <article class="feature"><span class="eyebrow">CAPYRIVER · 2B</span><h3>CapyRiver Core 2B</h3><p data-i18n="models.f2b"></p><button class="btn primary" id="pick-2b" data-i18n="models.getSelect"></button></article>
     <article class="feature"><span class="eyebrow">CAPYRIVER · 4B</span><h3>CapyRiver Core 4B</h3><p data-i18n="models.f4b"></p><button class="btn primary" id="pick-4b" data-i18n="models.getSelect"></button></article>
    </div>
-   <div class="tabs-h" id="model-tabs"><button data-mtab="gguf" class="on">GGUF</button><button data-mtab="air">AirLLM</button><button data-mtab="peft">LoRA</button></div>
+   <div class="tabs-h" id="model-tabs"><button data-mtab="gguf" class="on">GGUF</button><button data-mtab="air">AirLLM</button><button data-mtab="peft">LoRA</button><button data-mtab="soup">Soup</button></div>
+   <div class="soup-intro" id="soup-intro" hidden>
+    <div class="soup-text">
+     <h3 data-i18n="soup.title"></h3>
+     <p data-i18n="soup.why"></p>
+     <ol><li data-i18n="soup.step1"></li><li data-i18n="soup.step2"></li><li data-i18n="soup.step3"></li><li data-i18n="soup.step4"></li></ol>
+     <p class="hint" data-i18n="soup.chat"></p>
+    </div>
+    <div class="soup-side">
+     <span class="soup-engine" id="soup-engine"></span>
+     <div class="soup-links"><button class="btn" type="button" data-soup-link="site">trysoup.dev</button><button class="btn" type="button" data-soup-link="repo">GitHub</button><button class="btn" type="button" data-soup-link="tasters" data-i18n="soup.tasters"></button><button class="btn" type="button" data-soup-link="paper" data-i18n="soup.paper"></button></div>
+    </div>
+   </div>
    <input type="search" id="model-filter" class="search-input" data-i18n-placeholder="models.filter" data-i18n-aria="models.filter">
    <div class="peft-bar" id="peft-bar" hidden><span id="peft-summary"></span><button class="btn" id="setup-peft" data-i18n="models.setupPeft"></button><button class="btn" id="download-all-peft" data-i18n="models.downloadAllPeft"></button></div>
    <div class="model-list" id="model-list"></div>
@@ -246,14 +263,14 @@
   <header class="dlg-head"><div><h2 id="conn-title" data-i18n="conn.title"></h2><p class="sub" id="conn-summary"></p></div><button class="icon-btn" data-close data-i18n-aria="common.close"><svg><use href="#i-close"/></svg></button></header>
   <div class="dlg-body">
    <div class="tabs-h" id="conn-tabs"><button data-ctab="catalog" class="on" data-i18n="conn.catalog"></button><button data-ctab="connected" data-i18n="conn.connected"></button><button data-ctab="add" data-i18n="conn.add"></button><button data-ctab="tools" data-i18n="conn.tools"></button></div>
-   <div data-cpanel="catalog"><input type="search" id="conn-filter" class="search-input" data-i18n-placeholder="conn.filter" data-i18n-aria="conn.filter"><div class="conn-list" id="conn-list"></div></div>
-   <div data-cpanel="connected" hidden><div class="conn-list" id="conn-connected"></div></div>
+   <div class="app-detail" id="conn-detail" hidden></div>
+   <div data-cpanel="catalog"><input type="search" id="conn-filter" class="search-input" data-i18n-placeholder="conn.filter" data-i18n-aria="conn.filter"><div class="chips cats" id="conn-cats" role="toolbar" data-i18n-aria="conn.catalog"></div><div class="app-grid" id="conn-list"></div></div>
+   <div data-cpanel="connected" hidden><div class="app-grid" id="conn-connected"></div></div>
    <div data-cpanel="add" hidden>
     <div class="block"><strong data-i18n="conn.byUrl"></strong><div class="grid2"><input id="mcp-new-name" data-i18n-placeholder="conn.name"><input id="mcp-new-url" placeholder="https://example.com/mcp"></div><div class="actions"><button class="btn primary" id="mcp-add-url" data-i18n="conn.addBtn"></button></div></div>
     <div class="row"><div><strong data-i18n="conn.import"></strong><p data-i18n="conn.importHint"></p></div><button class="btn" id="mcp-import" data-i18n="conn.importBtn"></button></div>
     <div class="block"><strong data-i18n="conn.registry"></strong><div class="inline"><input id="registry-query" type="search" data-i18n-placeholder="conn.registryPlaceholder"><button class="btn" id="registry-search" data-i18n="common.find"></button></div><div class="conn-list" id="registry-results"></div><button class="btn" id="registry-next" hidden data-i18n="common.more"></button></div>
     <div class="row"><div><strong data-i18n="conn.folder"></strong><p id="mcp-folder-label"></p></div><button class="btn" id="mcp-folder" data-i18n="common.choose"></button></div>
-    <div class="row"><div><strong data-i18n="conn.githubWrite"></strong><p data-i18n="conn.githubWriteHint"></p></div><label class="switch"><input type="checkbox" id="mcp-github-write"><i></i></label></div>
    </div>
    <div data-cpanel="tools" hidden>
     <div class="inline"><input id="mcp-query" type="search" data-i18n-placeholder="conn.toolQuery"><button class="btn" id="mcp-find" data-i18n="common.find"></button></div>

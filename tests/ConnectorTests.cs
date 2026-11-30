@@ -2,8 +2,17 @@ using LocalChat;
 using System.Diagnostics;
 using System.Text.Json;
 int passed=0;void Check(bool ok,string name){if(!ok)throw new Exception(name);Console.WriteLine("PASS "+name);passed++;}void Reject(Action action,string name){try{action();}catch{Check(true,name);return;}throw new Exception("Not rejected: "+name);}
-Check(McpCatalog.All.Any(p=>p.Id=="github")&&!McpCatalog.All.Any(p=>p.Id=="vapi"),"GitHub added; calling provider removed");Check(McpCatalog.All.Length==17,"17 explicit connector presets (CapyBrowser + 16 services), no inflated tool count");
-Check(McpCatalog.All.All(p=>p.Auth is "none" or "oauth"),"every preset is public or OAuth; no API-key presets");Check(McpCatalog.Find("github").Auth=="oauth","GitHub signs in through OAuth, not a personal token");
+Check(!McpCatalog.All.Any(p=>p.Id is "github" or "vapi"),"no GitHub connection (no OAuth App) and no calling provider");Check(McpCatalog.All.Length==66,"66 explicit connector presets (CapyBrowser + 65 services)");
+Check(!McpCatalog.All.Any(p=>p.Id is "stripe" or "paypal" or "square"),"no payment services: a model in auto mode must not move money");
+Check(McpCatalog.All.All(p=>p.Auth is "none" or "oauth"),"every preset is public or OAuth; no API-key presets");
+Check(McpCatalog.All.Select(p=>p.Id).Distinct().Count()==McpCatalog.All.Length,"connector IDs are unique");
+Check(McpCatalog.All.Where(p=>p.Url!="").All(p=>{McpCatalog.ValidateUrl(p.Url);return true;}),"every remote connector has a public HTTPS URL without query or token");
+Check(McpCatalog.All.Where(p=>p.Auth=="oauth").All(p=>p.Url!=""),"OAuth connectors are remote URLs signed in by mcp-remote");
+Check(McpCatalog.All.All(p=>p.Category is "browser" or "cloud" or "dev" or "docs" or "search" or "work" or "design" or "data" or "memory"),"every connector has a gallery category");
+string iconFile=AppContext.BaseDirectory;while(!File.Exists(Path.Combine(iconFile,"src","ui","mcp-icons.json")))iconFile=Path.GetDirectoryName(iconFile.TrimEnd(Path.DirectorySeparatorChar))??throw new Exception("mcp-icons.json not found");
+using(var icons=JsonDocument.Parse(File.ReadAllText(Path.Combine(iconFile,"src","ui","mcp-icons.json")))){Check(McpCatalog.All.All(p=>p.Icon is "" or "capy"||icons.RootElement.TryGetProperty(p.Icon,out _)),"every connector icon key exists in mcp-icons.json");}
+Check(Soup.ConfigText(Soup.Get("soup-qwen3-8b")).Contains("stream_layers: true")&&Soup.ConfigText(Soup.Get("soup-qwen3-8b")).Contains("batch_size: 1"),"Soup config streams layers with batch 1 for a 4 GB GPU");
+Check(Soup.Models.All(m=>!m.Repo.StartsWith("meta-llama/")),"Soup models are ungated: no Hugging Face token needed");
 Check(!CapyBrowser.Tools.Contains("call_tool")&&CapyBrowser.Preset.Source==CapyBrowser.Repository,"CapyBrowser: browser tools only, no retired website");
 var imported=McpCatalog.Import("""{"mcpServers":{"MyDocs":{"url":"https://learn.microsoft.com/api/mcp"},"MyGitHub":{"type":"http","url":"https://api.githubcopilot.com/mcp/x/all/readonly","headers":{"X-MCP-Toolsets":"repos,issues"}},"Local":{"command":"npx","args":["-y","@modelcontextprotocol/server-memory@2.0.1"]}}}""");
 Check(imported[1].Preset().Auth=="oauth"&&imported[2].Preset().Auth=="none","imported URL servers sign in through OAuth");
@@ -30,15 +39,16 @@ using(var schema=JsonDocument.Parse("{}")){
 }
 string folder=Path.Combine(Path.GetTempPath(),"nora-connectors-"+Guid.NewGuid().ToString("N"));Directory.CreateDirectory(folder);
 try{
- var preset=McpCatalog.Find("github");var info=McpCatalog.Start(preset,folder,"",true,null,"test-only-not-a-real-token",false);Check(!info.Arguments.Contains("test-only"),"OAuth token absent from process command line");Check(info.Environment["CAPYRIVER_MCP_AUTH"]=="Bearer test-only-not-a-real-token","OAuth token delivered only to connector env");Check(info.Arguments.Contains("/x/all/readonly"),"GitHub read-only by default");Check(McpCatalog.Start(preset,folder,"",true,null,"test-only",true).Arguments.Contains("/x/all\""),"GitHub write requires explicit mode");
+ var info=McpCatalog.Start(McpCatalog.Find("notion"),folder,"",true);Check(info.Arguments.Contains("https://mcp.notion.com/mcp")&&!info.Arguments.Contains("Authorization"),"OAuth service starts through mcp-remote with no Authorization header");Check(!info.Environment.Keys.Any(k=>k.StartsWith("CAPYRIVER_MCP_AUTH")),"no auth value passed in connector env");
  string mock=Path.Combine(folder,"large.cjs");File.WriteAllText(mock,"""
 const rl=require('readline').createInterface({input:process.stdin});const send=o=>process.stdout.write(JSON.stringify(o)+'\n');
 rl.on('line',s=>{const q=JSON.parse(s);if(!q.id)return;if(q.method==='initialize')send({jsonrpc:'2.0',id:q.id,result:{protocolVersion:'2024-11-05',capabilities:{tools:{}},serverInfo:{name:'large-test-only',version:'1'}}});if(q.method==='tools/list'){let offset=q.params.cursor?250:0;let tools=Array.from({length:offset?200:250},(_,i)=>({name:'fixture_'+(offset+i),description:'Test-only fixture, not an advertised feature',inputSchema:{type:'object'}}));send({jsonrpc:'2.0',id:q.id,result:{tools,...(!offset?{nextCursor:'page2'}:{})}})}if(q.method==='tools/call')send({jsonrpc:'2.0',id:q.id,result:{content:[{type:'text',text:q.params.name+' executed'}]}})});
 """);
  var pi=new ProcessStartInfo("node"){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};pi.ArgumentList.Add(mock);using(var client=new McpClient(pi)){await client.Initialize(CancellationToken.None);Check(client.Tools.Count==450,"450 mock tools loaded with pagination (not counted as shipped features)");Check(client.Describe("fixture_449").Name=="fixture_449","tool past first 300 remains discoverable");using var j=JsonDocument.Parse("{}");Check((await client.Call("fixture_449",j.RootElement,CancellationToken.None)).Contains("fixture_449 executed"),"tool #450 invocable by exact schema/name");}
  if(args.Contains("--live")){
-  foreach(var id in new[]{"deepwiki","microsoft","cloudflare-docs"}){
-   using var c=new McpClient(McpCatalog.Start(McpCatalog.Find(id),folder,"",false));using var timeout=new CancellationTokenSource(TimeSpan.FromMinutes(3));await c.Initialize(timeout.Token);Check(c.Tools.Count>0,id+" live remote initialize + discovery");
+  Directory.CreateDirectory("verification-3.6");
+  foreach(var id in McpCatalog.All.Where(p=>p.Url!=""&&p.Auth=="none").Select(p=>p.Id)){
+   using var c=new McpClient(McpCatalog.Start(McpCatalog.Find(id),folder,"",OperatingSystem.IsWindows()));using var timeout=new CancellationTokenSource(TimeSpan.FromMinutes(3));await c.Initialize(timeout.Token);Check(c.Tools.Count>0,id+" live remote initialize + discovery");
    File.WriteAllText("verification-3.6/remote-"+id+".json",JsonSerializer.Serialize(c.Tools.Select(t=>new{t.Name,t.Description}),Disk.Json));
    if(id=="microsoft"){
     var search=c.Describe("microsoft_docs_search");Check(search.Schema.GetProperty("properties").TryGetProperty("query",out _),"Microsoft search schema exposes query");using var j=JsonDocument.Parse("{\"query\":\"C# .NET 8 getting started\"}");string result=await c.Call(search.Name,j.RootElement,timeout.Token);Check(!result.StartsWith("MCP TOOL FAILED")&&result.Contains("learn.microsoft.com"),"Microsoft actual documentation search succeeds");
@@ -46,5 +56,5 @@ rl.on('line',s=>{const q=JSON.parse(s);if(!q.id)return;if(q.method==='initialize
 
   }
  }
-}finally{Directory.Delete(folder,true);}
+}finally{for(int attempt=0;attempt<5;attempt++){try{Directory.Delete(folder,true);break;}catch(IOException){Thread.Sleep(1000);}}}
 Console.WriteLine($"{passed} connector checks passed");

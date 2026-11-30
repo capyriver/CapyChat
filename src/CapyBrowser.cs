@@ -16,7 +16,7 @@ static class CapyBrowser {
  public static readonly McpPreset Preset=new(Id,"CapyBrowser · браузер для модели",
   "Поиск в интернете, открытие страниц, клики, ввод текста и прокрутка в твоём Chrome, Edge, Brave, Chromium или Vivaldi. Каждая страница сжимается в короткий текст с пронумерованными элементами, чтобы даже маленькая локальная модель точно нажимала нужное.",
   Repository,"capybrowser","main",
-  "Нужны uv и браузер на Chromium (Chrome, Edge, Brave, Chromium, Vivaldi). Firefox и Safari не поддерживаются. Код: "+Repository+" · MIT.");
+  "Нужны uv и браузер на Chromium (Chrome, Edge, Brave, Chromium, Vivaldi). Firefox и Safari не поддерживаются. Код: "+Repository+" · MIT.","","none","browser","capy");
 
  static string UserBin=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),".local","bin");
  static string? OnPath(string name){
@@ -44,14 +44,16 @@ static class CapyBrowser {
   throw new McpRuntimeException("CapyBrowser не установлен. Открой окно CapyBrowser и нажми «Установить».");
  }
  /// <summary>Installs or updates CapyBrowser with uv straight from the GitHub repository.</summary>
+ /// <summary>Returns uv, installing it with Astral's official installer when allowed and missing.</summary>
+ public static async Task<string> EnsureUv(bool installUv,CancellationToken ct){
+  if(Uv is string found)return found;
+  if(!installUv)throw new McpRuntimeException("uv не найден.");
+  var shell=Path.Combine(Environment.SystemDirectory,"WindowsPowerShell","v1.0","powershell.exe");
+  var setup=await SafeProcess.Run(shell,new[]{"-NoProfile","-ExecutionPolicy","ByPass","-Command","irm "+UvInstaller+" | iex"},300,ct);
+  return setup.Exit==0&&Uv is string uv?uv:throw new McpRuntimeException("Не удалось установить uv. Установи его вручную: https://docs.astral.sh/uv/ и повтори.");
+ }
  public static async Task<string> Install(bool installUv,CancellationToken ct){
-  string? uv=Uv;
-  if(uv==null){
-   if(!installUv)throw new McpRuntimeException("uv не найден.");
-   var shell=Path.Combine(Environment.SystemDirectory,"WindowsPowerShell","v1.0","powershell.exe");
-   var setup=await SafeProcess.Run(shell,new[]{"-NoProfile","-ExecutionPolicy","ByPass","-Command","irm "+UvInstaller+" | iex"},300,ct);
-   uv=Uv;if(setup.Exit!=0||uv==null)throw new McpRuntimeException("Не удалось установить uv. Установи его вручную: https://docs.astral.sh/uv/ и повтори.");
-  }
+  string uv=await EnsureUv(installUv,ct);
   var install=await SafeProcess.Run(uv,new[]{"tool","install","--force","--quiet",Archive},600,ct);
   if(install.Exit!=0)throw new McpRuntimeException("Установка CapyBrowser не завершена: "+Tail(install.Error.Length>0?install.Error:install.Output));
   await SafeProcess.Run(uv,new[]{"tool","update-shell"},60,ct);
