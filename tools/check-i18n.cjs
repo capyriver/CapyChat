@@ -38,7 +38,7 @@ const families = {
   'access.': ['0', '1', '2', '0hint', '1hint', '2hint', 'short.0', 'short.1', 'short.2'],
   'theme.': ['system', 'dark', 'light'],
   'suggest.': ['codePrompt', 'webPrompt', 'explainPrompt'],
-  'capy.': ['t1Prompt', 't2Prompt', 't3Prompt', ...['web_search', 'open_url', 'click', 'type_text', 'scroll', 'go_back', 'list_connectors', 'find_tools', 'call_tool'].map(x => 'tool.' + x), 'cmd.win', 'cmd.unix', 'cmd.uvx', 'cmd.ui', 'cmd.json'],
+  'capy.': ['t1Prompt', 't2Prompt', 't3Prompt', ...['web_search', 'open_url', 'click', 'type_text', 'scroll', 'go_back'].map(x => 'tool.' + x), 'cmd.install', 'cmd.uvx', 'cmd.json'],
 };
 for (const [prefix, names] of Object.entries(families)) for (const n of names) used.add(prefix + n);
 for (const key of used) if (!dict[key]) problems.push(`ui: key "${key}" is used but not defined`);

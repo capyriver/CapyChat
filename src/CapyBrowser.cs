@@ -1,20 +1,21 @@
 using System.Diagnostics;
 namespace LocalChat;
-/// <summary>CapyBrowser (github.com/capyriver/CapyBrowser) replaces the old embedded WebView browser.
-/// It is a stdio MCP server that drives the user's own Chrome / Edge / Brave / Chromium / Vivaldi over CDP
-/// and also routes extra connectors from capy.yaml (list_connectors, find_tools, call_tool).
-/// Install and run commands match https://capybrowser.pages.dev/.</summary>
+/// <summary>CapyBrowser (github.com/capyriver/CapyBrowser) is the browser for the local model: a stdio MCP server
+/// that drives the user's own Chrome / Edge / Brave / Chromium / Vivaldi over CDP and turns every page into a short
+/// text view with numbered elements, so even a 4B model can click and type precisely.
+/// The project website and its one-line web installers were retired; install comes straight from the GitHub repository.
+/// CapyBrowser's own local web panel ("capybrowser ui", 127.0.0.1) and its capy.yaml secrets are not used by the app:
+/// other MCP services are connected in the app itself through OAuth.</summary>
 static class CapyBrowser {
  public const string Id="capybrowser";
- public const string Site="https://capybrowser.pages.dev/";
  public const string Repository="https://github.com/capyriver/CapyBrowser";
  public const string Archive="https://github.com/capyriver/CapyBrowser/archive/refs/heads/main.zip";
  public const string GitSource="git+https://github.com/capyriver/CapyBrowser";
  public const string UvInstaller="https://astral.sh/uv/install.ps1";
- public static readonly string[] Tools={"web_search","open_url","click","type_text","scroll","go_back","list_connectors","find_tools","call_tool"};
- public static readonly McpPreset Preset=new(Id,"CapyBrowser · браузер и коннекторы",
-  "Поиск в интернете, открытие страниц, клики, ввод текста и прокрутка в твоём Chrome, Edge, Brave, Chromium или Vivaldi. Через capy.yaml добавляет другие MCP: list_connectors, find_tools, call_tool.",
-  Site,"capybrowser","main",
+ public static readonly string[] Tools={"web_search","open_url","click","type_text","scroll","go_back"};
+ public static readonly McpPreset Preset=new(Id,"CapyBrowser · браузер для модели",
+  "Поиск в интернете, открытие страниц, клики, ввод текста и прокрутка в твоём Chrome, Edge, Brave, Chromium или Vivaldi. Каждая страница сжимается в короткий текст с пронумерованными элементами, чтобы даже маленькая локальная модель точно нажимала нужное.",
+  Repository,"capybrowser","main",
   "Нужны uv и браузер на Chromium (Chrome, Edge, Brave, Chromium, Vivaldi). Firefox и Safari не поддерживаются. Код: "+Repository+" · MIT.");
 
  static string UserBin=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),".local","bin");
@@ -28,7 +29,7 @@ static class CapyBrowser {
  public static string? Uv=>Find("uv.exe");
  public static string? Uvx=>Find("uvx.exe");
  public static string? Executable=>Find("capybrowser.exe");
- public static object Status()=>new{installed=Executable!=null,uv=Uv!=null,path=Executable??"",site=Site,repository=Repository,tools=Tools};
+ public static object Status()=>new{installed=Executable!=null,uv=Uv!=null,path=Executable??"",repository=Repository,tools=Tools};
 
  static ProcessStartInfo Stdio(string file,string root){
   var info=new ProcessStartInfo(file){UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,WorkingDirectory=root,
@@ -40,9 +41,9 @@ static class CapyBrowser {
  public static ProcessStartInfo Start(string root){
   if(Executable is string exe)return Stdio(exe,root);
   if(Uvx is string uvx){var info=Stdio(uvx,root);info.ArgumentList.Add("--from");info.ArgumentList.Add(GitSource);info.ArgumentList.Add("capybrowser");return info;}
-  throw new McpRuntimeException("CapyBrowser не установлен. Открой панель CapyBrowser и нажми «Установить» или выполни в PowerShell: irm capybrowser.pages.dev | iex");
+  throw new McpRuntimeException("CapyBrowser не установлен. Открой окно CapyBrowser и нажми «Установить».");
  }
- /// <summary>Installs or updates CapyBrowser with uv, the same steps as the site's install.ps1.</summary>
+ /// <summary>Installs or updates CapyBrowser with uv straight from the GitHub repository.</summary>
  public static async Task<string> Install(bool installUv,CancellationToken ct){
   string? uv=Uv;
   if(uv==null){
@@ -56,13 +57,7 @@ static class CapyBrowser {
   await SafeProcess.Run(uv,new[]{"tool","update-shell"},60,ct);
   return Executable??throw new McpRuntimeException("uv завершился без ошибки, но capybrowser.exe не найден в "+UserBin);
  }
- /// <summary>Opens CapyBrowser's own local control panel ("capybrowser ui").</summary>
- public static void OpenPanel(){
-  var exe=Executable??throw new McpRuntimeException("Сначала установи CapyBrowser.");
-  var info=new ProcessStartInfo(exe){UseShellExecute=false,CreateNoWindow=true,WorkingDirectory=AppPaths.Root};info.Environment["CAPYBROWSER_CONFIG"]=ConfigPath;info.ArgumentList.Add("ui");
-  Process.Start(info)?.Dispose();
- }
- /// <summary>capy.yaml lives in the app data folder, not in whatever folder the app was started from.</summary>
+ /// <summary>Browser settings only (headed mode, language, page size); kept in the app data folder.</summary>
  public static string ConfigPath=>Path.Combine(AppPaths.Root,"capy.yaml");
  static string Tail(string text){text=text.Trim();return text.Length>400?"…"+text[^400..]:text;}
 }

@@ -711,12 +711,12 @@ function mcpMatches(matches) {
 }
 
 /* ---------------- CapyBrowser ---------------- */
-const CAPY_TOOLS = ['web_search', 'open_url', 'click', 'type_text', 'scroll', 'go_back', 'list_connectors', 'find_tools', 'call_tool'];
+// The CapyBrowser website, its one-line web installers and the local "capybrowser ui" panel are gone:
+// install comes straight from GitHub, and other MCP services are connected in Connections through OAuth.
+const CAPY_TOOLS = ['web_search', 'open_url', 'click', 'type_text', 'scroll', 'go_back'];
 const CAPY_COMMANDS = [
-  ['capy.cmd.win', 'irm capybrowser.pages.dev | iex'],
-  ['capy.cmd.unix', 'curl -fsSL capybrowser.pages.dev | sh'],
+  ['capy.cmd.install', 'uv tool install --force https://github.com/capyriver/CapyBrowser/archive/refs/heads/main.zip'],
   ['capy.cmd.uvx', 'uvx --from git+https://github.com/capyriver/CapyBrowser capybrowser'],
-  ['capy.cmd.ui', 'capybrowser ui'],
   ['capy.cmd.json', '{"mcpServers":{"capybrowser":{"command":"capybrowser"}}}'],
 ];
 function openCapy() { renderCapy(); openDialog('dlg-capy'); host('capybrowserRefresh'); }
@@ -730,11 +730,12 @@ function renderCapy() {
   const phase = p.phase || 'idle'; $('capy-step-connect').classList.toggle('done', connected);
   $('capy-connect-state').textContent = connected ? t('conn.state.on', { n: p.tools || 0 }) : phase === 'connecting' ? t('conn.state.connecting') : phase === 'error' ? tr(p.error) || t('conn.state.error') : t('capy.notConnected');
   $('capy-connect').textContent = connected ? t('common.disconnect') : t('common.connect'); $('capy-connect').className = 'btn' + (connected ? '' : ' primary');
-  $('capy-connect').disabled = busy || (!installed && !info.uv); $('capy-panel').disabled = !installed;
+  $('capy-connect').disabled = busy || (!installed && !info.uv);
+  $('capy-mcp-state').textContent = t('conn.summary', { n: S.mcp?.connected || 0, tools: S.mcp?.totalTools || 0 });
 }
 $('capy-install').onclick = () => host('capybrowserInstall');
 $('capy-connect').onclick = () => host(capyPreset()?.connected ? 'mcpDisconnect' : 'mcpConnect', { id: 'capybrowser' });
-$('capy-panel').onclick = () => host('capybrowserPanel');
+$('capy-mcp').onclick = () => { closeDialog(); openConnections(); };
 document.querySelectorAll('[data-capy-try]').forEach(b => b.onclick = () => { closeDialog(); $('prompt').value = t('capy.' + b.dataset.capyTry + 'Prompt'); autosize(); updateSend(); $('prompt').focus({ preventScroll: true }); });
 function buildCapyStatic() {
   $('capy-tools').replaceChildren(...CAPY_TOOLS.map(name => { const d = el('div'); d.append(el('code', null, name), el('p', null, t('capy.tool.' + name))); return d; }));

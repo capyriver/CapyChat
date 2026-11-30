@@ -17,7 +17,7 @@ partial class MainWindow {
   string instructions="\n"+(settings.ContextTokens<=4096?ToolProtocol.Compact:ToolProtocol.Instructions);
   instructions+="\nLIVE CAPABILITIES (host state): Browser DOM tools are available; "+(browser!=null&&!browser.IsDisposed?"browser already open.":"browser opens on demand.")+" Connected MCP servers: "+string.Join(", ",mcpClients.Where(kv=>kv.Value.Active).Select(kv=>kv.Key+" ("+kv.Value.Tools.Count+" tools)"))+". Never infer capabilities from old chat text.";
   var liveTools=FindMcpTools(task.Goal,"",6);if(liveTools.Length==0)liveTools=FindMcpTools("","",6);
-  if(liveTools.Length>0)instructions+="\nACTUAL MCP tool index: "+JsonSerializer.Serialize(liveTools.Select(t=>new{t.Server,t.Name,Description=settings.ContextTokens<=4096?"":t.Description}),Disk.Json);
+  if(liveTools.Length>0)instructions+="\nACTUAL MCP tools (server / name — what it does):\n"+string.Join("\n",liveTools.Select((t,i)=>"["+(i+1)+"] "+t.Server+" / "+t.Name+(t.Description!=""?" — "+(t.Description.Length>(settings.ContextTokens<=4096?60:200)?t.Description[..(settings.ContextTokens<=4096?60:200)]+"…":t.Description).ReplaceLineEndings(" "):"")));
   var progress=new AgentProgress();var cycle=new AgentCycleGuard();int missingAction=0,failedRepeats=0;string repair="";
   var discovery=new Dictionary<string,string>();mcpDescribed.Clear();
   if(AgentRouting.NeedsTools(task.Goal))foreach(var match in liveTools.Take(3)){

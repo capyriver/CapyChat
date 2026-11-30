@@ -23,7 +23,7 @@ partial class MainWindow {
   if(!call.tool.StartsWith("browser_"))return null;
   if(!CapyBrowserActive)return "CapyBrowser не подключён. Открой CapyBrowser и нажми «Подключить», затем повтори задачу.";
   var routed=CapyBrowserRoute(call);
-  if(routed==null)return "В CapyBrowser этого действия нет. Используй web_search, open_url, click, type_text, scroll или go_back.";
+  if(routed==null)return "В CapyBrowser этого действия нет. Используй browser_search, browser_open, browser_click, browser_type, browser_scroll или browser_back.";
   mcpDescribed.Add(CapyBrowser.Id+"/"+routed.name);
   return await ExecuteMcp(routed,ct);
  }
@@ -33,7 +33,7 @@ partial class MainWindow {
   string plan=hasUv
    ?"Будет выполнено:\nuv tool install --force "+CapyBrowser.Archive
    :"uv не найден. Сначала будет установлен uv официальным установщиком:\nirm "+CapyBrowser.UvInstaller+" | iex\n\nЗатем:\nuv tool install --force "+CapyBrowser.Archive;
-  if(!await ConfirmAsync(AppPaths.Product+" · CapyBrowser","Установить или обновить CapyBrowser?\n\n"+plan+"\n\nЭто те же шаги, что и команда с "+CapyBrowser.Site+". Код запускается с правами твоего пользователя Windows."))return;
+  if(!await ConfirmAsync(AppPaths.Product+" · CapyBrowser","Установить или обновить CapyBrowser?\n\n"+plan+"\n\nПакет берётся из репозитория "+CapyBrowser.Repository+". Код запускается с правами твоего пользователя Windows."))return;
   var cancel=new CancellationTokenSource();busy=true;setupCancel=cancel;Post("busy",true);Post("status","Устанавливаю CapyBrowser…");
   try{
    string exe=await CapyBrowser.Install(!hasUv,cancel.Token);

@@ -104,7 +104,6 @@ partial class MainWindow:Form {
    case "chooseOutput":RequireIdle();ChooseOutput();State();break;
    case "browser":RequireIdle();EnableBrowserTools();State();await GetBrowser();SetBrowserSplit(true);PublishBrowser();break;
    case "capybrowserInstall":RequireIdle();await InstallCapyBrowser();break;
-   case "capybrowserPanel":CapyBrowser.OpenPanel();Post("toast","Открываю панель CapyBrowser (capybrowser ui)");break;
    case "capybrowserRefresh":State();break;
    case "browserExpand":await GetBrowser();SetBrowserSplit(true);break;
    case "browserCollapse":SetBrowserSplit(false);break;
