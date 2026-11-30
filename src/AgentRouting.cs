@@ -6,7 +6,7 @@ static class AgentRouting {
   string q=question.Trim().ToLowerInvariant();
   if(!Regex.IsMatch(q,@"^(?:(?:пожалуйста|давай)\s+)?(?:подключи(?:ть)?|соедини|connect|reconnect|переподключи)\b"))return null;
   if(Regex.IsMatch(q,@"созда|загрузи|опублику|deploy|сделай"))return null;
-  foreach(var (pattern,id) in new[]{("cloudflare|клоудфл|клаудфл","cloudflare"),("github|гитхаб","github"),("notion|ноушен|нотион","notion"),("linear|линеар","linear"),("memory bank|мемори банк","memory-bank"),("aim|граф памяти","aim-memory")})if(Regex.IsMatch(q,pattern))return id;
+  foreach(var (pattern,id) in new[]{("cloudflare|клоудфл|клаудфл","cloudflare"),("notion|ноушен|нотион","notion"),("linear|линеар","linear"),("memory bank|мемори банк","memory-bank"),("aim|граф памяти","aim-memory")})if(Regex.IsMatch(q,pattern))return id;
   return null;
  }
  public static bool RequiresExternalAction(string question)=>Regex.IsMatch(question,@"(?is)опублику|запусти.*(?:домен|cloudflare|клоуд|клауд)|(?:загрузи|разверни|deploy|publish).*(?:сайт|cloudflare|клоуд|клауд|workers|pages)|(?:сделай|создай).*(?:на\s+(?:cloudflare|клоуд|клауд))|(?:напиши|отправь).*в\s+(?:телеграм|telegram)");

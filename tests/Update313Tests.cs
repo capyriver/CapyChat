@@ -1,7 +1,7 @@
 using LocalChat;
 using System.Text.Json;
 int passed=0;void Check(bool ok,string label){if(!ok)throw new Exception(label);passed++;Console.WriteLine("PASS "+label);}
-foreach(var (q,id) in new[]{("подключи Cloudflare","cloudflare"),("Connect GitHub","github"),("давай подключи ноушен","notion"),("переподключи Cloudflare","cloudflare"),("подключить Cloudflare","cloudflare")})Check(AgentRouting.ConnectionIntent(q)==id,"explicit connection: "+q);
+foreach(var (q,id) in new[]{("подключи Cloudflare","cloudflare"),("Connect Linear","linear"),("давай подключи ноушен","notion"),("переподключи Cloudflare","cloudflare"),("подключить Cloudflare","cloudflare")})Check(AgentRouting.ConnectionIntent(q)==id,"explicit connection: "+q);
 foreach(var q in new[]{"ты уже подключен к клоудфлор?","создай сайт и загрузи на клоудфлор ты подключен уже","привет ты подключен к Cloudflare через MCP верно?","не подключай Cloudflare","Do not connect GitHub","создай сайт","Cloudflare подключён","подключи Cloudflare и создай сайт"})Check(AgentRouting.ConnectionIntent(q)==null,"task/status not swallowed: "+q);
 foreach(var q in new[]{"Привет","Сколько будет 2+2?","Объясни рекурсию","создай сайт и дай готовый ZIP","напиши код калькулятора","сделай скрипт Python","create website for cafe"})Check(!AgentRouting.NeedsTools(q),"code generation does not browse: "+q);
 foreach(var q in new[]{"создай сайт и загрузи на Cloudflare","напиши код и опубликуй сайт","открой браузер","создай сайт используя браузер"})Check(AgentRouting.NeedsTools(q),"real external tasks keep tools: "+q);

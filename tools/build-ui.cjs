@@ -16,6 +16,7 @@ const data = {
   languageNames: { ru: 'Русский', en: 'English', 'zh-CN': '简体中文', kk: 'Қазақша' },
   ui: json(ui('i18n/ui.json')),
   backend,
+  mcpIcons: json(ui('mcp-icons.json')),
 };
 let html = read(ui('index.html'));
 const parts = { '/*@@CSS@@*/': read(ui('app.css')), '/*@@DATA@@*/': 'window.CAPY_DATA=' + safe(data) + ';', '/*@@JS@@*/': read(ui('app.js')) };
@@ -36,7 +37,7 @@ if (process.argv.includes('--preview')) {
     kk: ['Сақтық көшірме скрипті', '2.0 шығарылым жоспары', 'WebView2 журналын талдау', 'GGUF кванттауларын салыстыру', 'Сайтқа идеялар', 'Үлкен файлдың SHA-256 мәнін оны жадқа толық жүктемей есептейтін Python функциясын жаз.', '## Шешім\n\nФайл **64 КБ бөліктермен** оқылады, сондықтан жад өспейді:', 'Кез келген өлшемдегі файлмен жұмыс істейді', 'Шақыру', 'Өлшемі', 'Уақыты', 'Прогресті де көрсете аласың ба?'] }[process.env.LANG_PREVIEW || 'ru'];
   const NEW = { ru: 'Новый чат', en: 'New chat', 'zh-CN': '新聊天', kk: 'Жаңа чат' }[process.env.LANG_PREVIEW || 'ru'];
   const sample = {
-    appVersion: '2.0.0', appName: 'CapyChat AI', noraV3Ready: true, activeModelName: 'Qwen3 4B Instruct',
+    appVersion: '2.0.1', appName: 'CapyChat AI', noraV3Ready: true, activeModelName: 'Qwen3 4B Instruct',
     settings: { interfaceLanguage: process.env.LANG_PREVIEW || 'ru', interfaceTheme: process.env.THEME_PREVIEW || 'dark', mode: 2, responseMode: 0, accessMode: 1, unifiedAgent: true, toolMode: true, contextTokens: 4096, maxTokens: 1024, temperature: 0.7, systemPrompt: '', ggufModel: 'C:\\models\\Qwen3-4B.gguf', skillIds: ['a'] },
     sessions: [
       { id: 'c1', title: L[0], updatedAt: iso(0) },
@@ -59,7 +60,7 @@ if (process.argv.includes('--preview')) {
     repos: [{ id: 'r1', name: 'capyriver/CapyBrowser', url: 'https://github.com/capyriver/CapyBrowser', branch: 'main', fileCount: 42, paths: ['browser_mcp.py', 'README.md'] }],
     mcp: { connected: 1, totalTools: 9, folder: '', presets: [
       { id: 'capybrowser', name: 'CapyBrowser · браузер и коннекторы', description: 'Поиск в интернете, открытие страниц, клики, ввод текста и прокрутка в твоём Chrome, Edge, Brave, Chromium или Vivaldi. Через capy.yaml добавляет другие MCP: list_connectors, find_tools, call_tool.', connected: true, phase: 'connected', tools: 9 },
-      { id: 'github', name: 'GitHub', description: 'Репозитории, файлы, issues, pull requests, Actions и другие доступные toolsets.', url: 'https://api.githubcopilot.com/mcp/x/all/readonly', auth: 'bearer', phase: 'idle' },
+      { id: 'linear', name: 'Linear', description: 'Задачи, проекты, комментарии и рабочие процессы команды.', url: 'https://mcp.linear.app/mcp', auth: 'oauth', phase: 'idle' },
       { id: 'notion', name: 'Notion', description: 'Страницы, базы и поиск в разрешённом рабочем пространстве.', url: 'https://mcp.notion.com/mcp', auth: 'oauth', phase: 'error', error: 'Подключение не завершено: проверь интернет, разрешения OAuth и доступность MCP-сервера. Секреты и журнал авторизации не выводятся.' },
     ] },
     capybrowser: { installed: true, uv: true },
