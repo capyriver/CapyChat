@@ -1,4 +1,6 @@
 {
+"Проверь интернет и повтори подключение.": ["Check your internet connection and connect again.", "请检查网络后重新连接。", "Интернетті тексеріп, қайта қосылыңыз."],
+"MCP-сервер завершился": ["The MCP server stopped", "MCP 服务器已退出", "MCP сервері тоқтады"],
 "Актуальная документация фреймворка Astro.": ["Up-to-date documentation for the Astro framework.", "Astro 框架的最新文档。", "Astro фреймворкінің өзекті құжаттамасы."],
 "Анализ DNS-запросов и рекомендации по настройке зон.": ["DNS query analysis and zone configuration advice.", "DNS 查询分析和区域配置建议。", "DNS сұрауларын талдау және аймақтарды баптау бойынша ұсыныстар."],
 "Баг-репорты Jam: записи экрана, логи консоли и сетевые запросы.": ["Jam bug reports: screen recordings, console logs and network requests.", "Jam 错误报告：屏幕录像、控制台日志和网络请求。", "Jam баг-есептері: экран жазбалары, консоль журналдары және желі сұраулары."],

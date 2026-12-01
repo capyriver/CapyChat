@@ -104,7 +104,7 @@ static class McpCatalog {
   if(portable!=null){
    var direct=new ProcessStartInfo(Path.Combine(portable,"node.exe")){UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardInputEncoding=new System.Text.UTF8Encoding(false),StandardOutputEncoding=new System.Text.UTF8Encoding(false),StandardErrorEncoding=new System.Text.UTF8Encoding(false),WorkingDirectory=root};
    direct.ArgumentList.Add(Path.Combine(portable,"node_modules","npm","bin","npx-cli.js"));foreach(var a in args)direct.ArgumentList.Add(a);
-   CleanEnvironment(direct);direct.Environment["PATH"]=portable+Path.PathSeparator+((direct.Environment.TryGetValue("PATH",out var oldPath)?oldPath:"")??"");return direct;
+   CleanEnvironment(direct);direct.Environment["npm_config_update_notifier"]="false";direct.Environment["PATH"]=portable+Path.PathSeparator+((direct.Environment.TryGetValue("PATH",out var oldPath)?oldPath:"")??"");return direct;
   }
   var info=new ProcessStartInfo{FileName=windows?"cmd.exe":"npx",UseShellExecute=false,CreateNoWindow=true,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true,StandardInputEncoding=new System.Text.UTF8Encoding(false),StandardOutputEncoding=new System.Text.UTF8Encoding(false),StandardErrorEncoding=new System.Text.UTF8Encoding(false),WorkingDirectory=root};
   if(windows){if(args.Any(a=>a.IndexOfAny(new[]{'"','%','!','&','|','<','>','^','\r','\n'})>=0))throw new Exception("Аргумент содержит символы, небезопасные для Windows cmd. Используй env-ссылки для секретов.");info.Arguments="/d /s /c \"npx "+string.Join(" ",args.Select(a=>"\""+a+"\""))+"\"";}else foreach(var a in args)info.ArgumentList.Add(a);

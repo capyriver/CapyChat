@@ -23,7 +23,7 @@ const banner = `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.
   <text x="84" y="260" textLength="640" lengthAdjust="spacingAndGlyphs" font-family="${font}" font-size="22" fill="#B99D84">Runs on your PC · 4 languages · web access via CapyBrowser</text>
   <rect x="84" y="292" width="470" height="50" rx="25" fill="#120C08" stroke="#E9A94F" stroke-opacity="0.7"/>
   <g transform="translate(106 305)" fill="#FFE2B8"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v7H3zM14 15h7v7h-7z"/></g>
-  <text x="142" y="324" textLength="392" lengthAdjust="spacingAndGlyphs" font-family="JetBrains Mono, Consolas, monospace" font-size="19" fill="#FFE2B8">Windows x64 · v2.0.1 · portable ZIP</text>
+  <text x="142" y="324" textLength="392" lengthAdjust="spacingAndGlyphs" font-family="JetBrains Mono, Consolas, monospace" font-size="19" fill="#FFE2B8">Windows x64 · v2.0.2 · portable ZIP</text>
 </svg>
 `;
 const lines = ['Local AI chat · runs on your PC', 'Русский · English · 简体中文 · Қазақша', 'Web access through CapyBrowser (MCP)', 'Chats stay on your computer'];

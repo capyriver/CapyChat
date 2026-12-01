@@ -30,6 +30,10 @@ jobs:
           & $node tools\build-ui.cjs; if ($LASTEXITCODE) { exit 1 }
           dotnet publish src\LocalChat.csproj -c Release -r win-x64 -o publish; if ($LASTEXITCODE) { exit 1 }
           if (-not (Test-Path runtime\node\node_modules\npm\bin\npx-cli.js)) { throw 'npm bin missing from runtime' }
+          # The bundled npx must really fetch and run a package: that is how every remote MCP connector starts.
+          $env:npm_config_cache = "$env:RUNNER_TEMP\npm-cache"
+          $out = & $node runtime\node\node_modules\npm\bin\npx-cli.js -y semver@7.6.3 1.2.3
+          if ($LASTEXITCODE -or "$out".Trim() -ne '1.2.3') { throw "bundled npx cannot run packages: $out" }
           $name = "CapyChat.ai-$v"
           New-Item -ItemType Directory "release\$name" | Out-Null
           Copy-Item publish\CapyChatAI.exe "release\$name"
