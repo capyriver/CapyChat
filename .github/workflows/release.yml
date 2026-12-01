@@ -1,0 +1,54 @@
+# Builds the Windows portable zip from a version tag and publishes the GitHub release.
+# Uses only the workflow's own GITHUB_TOKEN; no personal tokens or secrets.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build interface, check locales, publish EXE, pack zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $v = '${{ github.ref_name }}'.TrimStart('v')
+          $node = '.\runtime\node\node.exe'
+          & $node tools\extract-backend-text.cjs; if ($LASTEXITCODE) { exit 1 }
+          & $node tools\check-i18n.cjs; if ($LASTEXITCODE) { exit 1 }
+          & $node tools\build-ui.cjs; if ($LASTEXITCODE) { exit 1 }
+          dotnet publish src\LocalChat.csproj -c Release -r win-x64 -o publish; if ($LASTEXITCODE) { exit 1 }
+          if (-not (Test-Path runtime\node\node_modules\npm\bin\npx-cli.js)) { throw 'npm bin missing from runtime' }
+          $name = "CapyChat.ai-$v"
+          New-Item -ItemType Directory "release\$name" | Out-Null
+          Copy-Item publish\CapyChatAI.exe "release\$name"
+          Copy-Item runtime "release\$name\runtime" -Recurse
+          foreach ($f in "RELEASE-NOTES-$v.md", 'LICENSE', 'THIRD-PARTY.txt', 'THIRD-PARTY-MCP.txt') { if (Test-Path $f) { Copy-Item $f "release\$name" } }
+          if (Test-Path licenses) { Copy-Item licenses "release\$name\licenses" -Recurse }
+          Push-Location release
+          tar -a -c -f "$name-win-x64-portable.zip" $name
+          $hash = (Get-FileHash "$name-win-x64-portable.zip" -Algorithm SHA256).Hash.ToLower()
+          "$hash  $name-win-x64-portable.zip" | Set-Content "SHA256SUMS-$v.txt" -Encoding ascii
+          Pop-Location
+          Write-Host "SHA-256 $hash"
+          "VERSION=$v" | Out-File $env:GITHUB_ENV -Append -Encoding utf8
+
+      - name: Publish release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $v = $env:VERSION
+          (Get-Content "RELEASE-NOTES-$v.md" -Encoding utf8 | Select-Object -Skip 2) -join "`n" | Set-Content notes.md -Encoding utf8
+          gh release create "v$v" "release/CapyChat.ai-$v-win-x64-portable.zip" "release/SHA256SUMS-$v.txt" --title "CapyChat.ai $v — Windows x64" --notes-file notes.md --verify-tag
