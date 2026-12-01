@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.0.1-D98A3D?style=flat-square" alt="Version 2.0.1" />
+  <img src="https://img.shields.io/badge/version-2.0.2-D98A3D?style=flat-square" alt="Version 2.0.2" />
   <img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011%20x64-D98A3D?style=flat-square" alt="Windows 10 and 11, x64" />
   <img src="https://img.shields.io/badge/.NET-8-D98A3D?style=flat-square" alt=".NET 8" />
   <img src="https://img.shields.io/badge/UI-RU%20%C2%B7%20EN%20%C2%B7%20ZH%20%C2%B7%20KK-D98A3D?style=flat-square" alt="Interface in Russian, English, Chinese and Kazakh" />
@@ -74,7 +74,7 @@ When the model needs the internet, CapyChat.ai uses **[CapyBrowser](https://gith
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> Quick start
 
-1. Download **[CapyChat.ai-2.0.1-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.1/CapyChat.ai-2.0.1-win-x64-portable.zip)** (117 MB).
+1. Download **[CapyChat.ai-2.0.2-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.2/CapyChat.ai-2.0.2-win-x64-portable.zip)** (117 MB).
 2. Extract the **whole** folder and run `CapyChatAI.exe`. Keep the `runtime` folder next to it.
 3. Click the model name at the top → **All models…** → download one. **CapyRiver Core 2B** is a good first choice for most PCs.
 4. Type your question. That's it.
@@ -82,7 +82,7 @@ When the model needs the internet, CapyChat.ai uses **[CapyBrowser](https://gith
 Check the download (PowerShell):
 
 ```powershell
-Get-FileHash .\CapyChat.ai-2.0.1-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\CapyChat.ai-2.0.2-win-x64-portable.zip -Algorithm SHA256
 # 68c1c28fc4828f6f33f4cdbaf34b4ac22b4a51cbf3046ec840e38a829b2ddb0b
 ```
 
@@ -135,7 +135,7 @@ Yes, after a model is downloaded. Only optional features (CapyBrowser, MCP servi
 
 <details><summary><b>Was this called NORA?</b></summary>
 
-Yes. CapyChat.ai 2.0.1 is the first release under the new name; the last NORA build was 4.0.2. Old builds are kept in the releases as “legacy”.
+Yes. CapyChat.ai 2.0.2 is the first release under the new name; the last NORA build was 4.0.2. Old builds are kept in the releases as “legacy”.
 </details>
 
 ### <img src="assets/icons/capy-terminal.svg" width="40" height="40" alt="" align="absmiddle" /> Build from source
@@ -181,7 +181,7 @@ CapyChat.ai — чат с ИИ для Windows. Вы выбираете моде�
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> Быстрый старт
 
-1. Скачайте **[CapyChat.ai-2.0.1-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.1/CapyChat.ai-2.0.1-win-x64-portable.zip)** (117 МБ).
+1. Скачайте **[CapyChat.ai-2.0.2-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.2/CapyChat.ai-2.0.2-win-x64-portable.zip)** (117 МБ).
 2. Распакуйте папку **целиком** и запустите `CapyChatAI.exe`. Папка `runtime` должна лежать рядом.
 3. Нажмите на название модели вверху → **Все модели…** → скачайте одну. Для большинства ПК подойдёт **CapyRiver Core 2B**.
 4. Напишите вопрос. Готово.
@@ -189,7 +189,7 @@ CapyChat.ai — чат с ИИ для Windows. Вы выбираете моде�
 Проверка файла (PowerShell):
 
 ```powershell
-Get-FileHash .\CapyChat.ai-2.0.1-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\CapyChat.ai-2.0.2-win-x64-portable.zip -Algorithm SHA256
 # 68c1c28fc4828f6f33f4cdbaf34b4ac22b4a51cbf3046ec840e38a829b2ddb0b
 ```
 
@@ -236,7 +236,7 @@ Windows 10 или 11 (x64), Microsoft Edge WebView2 (в Windows 11 уже ест
 
 <details><summary><b>Раньше это называлось NORA?</b></summary>
 
-Да. CapyChat.ai 2.0.1 — первый выпуск под новым именем; последняя сборка NORA — 4.0.2. Старые сборки остались в релизах с пометкой «legacy».
+Да. CapyChat.ai 2.0.2 — первый выпуск под новым именем; последняя сборка NORA — 4.0.2. Старые сборки остались в релизах с пометкой «legacy».
 </details>
 
 ### <img src="assets/icons/capy-terminal.svg" width="40" height="40" alt="" align="absmiddle" /> Сборка из исходников
@@ -282,7 +282,7 @@ CapyChat.ai 是一款 Windows 桌面 AI 聊天应用。选择一个模型，下�
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> 快速开始
 
-1. 下载 **[CapyChat.ai-2.0.1-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.1/CapyChat.ai-2.0.1-win-x64-portable.zip)**（117 MB）。
+1. 下载 **[CapyChat.ai-2.0.2-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.2/CapyChat.ai-2.0.2-win-x64-portable.zip)**（117 MB）。
 2. 解压**整个**文件夹，运行 `CapyChatAI.exe`。`runtime` 文件夹需保留在旁边。
 3. 点击顶部的模型名称 → **全部模型…** → 下载一个。大多数电脑推荐 **CapyRiver Core 2B**。
 4. 输入问题即可。
@@ -290,7 +290,7 @@ CapyChat.ai 是一款 Windows 桌面 AI 聊天应用。选择一个模型，下�
 校验下载文件（PowerShell）：
 
 ```powershell
-Get-FileHash .\CapyChat.ai-2.0.1-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\CapyChat.ai-2.0.2-win-x64-portable.zip -Algorithm SHA256
 # 68c1c28fc4828f6f33f4cdbaf34b4ac22b4a51cbf3046ec840e38a829b2ddb0b
 ```
 
@@ -337,7 +337,7 @@ Windows 10 或 11（x64）、Microsoft Edge WebView2 运行时（Windows 11 已�
 
 <details><summary><b>它以前叫 NORA 吗？</b></summary>
 
-是的。CapyChat.ai 2.0.1 是改名后的第一个版本；NORA 的最后一个版本是 4.0.2。旧版本以“legacy”名称保留在发布页中。
+是的。CapyChat.ai 2.0.2 是改名后的第一个版本；NORA 的最后一个版本是 4.0.2。旧版本以“legacy”名称保留在发布页中。
 </details>
 
 ### <img src="assets/icons/capy-terminal.svg" width="40" height="40" alt="" align="absmiddle" /> 从源码构建
@@ -383,7 +383,7 @@ CapyChat.ai — Windows-қа арналған ИИ чаты. Модельді т
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> Жылдам бастау
 
-1. **[CapyChat.ai-2.0.1-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.1/CapyChat.ai-2.0.1-win-x64-portable.zip)** жүктеңіз (117 МБ).
+1. **[CapyChat.ai-2.0.2-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.2/CapyChat.ai-2.0.2-win-x64-portable.zip)** жүктеңіз (117 МБ).
 2. Қалтаны **толығымен** шығарып, `CapyChatAI.exe` іске қосыңыз. `runtime` қалтасы жанында тұруы керек.
 3. Жоғарыдағы модель атауын басыңыз → **Барлық модельдер…** → біреуін жүктеңіз. Көп компьютерге **CapyRiver Core 2B** жарайды.
 4. Сұрағыңызды жазыңыз. Болды.
@@ -391,7 +391,7 @@ CapyChat.ai — Windows-қа арналған ИИ чаты. Модельді т
 Файлды тексеру (PowerShell):
 
 ```powershell
-Get-FileHash .\CapyChat.ai-2.0.1-win-x64-portable.zip -Algorithm SHA256
+Get-FileHash .\CapyChat.ai-2.0.2-win-x64-portable.zip -Algorithm SHA256
 # 68c1c28fc4828f6f33f4cdbaf34b4ac22b4a51cbf3046ec840e38a829b2ddb0b
 ```
 
@@ -438,7 +438,7 @@ Windows 10 немесе 11 (x64), Microsoft Edge WebView2 (Windows 11-де ба�
 
 <details><summary><b>Бұрын бұл NORA деп аталды ма?</b></summary>
 
-Иә. CapyChat.ai 2.0.1 — жаңа атаумен шыққан алғашқы нұсқа; NORA-ның соңғы нұсқасы — 4.0.2. Ескі нұсқалар шығарылымдарда «legacy» белгісімен қалды.
+Иә. CapyChat.ai 2.0.2 — жаңа атаумен шыққан алғашқы нұсқа; NORA-ның соңғы нұсқасы — 4.0.2. Ескі нұсқалар шығарылымдарда «legacy» белгісімен қалды.
 </details>
 
 ### <img src="assets/icons/capy-terminal.svg" width="40" height="40" alt="" align="absmiddle" /> Бастапқы кодтан жинау

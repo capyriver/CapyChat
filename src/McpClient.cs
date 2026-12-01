@@ -8,8 +8,22 @@ sealed class McpClient:IDisposable {
  public bool Active {get{try{return !disposed&&!process.HasExited;}catch{return false;}}}
  public List<McpTool> Tools {get;}=new();
  public McpClient(ProcessStartInfo info,Action<Process>? attach=null){process=Process.Start(info)??throw new Exception("MCP процесс не запущен");attach?.Invoke(process);_ = DrainErrors();}
- async Task DrainErrors(){try{char[] b=new char[1024];while(await process.StandardError.ReadAsync(b)>0){}}catch{} } // Never log potential credentials.
- async Task<string> Line(CancellationToken ct){while(true){string text=pending.ToString();int end=text.IndexOf('\n');if(end>=0){string line=text[..end].TrimEnd('\r');pending.Remove(0,end+1);return line;}int n=await process.StandardOutput.ReadAsync(buffer.AsMemory(),ct);if(n==0)throw new Exception("MCP процесс закрыл соединение. Проверь Node.js 24+, зависимости и переменные окружения.");pending.Append(buffer,0,n);if(pending.Length>1_000_000)throw new Exception("Ответ MCP больше 1 МБ");}}
+ // stderr is kept only as a short tail in memory and is never logged; Reason() redacts anything token-like.
+ readonly StringBuilder errors=new();
+ async Task DrainErrors(){try{char[] b=new char[1024];int n;while((n=await process.StandardError.ReadAsync(b))>0)lock(errors){errors.Append(b,0,n);if(errors.Length>4000)errors.Remove(0,errors.Length-4000);}}catch{} }
+ /// <summary>The most telling line of the server's stderr ("Cannot find module …", "ECONNREFUSED …"), with credentials removed.</summary>
+ public string Reason(){
+  string tail;lock(errors)tail=errors.ToString();
+  var lines=tail.Split('\n').Select(l=>l.Trim()).Where(l=>l.Length>0).ToArray();
+  string? pick=lines.LastOrDefault(l=>System.Text.RegularExpressions.Regex.IsMatch(l,"(?i)cannot find|not found|error:|err_|econn|enotfound|etimedout|denied|invalid|failed|unauthorized|forbidden"))??lines.LastOrDefault();
+  if(pick==null)return "";
+  pick=System.Text.RegularExpressions.Regex.Replace(pick,@"(?i)(bearer\s+|token[=:]\s*|code[=:]\s*|secret[=:]\s*|authorization[=:]\s*)\S+","$1[•••]");
+  pick=System.Text.RegularExpressions.Regex.Replace(pick,@"\b(gh[pousr]_|github_pat_|sk-|hf_)[A-Za-z0-9_\-]+","[•••]");
+  pick=System.Text.RegularExpressions.Regex.Replace(pick,@"(https?://[^\s?#]+)\?\S*","$1?[•••]");
+  pick=System.Text.RegularExpressions.Regex.Replace(pick,@"^npm error\s*","");
+  return pick.Length>220?pick[..220]+"…":pick;
+ }
+ async Task<string> Line(CancellationToken ct){while(true){string text=pending.ToString();int end=text.IndexOf('\n');if(end>=0){string line=text[..end].TrimEnd('\r');pending.Remove(0,end+1);return line;}int n=await process.StandardOutput.ReadAsync(buffer.AsMemory(),ct);if(n==0){await Task.Delay(300,CancellationToken.None);string why=Reason();throw new McpRuntimeException("MCP-сервер завершился"+(why!=""?": "+why:". Проверь интернет и повтори подключение."));}pending.Append(buffer,0,n);if(pending.Length>1_000_000)throw new Exception("Ответ MCP больше 1 МБ");}}
  async Task Send(object value,CancellationToken ct){string json=JsonSerializer.Serialize(value);await process.StandardInput.WriteLineAsync(json.AsMemory(),ct);await process.StandardInput.FlushAsync(ct);}
  public async Task<JsonElement> Request(string method,object args,CancellationToken ct,int timeoutSeconds=120){
   await gate.WaitAsync(ct);try{
@@ -28,7 +42,7 @@ sealed class McpClient:IDisposable {
   }catch(OperationCanceledException)when(!ct.IsCancellationRequested){Dispose();throw new TimeoutException("MCP не ответил за "+timeoutSeconds+" секунд. Подключи сервер заново.");}catch{Dispose();throw;}finally{gate.Release();}
  }
  public async Task Initialize(CancellationToken ct){
-  var init=await Request("initialize",new{protocolVersion="2025-06-18",capabilities=new{},clientInfo=new{name="CapyChat AI",version="3.18.0"}},ct,300);
+  var init=await Request("initialize",new{protocolVersion="2025-06-18",capabilities=new{},clientInfo=new{name="CapyChat AI",version=AppPaths.Version}},ct,300);
   if(!init.TryGetProperty("protocolVersion",out var v)||!new[]{"2024-11-05","2025-03-26","2025-06-18","2025-11-25"}.Contains(v.GetString()))throw new Exception("Несовместимая версия протокола MCP");
   await Send(new{jsonrpc="2.0",method="notifications/initialized"},ct);
   string? cursor=null;var cursors=new HashSet<string>();

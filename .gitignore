@@ -1,6 +1,4 @@
 **/bin/
-# The portable Node.js keeps npm's own bin folders (npx-cli.js runs every remote MCP connector).
-!runtime/node/node_modules/**/bin/
 **/obj/
 **/publish/
 **/verification-*/
@@ -19,3 +17,8 @@
 tools/preview.html
 release/
 **/capyriver-core-4b/base/
+
+# The portable Node.js must ship whole. These come last so they win over **/bin/ and **/models/ above:
+# npx-cli.js lives in npm/bin, and npm needs its own @tufjs/models package.
+!runtime/node/node_modules/**/bin/
+!runtime/node/node_modules/**/models/

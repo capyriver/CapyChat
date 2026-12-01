@@ -139,7 +139,6 @@
 "MCP вернул ошибку протокола для": ["MCP returned a protocol error for", "MCP 返回了协议错误：", "MCP мынаған хаттама қатесін қайтарды:"],
 "MCP не ответил за": ["MCP did not respond within", "MCP 未在以下时间内响应：", "MCP мына уақытта жауап бермеді:"],
 "MCP повторяет страницу инструментов": ["MCP repeats the tools page", "MCP 重复返回工具页", "MCP құралдар бетін қайталайды"],
-"MCP процесс закрыл соединение. Проверь Node.js 24+, зависимости и переменные окружения.": ["The MCP process closed the connection. Check Node.js 24+, dependencies and environment variables.", "MCP 进程关闭了连接。请检查 Node.js 24+、依赖项和环境变量。", "MCP процесі байланысты жапты. Node.js 24+, тәуелділіктер мен орта айнымалыларын тексеріңіз."],
 "MCP процесс не запущен": ["The MCP process is not running", "MCP 进程未运行", "MCP процесі іске қосылмаған"],
 "MCP-коннекторов?": ["MCP connectors?", "个 MCP 连接器？", "MCP коннекторы?"],
 "Memory Bank · память проектов": ["Memory Bank · project memory", "Memory Bank · 项目记忆", "Memory Bank · жобалар жады"],

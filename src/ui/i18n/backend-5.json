@@ -1,8 +1,11 @@
 {
+"Проверь интернет и повтори подключение.": ["Check your internet connection and connect again.", "请检查网络后重新连接。", "Интернетті тексеріп, қайта қосылыңыз."],
+"MCP-сервер завершился": ["The MCP server stopped", "MCP 服务器已退出", "MCP сервері тоқтады"],
 "для чата и повтори.": ["for chat and try again.", "用于聊天，然后重试。", "чат үшін жүктеп, қайталаңыз."],
 "Не найден llama-quantize.exe рядом с движком llama.cpp. Скачай GGUF-версию": ["llama-quantize.exe was not found next to the llama.cpp engine. Download the GGUF version of", "未在 llama.cpp 引擎旁找到 llama-quantize.exe。请下载以下模型的 GGUF 版本：", "llama.cpp қозғалтқышының жанынан llama-quantize.exe табылмады. Мына модельдің GGUF нұсқасын жүктеңіз:"],
 "llama-quantize не сжал модель (код": ["llama-quantize did not compress the model (code", "llama-quantize 未能压缩模型（代码", "llama-quantize модельді сықпады (код"],
-"Soup · сжимаю обученную модель в 4 бита (Q4_K_M)…": ["Soup · compressing the trained model to 4 bits (Q4_K_M)…", "Soup · 正在将训练好的模型压缩为 4 位（Q4_K_M）…", "Soup · оқытылған модельді 4 битке сығып жатырмын (Q4_K_M)…"],", Apache-2.0) запускается с правами твоего пользователя Windows. Продолжить?": [", Apache-2.0) runs with your Windows user's permissions. Continue?", "，Apache-2.0）将以你的 Windows 用户权限运行。继续吗？", ", Apache-2.0) Windows пайдаланушыңыздың құқықтарымен іске қосылады. Жалғастыру керек пе?"],
+"Soup · сжимаю обученную модель в 4 бита (Q4_K_M)…": ["Soup · compressing the trained model to 4 bits (Q4_K_M)…", "Soup · 正在将训练好的模型压缩为 4 位（Q4_K_M）…", "Soup · оқытылған модельді 4 битке сығып жатырмын (Q4_K_M)…"],
+", Apache-2.0) запускается с правами твоего пользователя Windows. Продолжить?": [", Apache-2.0) runs with your Windows user's permissions. Continue?", "，Apache-2.0）将以你的 Windows 用户权限运行。继续吗？", ", Apache-2.0) Windows пайдаланушыңыздың құқықтарымен іске қосылады. Жалғастыру керек пе?"],
 ": Python 3.12 и PyTorch под твою видеокарту (около 4 ГБ, один раз)": [": Python 3.12 and PyTorch for your GPU (about 4 GB, once)", "：Python 3.12 和适配你显卡的 PyTorch（约 4 GB，仅一次）", ": Python 3.12 және бейнекартаңызға арналған PyTorch (шамамен 4 ГБ, бір рет)"],
 "(несколько ГБ, один раз)…": ["(several GB, once)…", "（几 GB，仅一次）…", "(бірнеше ГБ, бір рет)…"],
 "). Проверь интернет и место на диске и повтори.": ["). Check your internet connection and disk space and try again.", "）。请检查网络和磁盘空间后重试。", "). Интернетті және дискідегі орынды тексеріп, қайталаңыз."],
