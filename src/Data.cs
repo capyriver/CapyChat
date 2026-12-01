@@ -52,6 +52,8 @@ class Message {
  public string Text {get;set;}="";
  public string State {get;set;}="complete";
  public bool LimitReached {get;set;}=false;
+ /// <summary>The reply was stopped because the model kept repeating one line.</summary>
+ public bool LoopStopped {get;set;}=false;
  public string TaskId {get;set;}="";
  public bool TaskPending {get;set;}=false;
  public string TaskStatus {get;set;}="";

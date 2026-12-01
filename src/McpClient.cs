@@ -80,7 +80,10 @@ sealed class McpClient:IDisposable {
    if(c.TryGetProperty("type",out var type)&&type.GetString()=="text"&&c.TryGetProperty("text",out var text))output.AppendLine(text.GetString());else output.AppendLine("[нетекстовое содержимое не передано модели]");
    if(output.Length>12000)break;
   }
-  if(result.TryGetProperty("structuredContent",out var structured)&&output.Length<12000)output.AppendLine(structured.ToString());
+  // structuredContent usually repeats the text content as JSON. Sending both doubles the tool result in a small
+  // context and small models then copy the raw JSON into their answer, so it is only used when there is no text.
+  bool hasText=content.ValueKind==JsonValueKind.Array&&content.EnumerateArray().Any(c=>c.TryGetProperty("type",out var ty)&&ty.GetString()=="text");
+  if(!hasText&&result.TryGetProperty("structuredContent",out var structured)&&output.Length<12000)output.AppendLine(structured.ToString());
   string answer=output.ToString();return answer.Length>12000?answer[..12000]+"\n[Ответ ограничен; используй более точный запрос]":answer;
  }
  public void Dispose(){if(disposed)return;disposed=true;try{if(!process.HasExited)process.Kill(true);}catch{}process.Dispose();}

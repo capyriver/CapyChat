@@ -3,7 +3,7 @@ namespace LocalChat;
 /// Data written by the previous product name is moved once, never deleted.</summary>
 static class AppPaths {
  public const string Product="CapyChat AI";
- public const string Version="2.0.3";
+ public const string Version="2.0.4";
  const string LegacyFolder="NORA";
  static string? root;
  static string LocalData=>Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
