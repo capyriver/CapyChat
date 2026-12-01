@@ -83,7 +83,7 @@ Check the download (PowerShell):
 
 ```powershell
 Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
-# df81f38a599341d298ded8d24811ca7bfef5d2cb88ee1706ca212dafb13e8153
+# 5bf22cf0ea538c7fb9ff7ac18ff4b6f5cb8806a77582f5929efafe0917ae001f
 ```
 
 <a id="capybrowser"></a>
@@ -190,7 +190,7 @@ CapyChat.ai — чат с ИИ для Windows. Вы выбираете моде�
 
 ```powershell
 Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
-# df81f38a599341d298ded8d24811ca7bfef5d2cb88ee1706ca212dafb13e8153
+# 5bf22cf0ea538c7fb9ff7ac18ff4b6f5cb8806a77582f5929efafe0917ae001f
 ```
 
 ### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> Интернет через CapyBrowser
@@ -291,7 +291,7 @@ CapyChat.ai 是一款 Windows 桌面 AI 聊天应用。选择一个模型，下�
 
 ```powershell
 Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
-# df81f38a599341d298ded8d24811ca7bfef5d2cb88ee1706ca212dafb13e8153
+# 5bf22cf0ea538c7fb9ff7ac18ff4b6f5cb8806a77582f5929efafe0917ae001f
 ```
 
 ### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> 通过 CapyBrowser 联网
@@ -392,7 +392,7 @@ CapyChat.ai — Windows-қа арналған ИИ чаты. Модельді т
 
 ```powershell
 Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
-# df81f38a599341d298ded8d24811ca7bfef5d2cb88ee1706ca212dafb13e8153
+# 5bf22cf0ea538c7fb9ff7ac18ff4b6f5cb8806a77582f5929efafe0917ae001f
 ```
 
 ### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> CapyBrowser арқылы интернет
