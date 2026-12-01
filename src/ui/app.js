@@ -520,7 +520,7 @@ function setStatus(text) { statusText = tr(text); renderStatus(); }
 function renderStatus() {
   let text = '';
   if (busy) { const s = Math.floor((Date.now() - busyAt) / 1000); text = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` + (statusText ? ' · ' + statusText : ''); }
-  $('status').textContent = text; $('status-sep').hidden = !text;
+  $('status').textContent = text; $('status').title = text; $('status-sep').hidden = !text;
 }
 setInterval(() => {
   if (busy) renderStatus();

@@ -216,7 +216,9 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .suggestions button svg{width:17px;height:17px;color:var(--gold)}
 .suggestions button:hover{background:var(--hover);color:var(--text)}
 .footnote{display:flex;justify-content:center;gap:6px;padding:8px 0 0;font-size:12px;color:var(--text-3);text-align:center;min-height:26px}
-.footnote #status{color:var(--text-2);font-variant-numeric:tabular-nums}
+.footnote #status{color:var(--text-2);font-variant-numeric:tabular-nums;min-width:0;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.footnote>span{min-width:0}
+.progress-text{overflow-wrap:anywhere}
 .main.empty .footnote{display:none}
 
 /* ---------- menus ---------- */
