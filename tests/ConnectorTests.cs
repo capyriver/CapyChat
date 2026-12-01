@@ -24,6 +24,13 @@ Check(legacy.Env.Count==0&&legacy.Headers.Count==1&&legacy.Headers.ContainsKey("
 Check(imported.Count==3&&imported[2].Command=="npx","standard remote + stdio MCP config imported");Check(imported.Select(x=>x.Id).Distinct().Count()==3,"stable independent imported IDs");Check(McpCatalog.Import("""{"servers":{"a":{"url":"https://example.com/mcp"}}}""").Count==1,"VS Code servers format supported");
 Reject(()=>McpCatalog.Import("""{"mcpServers":{"bad":{"url":"https://example.com/mcp?token=abc"}}}"""),"URL credentials/query rejected");Reject(()=>McpCatalog.Import("""{"bad":{"url":"http://example.com/mcp"}}"""),"insecure HTTP config rejected");Reject(()=>McpCatalog.Import("""{"bad":{"command":"cmd.exe","args":["/c","echo hello"]}}"""),"shell wrapper config rejected");
 Reject(()=>McpCatalog.Import("""{"bad":{"command":"node","env":{"API_KEY":"plaintext-secret"}}}"""),"plaintext env secrets rejected");Reject(()=>McpCatalog.Import("""{"bad":{"url":"https://example.com/mcp","headers":{"Authorization":"Bearer plaintext"}}}"""),"plaintext auth header rejected");Reject(()=>McpCatalog.Import("""{"bad":{"command":"npx","args":["package","--api-key","secret"]}}"""),"CLI secret flag rejected");
+{
+ var g=new LoopGuard();string looped="Opus 5.5 включает:\n"+string.Concat(Enumerable.Range(0,20).Select(i=>$"* Восстановление поддержки Linux-уровни 4.{20-i} и выше.\n"));g.Add(looped);
+ Check(g.Looping&&g.Trim(looped).Split('\n').Count(l=>l.Contains("Восстановление"))==3,"a model repeating one line is stopped and trimmed to three copies");
+ var ok=new LoopGuard();ok.Add(string.Concat(new[]{"1. Установите Python 3.12 с сайта python.org\n","2. Создайте виртуальное окружение командой venv\n","3. Активируйте окружение в PowerShell\n","4. Установите зависимости из requirements.txt\n","5. Запустите приложение и откройте браузер\n","6. Проверьте журнал на наличие ошибок\n","7. Остановите сервер сочетанием Ctrl+C\n"}));
+ Check(!ok.Looping,"a normal numbered list is not mistaken for a loop");
+ Check(ContextWindow.Estimate(new string('я',1000))<600,"Russian text is not overestimated threefold");
+}
 using(var schema=JsonDocument.Parse("{}")){
  var indexed=Enumerable.Range(0,450).Select(i=>("bulk","Bulk",new McpTool("test_"+i,"Test-only fixture",schema.RootElement.Clone()))).Concat(new[]{("github","GitHub",new McpTool("search_repositories","Find repository by name",schema.RootElement.Clone())),("linear","Linear",new McpTool("create_issue","Create task",schema.RootElement.Clone()))}).ToArray();
  Check(McpToolSearch.Find(indexed,"найди репозиторий").Any(t=>t.Name=="search_repositories"),"Russian query routes to real English tool name");

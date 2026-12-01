@@ -373,6 +373,7 @@ function messageNode(m) {
   else renderMarkdown(content, m.text);
   node.append(content);
   if (m.limitReached) { const n = el('div', 'notice'); n.append(icon('warn'), el('span', null, t('msg.limit'))); node.append(n); }
+  if (m.loopStopped) { const n = el('div', 'notice'); n.append(icon('warn'), el('span', null, t('msg.loop'))); node.append(n); }
   if (['cancelled', 'interrupted'].includes(m.state)) { const n = el('div', 'notice'); n.append(icon('stop'), el('span', null, t('msg.' + m.state))); node.append(n); }
   if (m.taskPending && m.taskId && m.state !== 'streaming') { const r = btn(t('msg.resume'), () => { if (!busy) { flushDraft(); host('resumeTask', { taskId: m.taskId }); } }, 'btn resume'); r.disabled = busy; node.append(r); }
   const files = filesNode(m); if (files) node.append(files);

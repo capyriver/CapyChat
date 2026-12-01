@@ -62,7 +62,7 @@ partial class MainWindow {
    var messages=conversation.Build(settings.ContextTokens,toolMaximum);
    JsonElement? format=schemaSupported&&!task.ExternalSucceeded?callSchema:null;
    string raw;
-   try{raw=settings.Mode is 0 or 3 or 4?await AirReply(messages,_=>{},token,toolMaximum,true):await LocalApi.ChatAsync(settings.Mode==2?new Uri("http://127.0.0.1:12345/v1/"):LocalApi.Endpoint(settings.Endpoint),settings.Mode==2?"local-model":settings.ModelId,messages,settings.MaxTokens,_=>{},token,settings.Temperature,thinking:settings.Reasoning,onFinish:r=>{if(r=="length")response.LimitReached=true;},responseSchema:format);}
+   try{raw=settings.Mode is 0 or 3 or 4?await AirReply(messages,_=>{},token,toolMaximum,true):await LocalApi.ChatAsync(settings.Mode==2?new Uri("http://127.0.0.1:12345/v1/"):LocalApi.Endpoint(settings.Endpoint),settings.Mode==2?"local-model":settings.ModelId,messages,settings.MaxTokens,_=>{},token,settings.Temperature,thinking:settings.Reasoning,onFinish:r=>{if(r=="length")response.LimitReached=true;if(r=="repeat")response.LoopStopped=true;},responseSchema:format);}
    catch(Exception ex)when(ex is not OperationCanceledException&&format.HasValue&&(ex.Message.Contains("HTTP 400:")||ex.Message.Contains("HTTP 422:"))){schemaSupported=false;repair="The backend rejected response_format. Use plain valid tool JSON with actual schemas; do NOT describe the known tools again.";RecordWork("Сервер отклонил JSON-схему · один переход на обычный JSON, защита от циклов остаётся");continue;}
    if(response.LimitReached)return Pause("сервер обрезал следующий вызов по лимиту токенов. Увеличь лимит ответа; неполный JSON не исполнялся.");
    ToolCall? action;

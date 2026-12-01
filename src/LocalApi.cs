@@ -27,24 +27,55 @@ static class LocalApi {
             var parts=new List<object>{new{type="text",text=messages[last].content}};parts.AddRange(images.Select(url=>(object)new{type="image_url",image_url=new{url}}));payload[last]=new{role="user",content=parts};
         }
         var requestBody=new Dictionary<string,object>{["model"]=model,["messages"]=payload,["stream"]=true,["temperature"]=temperature,["max_tokens"]=maxTokens,["chat_template_kwargs"]=new{enable_thinking=thinking}};
+        if(model=="local-model"){
+            // The app's own llama-server: small models fall into loops ("support for version 4.9, 4.8, 4.7 …").
+            // A light repeat penalty plus the DRY sampler breaks those loops without hurting normal text.
+            requestBody["repeat_penalty"]=1.1;requestBody["repeat_last_n"]=256;
+            requestBody["dry_multiplier"]=0.8;requestBody["dry_base"]=1.75;requestBody["dry_allowed_length"]=3;requestBody["dry_penalty_last_n"]=512;
+            requestBody["min_p"]=0.05;requestBody["top_p"]=0.95;
+        }
         if(responseSchema.HasValue)requestBody["response_format"]=new{type="json_schema",json_schema=new{name="nora_mcp_call",strict=false,schema=responseSchema.Value}};
         request.Content=JsonContent.Create(requestBody);
         using var response=await client.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,token);
         if(!response.IsSuccessStatusCode){using var errorStream=await response.Content.ReadAsStreamAsync(token);using var errorReader=new StreamReader(errorStream);char[] errorChars=new char[1200];int got=await errorReader.ReadBlockAsync(errorChars.AsMemory(),token);var body=new string(errorChars,0,got);throw new Exception($"LM Studio HTTP {(int)response.StatusCode}: "+body[..Math.Min(body.Length,1200)]);}
         using var stream=await response.Content.ReadAsStreamAsync(token);using var reader=new StreamReader(stream);bool finished=false;var result=new StringBuilder();
+        var loop=new LoopGuard();
         while(await reader.ReadLineAsync(token) is string line){
+            if(loop.Looping){finished=true;onFinish?.Invoke("repeat");break;}
             if(!line.StartsWith("data:"))continue;string data=line[5..].Trim();
             if(data=="[DONE]"){finished=true;break;}if(data.Length==0)continue;
             using var d=JsonDocument.Parse(data);var root=d.RootElement;
             if(root.TryGetProperty("error",out var err))throw new Exception(err.ToString());
             if(!root.TryGetProperty("choices",out var choices)||choices.GetArrayLength()==0)continue;
             var choice=choices[0];
-            if(choice.TryGetProperty("delta",out var delta)&&delta.TryGetProperty("content",out var content)&&content.ValueKind==JsonValueKind.String){var text=content.GetString()??"";if(text.Length>0){stall.CancelAfter(TimeSpan.FromSeconds(30));if(result.Length+text.Length>1_000_000)throw new Exception("Ответ модели превышает 1 млн символов; выполнение остановлено.");result.Append(text);onToken(text);}}
+            if(choice.TryGetProperty("delta",out var delta)&&delta.TryGetProperty("content",out var content)&&content.ValueKind==JsonValueKind.String){var text=content.GetString()??"";if(text.Length>0){stall.CancelAfter(TimeSpan.FromSeconds(30));if(result.Length+text.Length>1_000_000)throw new Exception("Ответ модели превышает 1 млн символов; выполнение остановлено.");result.Append(text);loop.Add(text);if(loop.Looping)continue;onToken(text);}}
             if(choice.TryGetProperty("delta",out var thought)&&thought.TryGetProperty("reasoning_content",out var reasoning)&&reasoning.ValueKind==JsonValueKind.String&&reasoning.GetString()?.Length>0)stall.CancelAfter(TimeSpan.FromSeconds(30));
             if(choice.TryGetProperty("finish_reason",out var reason)&&reason.ValueKind==JsonValueKind.String){string finish=reason.GetString()??"";if(finish is not("stop" or "length"))throw new Exception("Сервер не завершил текстовый ответ: finish_reason="+finish+". Ответ не считается завершённым.");finished=true;onFinish?.Invoke(finish);}
         }
         if(!finished)throw new Exception("Сервер оборвал поток до завершения ответа. Неполный ответ не добавлен в контекст.");
         if(result.Length==0)throw new Exception("Сервер не вернул текст. Проверь модель или увеличь лимит токенов (возможно, он ушёл на thinking).");
-        return result.ToString();
+        return loop.Looping?loop.Trim(result.ToString()):result.ToString();
+    }
+}
+/// <summary>Spots a model repeating the same line over and over, ignoring numbers (version 4.9, then 4.8, then 4.7 …).
+/// Once a line shape has appeared 6 times among the last 16 lines the reply is stopped, and Trim keeps the text
+/// up to the third copy so the loop does not fill the chat history.</summary>
+sealed class LoopGuard {
+    readonly StringBuilder line=new();readonly Queue<string> recent=new();string? shape;
+    public bool Looping {get;private set;}
+    static string Shape(string text)=>System.Text.RegularExpressions.Regex.Replace(text.Trim().ToLowerInvariant(),@"[\d.,:;\-–—*•#\s]+"," ").Trim();
+    public void Add(string text){
+        foreach(char c in text){
+            if(c!='\n'){line.Append(c);continue;}
+            string s=Shape(line.ToString());line.Clear();if(s.Length<12)continue;
+            recent.Enqueue(s);if(recent.Count>16)recent.Dequeue();
+            if(recent.Count(x=>x==s)>=6){Looping=true;shape=s;return;}
+        }
+    }
+    public string Trim(string text){
+        if(shape==null)return text;
+        var lines=text.Split('\n');var kept=new List<string>();int seen=0;
+        foreach(var l in lines){if(Shape(l)==shape&&++seen>3)break;kept.Add(l);}
+        return string.Join('\n',kept).TrimEnd()+"\n…";
     }
 }

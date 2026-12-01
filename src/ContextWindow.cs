@@ -1,6 +1,9 @@
 namespace LocalChat;
 static class ContextWindow {
- public static int Estimate(string text)=>(int)Math.Ceiling(text.Sum(c=>c>127?1.1:.45))+8;
+ /// <summary>Token estimate close to Llama 3 / Qwen tokenizers, with a 15% safety margin: ASCII ≈ 0.3, Cyrillic and other
+ /// alphabets ≈ 0.45, CJK ≈ 1 token per character. The old flat 1.1 per non-ASCII character overestimated Russian about
+ /// threefold, so whole chat histories were dropped from a 4096-token context for no reason.</summary>
+ public static int Estimate(string text)=>(int)Math.Ceiling(1.15*text.Sum(c=>c<128?.3:c>=0x2E80?1.0:.45))+8;
  public static int Fit(List<ChatMessage> messages,int context,int output){
   int limit=context-output-160,removed=0;if(limit<128)throw new Exception("Лимит ответа слишком близок к размеру контекста. Уменьши ответ или увеличь контекст.");
   while(messages.Sum(m=>Estimate(m.content))>limit&&messages.Count>=4&&messages[1].role=="user"&&messages[2].role=="assistant"){
