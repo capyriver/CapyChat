@@ -16,21 +16,32 @@ partial class MainWindow {
  }Disk.Save(McpPath,mcpConfig);State();}
  void ChooseMcpFolder(){using var d=new FolderBrowserDialog{Description=Loc.T("Выбери отдельную рабочую папку, не весь диск"),UseDescriptionForTitle=true};if(d.ShowDialog(this)!=DialogResult.OK)return;if(Path.GetFullPath(d.SelectedPath)==Path.GetPathRoot(d.SelectedPath))throw new Exception("Выбери отдельную папку");mcpConfig.Folder=d.SelectedPath;DisconnectMcp("filesystem");Disk.Save(McpPath,mcpConfig);State();}
  void DisableMcp(string id){GetMcp(id);DisconnectMcp(id);mcpConfig.Enabled=mcpConfig.Enabled.Where(x=>x!=id).ToArray();mcpPhases[id]="idle";mcpErrors.Remove(id);Disk.Save(McpPath,mcpConfig);State();Post("toast","Подключение остановлено. OAuth-вход сохранён на этом ПК; разрешения можно отозвать у провайдера.");}
- async Task ForgetMcp(string id){var p=GetMcp(id);if(!await ConfirmAsync("CapyChat AI · забыть вход","Остановить "+p.Name+" и удалить сохранённый OAuth-вход CapyChat AI 3.11 на этом ПК?\n\nЭто НЕ отзывает права у сервиса и не удаляет входы других приложений. Для полного отзыва используй настройки провайдера."))return;DisableMcp(id);McpRuntime.ForgetAuth(root,id);Post("toast","Локальный OAuth-вход удалён. При следующем подключении потребуется авторизация.");}
+ async Task ForgetMcp(string id){var p=GetMcp(id);if(!await ConfirmAsync("CapyChat AI · забыть вход","Остановить "+p.Name+" и удалить сохранённый OAuth-вход CapyChat AI на этом ПК?\n\nЭто НЕ отзывает права у сервиса и не удаляет входы других приложений. Для полного отзыва используй настройки провайдера."))return;DisableMcp(id);McpRuntime.ForgetAuth(root,id);Post("toast","Локальный OAuth-вход удалён. При следующем подключении потребуется авторизация.");}
+ bool watchingSignIns;
+ /// <summary>When the browser lands on the sign-in page, bring this window back to the front.</summary>
+ void WatchSignIns(){
+  if(watchingSignIns)return;watchingSignIns=true;
+  OAuthLanding.SignedIn+=id=>{if(closing||!IsHandleCreated)return;BeginInvoke(()=>{
+   try{if(WindowState==FormWindowState.Minimized)WindowState=FormWindowState.Normal;TopMost=true;Activate();TopMost=false;}catch{}
+   string name;try{name=GetMcp(id).Name;}catch{name=id;}
+   Post("status",name+" · вход выполнен, подключаю…");});};
+ }
  async Task ConnectMcp(string id){
   var p=GetMcp(id);if(mcpClients.TryGetValue(id,out var connected)&&connected.Active){Post("toast",p.Name+": уже подключён");State();return;}var custom=mcpConfig.Custom.SingleOrDefault(c=>c.Id==id);
   string summary=p.Url!=""?"Удалённый MCP: "+p.Url+"\nOAuth и транспорт: "+McpCatalog.Bridge:"Команда: "+(p.Id==CapyBrowser.Id&&custom==null?(CapyBrowser.Executable??"uvx --from "+CapyBrowser.GitSource+" capybrowser"):custom==null?p.Package+"@"+p.Version:custom.Command+" "+string.Join(" ",custom.Args));
   if(!await ConfirmAsync("CapyChat AI · подключение",p.Name+"\n\n"+summary+"\n\n"+p.Requirement+"\n\n"+(p.Url!=""?"Для OAuth откроется системный браузер. Подтверди аккаунт и права там. Ответы и аргументы инструментов будут передаваться сервису.":"Запускается сторонний MCP-код с правами пользователя.")+"\nВ режиме автодействий вызовы выполняются без запроса. Подключить и передать агенту доступ к списку инструментов? Действия останутся под текущим режимом разрешений."))return;
-  DisconnectMcp(id);busy=true;generation=new();mcpPhases[id]="connecting";mcpErrors.Remove(id);Post("busy",true);State();McpClient? client=null;
+  DisconnectMcp(id);busy=true;generation=new();mcpPhases[id]="connecting";mcpErrors.Remove(id);Post("busy",true);State();McpClient? client=null;string landing="";
   try{
    bool usesNode=custom==null?p.Id!=CapyBrowser.Id:p.Url!=""||Path.GetFileNameWithoutExtension(custom.Command).Equals("npx",StringComparison.OrdinalIgnoreCase);
    if(usesNode)await McpRuntime.CheckNode(true,generation.Token);
    Post("status","Подключение "+p.Name+" · заверши OAuth-вход в системном браузере, если он открылся");
-   client=new(McpCatalog.Start(p,root,mcpConfig.Folder,true,custom),children.Attach);await client.Initialize(generation.Token);
+   WatchSignIns();if(p.Auth=="oauth"&&p.Url!="")landing=OAuthLanding.Register(p.Id,p.Name);
+   client=new(McpCatalog.Start(p,root,mcpConfig.Folder,true,custom,landing),children.Attach);await client.Initialize(generation.Token);
    generation.Token.ThrowIfCancellationRequested();mcpClients[id]=client;client=null;mcpConfig.Enabled=mcpConfig.Enabled.Append(id).Distinct().ToArray();Disk.Save(McpPath,mcpConfig);mcpPhases[id]="connected";settings.ToolMode=true;settings.UnifiedAgent=true;settings.ExperimentalProfileId="";SaveSettings();
+   if(landing!="")OAuthLanding.Connected(landing,mcpClients[id].Tools.Count);
    Post("status",p.Name+" подключён · "+mcpClients[id].Tools.Count+" функций");Post("toast",p.Name+": подключён · tools/list вернул функций: "+mcpClients[id].Tools.Count);
-  }catch(OperationCanceledException)when(generation.IsCancellationRequested){mcpPhases[id]="idle";Post("toast","Подключение отменено. Доступ не подтверждён CapyChat AI.");}
-  catch(Exception ex){mcpPhases[id]="error";mcpErrors[id]=ex is McpRuntimeException?ex.Message:ex is TimeoutException?"Сервер не завершил подключение вовремя. Проверь OAuth-вход и повтори.":"Подключение не завершено: проверь интернет, разрешения OAuth и доступность MCP-сервера. Секреты и журнал авторизации не выводятся.";Post("toast",mcpErrors[id]);Post("status","Ошибка подключения · подробности в карточке сервиса");}
+  }catch(OperationCanceledException)when(generation.IsCancellationRequested){mcpPhases[id]="idle";if(landing!="")OAuthLanding.Failed(landing,Loc.T("Подключение отменено в CapyChat AI."));Post("toast","Подключение отменено. Доступ не подтверждён CapyChat AI.");}
+  catch(Exception ex){mcpPhases[id]="error";mcpErrors[id]=ex is McpRuntimeException?ex.Message:ex is TimeoutException?"Сервер не завершил подключение вовремя. Проверь OAuth-вход и повтори.":"Подключение не завершено: проверь интернет, разрешения OAuth и доступность MCP-сервера. Секреты и журнал авторизации не выводятся.";if(landing!="")OAuthLanding.Failed(landing,Loc.T(mcpErrors[id]));Post("toast",mcpErrors[id]);Post("status","Ошибка подключения · подробности в карточке сервиса");}
   finally{client?.Dispose();busy=false;generation.Dispose();generation=null;State();Post("busy",false);}
  }
  async Task ImportMcp(){

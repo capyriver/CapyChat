@@ -45,6 +45,23 @@ const rl=require('readline').createInterface({input:process.stdin});const send=o
 rl.on('line',s=>{const q=JSON.parse(s);if(!q.id)return;if(q.method==='initialize')send({jsonrpc:'2.0',id:q.id,result:{protocolVersion:'2024-11-05',capabilities:{tools:{}},serverInfo:{name:'large-test-only',version:'1'}}});if(q.method==='tools/list'){let offset=q.params.cursor?250:0;let tools=Array.from({length:offset?200:250},(_,i)=>({name:'fixture_'+(offset+i),description:'Test-only fixture, not an advertised feature',inputSchema:{type:'object'}}));send({jsonrpc:'2.0',id:q.id,result:{tools,...(!offset?{nextCursor:'page2'}:{})}})}if(q.method==='tools/call')send({jsonrpc:'2.0',id:q.id,result:{content:[{type:'text',text:q.params.name+' executed'}]}})});
 """);
  var pi=new ProcessStartInfo("node"){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};pi.ArgumentList.Add(mock);using(var client=new McpClient(pi)){await client.Initialize(CancellationToken.None);Check(client.Tools.Count==450,"450 mock tools loaded with pagination (not counted as shipped features)");Check(client.Describe("fixture_449").Name=="fixture_449","tool past first 300 remains discoverable");using var j=JsonDocument.Parse("{}");Check((await client.Call("fixture_449",j.RootElement,CancellationToken.None)).Contains("fixture_449 executed"),"tool #450 invocable by exact schema/name");}
+ {
+  string? signed=null;OAuthLanding.SignedIn+=x=>signed=x;
+  string page=OAuthLanding.Register("vercel","Vercel");Check(page.StartsWith("http://127.0.0.1:")&&!page.Contains('?'),"sign-in landing page is a loopback URL mcp-remote accepts");
+  using var http=new HttpClient();string html=await http.GetStringAsync(page);
+  Check(html.Contains("Vercel")&&signed=="vercel","landing page renders and tells the app the browser came back");
+  string status=page.Replace("/signed-in/","/status/");Check((await http.GetStringAsync(status)).Contains("\"connecting\""),"landing status: connecting after sign-in");
+  OAuthLanding.Connected(page,7);var done=await http.GetStringAsync(status);Check(done.Contains("\"connected\"")&&done.Contains("\"tools\":7"),"landing status: connected with tool count");
+  Check((await http.GetAsync(page[..page.LastIndexOf('/')]+"/not-a-token")).StatusCode==System.Net.HttpStatusCode.NotFound,"unknown sign-in paths are refused");
+  if(args.Contains("--landing-demo")){Console.WriteLine("DEMO "+page);await Task.Delay(60000);}
+ }
+ // Like mcp-remote during a browser sign-in: stdin is drained and dropped for 12 s, then the proxy starts answering.
+ string slow=Path.Combine(folder,"signin.cjs");File.WriteAllText(slow,"""
+process.stdin.resume();
+setTimeout(()=>{const rl=require('readline').createInterface({input:process.stdin});rl.on('line',s=>{const q=JSON.parse(s);if(!q.id)return;const send=o=>process.stdout.write(JSON.stringify(o)+'\n');if(q.method==='initialize')send({jsonrpc:'2.0',id:q.id,result:{protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'signin-test',version:'1'}}});if(q.method==='tools/list')send({jsonrpc:'2.0',id:q.id,result:{tools:[{name:'after_signin',description:'',inputSchema:{type:'object'}}]}});});},12000);
+""");
+ var si=new ProcessStartInfo("node"){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};si.ArgumentList.Add(slow);
+ using(var late=new McpClient(si)){await late.Initialize(CancellationToken.None);Check(late.Tools.Single().Name=="after_signin","initialize is repeated until a sign-in proxy starts answering");}
  string crash=Path.Combine(folder,"crash.cjs");File.WriteAllText(crash,"process.stderr.write(\"npm error code MODULE_NOT_FOUND\\nnpm error Cannot find module '@tufjs/models' token=test-only-secret\\n\");process.exit(1);");
  var ci=new ProcessStartInfo("node"){UseShellExecute=false,RedirectStandardInput=true,RedirectStandardOutput=true,RedirectStandardError=true};ci.ArgumentList.Add(crash);
  try{using var dead=new McpClient(ci);await dead.Initialize(CancellationToken.None);throw new Exception("crashed server not reported");}

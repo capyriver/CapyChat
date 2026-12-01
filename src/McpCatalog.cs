@@ -111,12 +111,14 @@ static class McpCatalog {
   CleanEnvironment(info);return info;
  }
  static void CleanEnvironment(ProcessStartInfo info){foreach(var key in info.Environment.Keys.Where(k=>Regex.IsMatch(k,"TOKEN|SECRET|API_KEY|PASSWORD|AUTH_HEADER",RegexOptions.IgnoreCase)).ToArray())info.Environment.Remove(key);}
- public static ProcessStartInfo Start(McpPreset p,string root,string folder,bool windows,McpCustom? custom=null){
+ /// <param name="successUrl">Optional OAuthLanding page that the browser is sent to after a sign-in (127.0.0.1 only).</param>
+ public static ProcessStartInfo Start(McpPreset p,string root,string folder,bool windows,McpCustom? custom=null,string successUrl=""){
   ProcessStartInfo info;
   if(p.Id==CapyBrowser.Id&&custom==null)return CapyBrowser.Start(root);
   if(p.Url!=""){
    string url=p.Url;ValidateUrl(url);
    var args=new List<string>{"-y",Bridge,url,"--transport","http-first","--auth-timeout","240","--silent"};
+   if(successUrl.StartsWith("http://127.0.0.1:",StringComparison.Ordinal)&&!successUrl.Contains('?')&&!successUrl.Contains('#'))args.AddRange(new[]{"--auth-success-url",successUrl});
    if(new[]{"HTTPS_PROXY","HTTP_PROXY","https_proxy","http_proxy"}.Any(k=>!string.IsNullOrEmpty(Environment.GetEnvironmentVariable(k))))args.Add("--enable-proxy");
    var headers=custom?.Headers??new();int index=0;var bound=new Dictionary<string,string>();
    foreach(var pair in headers.Where(h=>PublicHeaders.Contains(h.Key,StringComparer.OrdinalIgnoreCase))){string key="CAPYRIVER_MCP_HEADER_"+index++;args.AddRange(new[]{"--header",pair.Key+":${"+key+"}"});bound[key]=pair.Value;}

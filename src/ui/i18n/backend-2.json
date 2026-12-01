@@ -66,7 +66,6 @@
 "Запуск:": ["Run:", "运行：", "Іске қосу:"],
 "Запускается сторонний код с правами пользователя.": ["Third-party code runs with your user permissions.", "第三方代码将以你的用户权限运行。", "Үшінші тарап коды пайдаланушы құқықтарымен іске қосылады."],
 "Запускается сторонний MCP-код с правами пользователя.": ["Third-party MCP code runs with your user permissions.", "第三方 MCP 代码将以你的用户权限运行。", "Үшінші тарап MCP коды пайдаланушы құқықтарымен іске қосылады."],
-"и удалить сохранённый OAuth-вход CapyChat AI 3.11 на этом ПК?": ["and delete the OAuth sign-in CapyChat AI saved on this PC?", "并删除 CapyChat AI 在本机保存的 OAuth 登录？", "және CapyChat AI осы компьютерде сақтаған OAuth кіруін жою керек пе?"],
 "из 3 профилей Agency. Недостающие роли используют встроенный профиль. Это локальные инструкции, не обучение весов.": ["of 3 Agency profiles. Missing roles use the built-in profile. These are local instructions, not weight training.", "个（共 3 个）Agency 配置。缺少的角色使用内置配置。这些是本地指令，不会训练权重。", "/ 3 Agency профилі. Жетіспейтін рөлдер кірістірілген профильді қолданады. Бұл жергілікті нұсқаулар, салмақтарды оқыту емес."],
 "из CapyChat AI? Данные сервиса не удаляются.": ["from CapyChat AI? The service’s data is not deleted.", "从 CapyChat AI 中移除？服务中的数据不会被删除。", "CapyChat AI-дан жою керек пе? Қызмет деректері жойылмайды."],
 "Изображение больше 40 мегапикселей.": ["The image is larger than 40 megapixels.", "图片超过 4000 万像素。", "Сурет 40 мегапиксельден үлкен."],

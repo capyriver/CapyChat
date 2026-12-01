@@ -120,13 +120,18 @@ output: ./output
   Directory.CreateDirectory(folder);
   var info=new ProcessStartInfo(file){UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true,WorkingDirectory=folder,StandardOutputEncoding=new UTF8Encoding(false),StandardErrorEncoding=new UTF8Encoding(false)};
   foreach(var a in args)info.ArgumentList.Add(a);
-  info.Environment["PYTHONIOENCODING"]="utf-8";info.Environment["HF_HUB_DISABLE_TELEMETRY"]="1";info.Environment["SOUP_TELEMETRY"]="0";
+  info.Environment["PYTHONIOENCODING"]="utf-8";info.Environment["NO_COLOR"]="1";info.Environment["TERM"]="dumb";info.Environment["COLUMNS"]="100";info.Environment["HF_HUB_DISABLE_TELEMETRY"]="1";info.Environment["SOUP_TELEMETRY"]="0";
   using var p=Process.Start(info)??throw new McpRuntimeException("Не удалось запустить "+Path.GetFileName(file));
   using var timeout=CancellationTokenSource.CreateLinkedTokenSource(ct);timeout.CancelAfter(TimeSpan.FromSeconds(seconds));
   using var stop=timeout.Token.Register(()=>{try{if(!p.HasExited)p.Kill(true);}catch{}});
   using var log=new StreamWriter(Path.Combine(folder,"soup-log.txt"),true,new UTF8Encoding(false));var gate=new object();
   async Task Pump(StreamReader reader){var line=new StringBuilder();char[] b=new char[2048];int n;
-   while((n=await reader.ReadAsync(b))>0)for(int i=0;i<n;i++){char c=b[i];if(c=='\r'||c=='\n'){var text=line.ToString().Trim();line.Clear();if(text.Length==0)continue;lock(gate)log.WriteLine(text);report(prefix+(text.Length>160?text[..160]+"…":text));}else line.Append(c);}}
+   while((n=await reader.ReadAsync(b))>0)for(int i=0;i<n;i++){char c=b[i];if(c=='\r'||c=='\n'){var raw=line.ToString();line.Clear();if(raw.Trim().Length==0)continue;lock(gate)log.WriteLine(raw.TrimEnd());
+     // Rich (soup doctor) and tqdm draw tables and bars with box and block characters; keep only readable text.
+     var text=System.Text.RegularExpressions.Regex.Replace(raw,@"[─-▟■-◿]+"," ");
+     text=System.Text.RegularExpressions.Regex.Replace(text,@"\s{2,}"," ").Trim(' ','|',':','-');
+     if(!text.Any(char.IsLetterOrDigit))continue;
+     report(prefix+(text.Length>140?text[..140]+"…":text));}else line.Append(c);}}
   var pumps=Task.WhenAll(Pump(p.StandardOutput),Pump(p.StandardError));
   try{await p.WaitForExitAsync(timeout.Token);await pumps;}catch{try{if(!p.HasExited)p.Kill(true);}catch{}throw;}
   return p.ExitCode;

@@ -37,7 +37,7 @@ if (process.argv.includes('--preview')) {
     kk: ['Сақтық көшірме скрипті', '2.0 шығарылым жоспары', 'WebView2 журналын талдау', 'GGUF кванттауларын салыстыру', 'Сайтқа идеялар', 'Үлкен файлдың SHA-256 мәнін оны жадқа толық жүктемей есептейтін Python функциясын жаз.', '## Шешім\n\nФайл **64 КБ бөліктермен** оқылады, сондықтан жад өспейді:', 'Кез келген өлшемдегі файлмен жұмыс істейді', 'Шақыру', 'Өлшемі', 'Уақыты', 'Прогресті де көрсете аласың ба?'] }[process.env.LANG_PREVIEW || 'ru'];
   const NEW = { ru: 'Новый чат', en: 'New chat', 'zh-CN': '新聊天', kk: 'Жаңа чат' }[process.env.LANG_PREVIEW || 'ru'];
   const sample = {
-    appVersion: '2.0.2', appName: 'CapyChat AI', noraV3Ready: true, activeModelName: 'Qwen3 4B Instruct',
+    appVersion: '2.0.3', appName: 'CapyChat AI', noraV3Ready: true, activeModelName: 'Qwen3 4B Instruct',
     settings: { interfaceLanguage: process.env.LANG_PREVIEW || 'ru', interfaceTheme: process.env.THEME_PREVIEW || 'dark', mode: 2, responseMode: 0, accessMode: 1, unifiedAgent: true, toolMode: true, contextTokens: 4096, maxTokens: 1024, temperature: 0.7, systemPrompt: '', ggufModel: 'C:\\models\\Qwen3-4B.gguf', skillIds: ['a'] },
     sessions: [
       { id: 'c1', title: L[0], updatedAt: iso(0) },
