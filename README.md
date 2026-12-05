@@ -4,7 +4,7 @@
 
 <p align="center">
   A local AI chat for Windows that runs models on your own PC.<br />
-  A clean, familiar chat interface. Four languages. Web access through CapyBrowser. Chats stay on your computer.
+  A clean, familiar chat interface. Four languages. Web access through CapyLab. Chats stay on your computer.
 </p>
 
 <p align="center">
@@ -12,7 +12,7 @@
   &nbsp;·&nbsp;
   <a href="#features"><img src="assets/icons/capy-bolt.svg" width="30" height="30" alt="" /> Features</a>
   &nbsp;·&nbsp;
-  <a href="#capybrowser"><img src="assets/icons/capy-globe.svg" width="30" height="30" alt="" /> CapyBrowser</a>
+  <a href="#capybrowser"><img src="assets/icons/capy-globe.svg" width="30" height="30" alt="" /> CapyLab</a>
   &nbsp;·&nbsp;
   <a href="#models"><img src="assets/icons/capy-box.svg" width="30" height="30" alt="" /> Models</a>
   &nbsp;·&nbsp;
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/tagline.svg" width="720" alt="Local AI chat · Russian, English, Chinese, Kazakh · Web access through CapyBrowser · Chats stay on your computer" />
+  <img src="assets/tagline.svg" width="720" alt="Local AI chat · Russian, English, Chinese, Kazakh · Web access through CapyLab · Chats stay on your computer" />
 </p>
 
 <p align="center">
@@ -96,7 +96,7 @@ Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
 
 <a id="capybrowser"></a>
 
-### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> Web access with CapyBrowser
+### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> Web access with CapyLab
 
 Open **CapyBrowser** in the sidebar. The window guides you through three steps:
 
@@ -209,7 +209,7 @@ Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
 # 5bf22cf0ea538c7fb9ff7ac18ff4b6f5cb8806a77582f5929efafe0917ae001f
 ```
 
-### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> Интернет через CapyBrowser
+### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> Интернет через CapyLab
 
 Откройте **CapyBrowser** в боковой панели. Окно проведёт через три шага:
 
@@ -318,7 +318,7 @@ Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
 # 5bf22cf0ea538c7fb9ff7ac18ff4b6f5cb8806a77582f5929efafe0917ae001f
 ```
 
-### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> 通过 CapyBrowser 联网
+### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> 通过 CapyLab 联网
 
 在侧边栏打开 **CapyBrowser**，窗口会引导你完成三步：
 
@@ -427,7 +427,7 @@ Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
 # 5bf22cf0ea538c7fb9ff7ac18ff4b6f5cb8806a77582f5929efafe0917ae001f
 ```
 
-### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> CapyBrowser арқылы интернет
+### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> CapyLab арқылы интернет
 
 Бүйір панелінде **CapyBrowser** ашыңыз. Терезе үш қадамнан өткізеді:
 
