@@ -32,7 +32,7 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.0.0-D98A3D?style=flat-square" alt="Version 2.0.0" />
+  <img src="https://img.shields.io/badge/version-2.0.4-D98A3D?style=flat-square" alt="Version 2.0.4" />
   <img src="https://img.shields.io/badge/Windows-10%20%C2%B7%2011%20x64-D98A3D?style=flat-square" alt="Windows 10 and 11, x64" />
   <img src="https://img.shields.io/badge/.NET-8-D98A3D?style=flat-square" alt=".NET 8" />
   <img src="https://img.shields.io/badge/UI-RU%20%C2%B7%20EN%20%C2%B7%20ZH%20%C2%B7%20KK-D98A3D?style=flat-square" alt="Interface in Russian, English, Chinese and Kazakh" />
@@ -44,6 +44,16 @@
 <a id="en"></a>
 
 ## English
+
+### <img src="assets/icons/capy-rocket.svg" width="28" height="28" alt="" align="absmiddle" /> Your first three chats
+
+**What it does:** CapyChat.ai is the desktop chat interface; the model you choose supplies the answers. Start with a text-only task before connecting more tools.
+
+**Quick start:** For an offline chat, finish downloading Core 2B, then ask it to turn a short note into three bullet points.
+
+**Try it:** For a file task, attach a text file or PDF and ask for a checklist. A vision-capable model is needed for images. For a web task, connect CapyBrowser in the sidebar, enable Agent and ask for a link to the official Python documentation.
+
+**Good to know:** Blank window? Check WebView2. Missing engine? Re-extract the full ZIP, including `runtime`. If the model won't load, check disk space and try Core 2B or a compatible GGUF on CPU. Core 4B requires compatible NVIDIA hardware.
 
 <p align="center"><img src="assets/screens/chat-en-dark.png" width="100%" alt="CapyChat.ai in English, dark theme: a chat with a Python answer, a code block, a table and a file" /></p>
 
@@ -72,7 +82,7 @@ When the model needs the internet, CapyChat.ai uses **[CapyBrowser](https://gith
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> Quick start
 
-1. Download **[CapyChat.ai-2.0.0-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.0/CapyChat.ai-2.0.0-win-x64-portable.zip)** (117 MB).
+1. Download **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)** (117 MiB).
 2. Extract the **whole** folder and run `CapyChatAI.exe`. Keep the `runtime` folder next to it.
 3. Click the model name at the top → **All models…** → download one. **CapyRiver Core 2B** is a good first choice for most PCs.
 4. Type your question. That's it.
@@ -80,8 +90,8 @@ When the model needs the internet, CapyChat.ai uses **[CapyBrowser](https://gith
 Check the download (PowerShell):
 
 ```powershell
-Get-FileHash .\CapyChat.ai-2.0.0-win-x64-portable.zip -Algorithm SHA256
-# 1b2a1e88c36e549f14d7e8ee8a7c2f1a5445a5e55c833f7b8cb5fef55ba19fc9
+Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
+# 5bf22cf0ea538c7fb9ff7ac18ff4b6f5cb8806a77582f5929efafe0917ae001f
 ```
 
 <a id="capybrowser"></a>
@@ -154,6 +164,16 @@ Third-party notices are in [THIRD-PARTY.txt](THIRD-PARTY.txt), [THIRD-PARTY-MCP.
 
 ## Русский
 
+### <img src="assets/icons/capy-rocket.svg" width="28" height="28" alt="" align="absmiddle" /> Три первых сценария
+
+**Что это:** CapyChat.ai даёт интерфейс чата, а на вопросы отвечает выбранная модель. Начни с обычной текстовой задачи, прежде чем подключать инструменты.
+
+**Быстрый старт:** Скачай Core 2B и попроси превратить короткую заметку в три пункта. После загрузки модели это можно сделать офлайн.
+
+**На практике:** Приложи текст или PDF и попроси составить чек-лист. Для картинок нужна модель с поддержкой зрения. Для веб-задачи подключи CapyBrowser в боковом меню, включи «Агент» и попроси дать ссылку на официальную документацию Python.
+
+**Что важно:** Пустое окно? Проверь WebView2. Не найден движок? Распакуй ZIP целиком вместе с `runtime`. Не загружается модель? Проверь место на диске и попробуй Core 2B или совместимую GGUF-модель на CPU. Для Core 4B нужна совместимая NVIDIA.
+
 <p align="center"><img src="assets/screens/chat-ru-dark.png" width="100%" alt="CapyChat.ai на русском, тёмная тема: чат с ответом на Python, блоком кода, таблицей и файлом" /></p>
 
 ### <img src="assets/icons/capy-window.svg" width="40" height="40" alt="" align="absmiddle" /> Что это?
@@ -177,7 +197,7 @@ CapyChat.ai — чат с ИИ для Windows. Вы выбираете моде�
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> Быстрый старт
 
-1. Скачайте **[CapyChat.ai-2.0.0-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.0/CapyChat.ai-2.0.0-win-x64-portable.zip)** (117 МБ).
+1. Скачайте **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)** (117 МиБ).
 2. Распакуйте папку **целиком** и запустите `CapyChatAI.exe`. Папка `runtime` должна лежать рядом.
 3. Нажмите на название модели вверху → **Все модели…** → скачайте одну. Для большинства ПК подойдёт **CapyRiver Core 2B**.
 4. Напишите вопрос. Готово.
@@ -185,8 +205,8 @@ CapyChat.ai — чат с ИИ для Windows. Вы выбираете моде�
 Проверка файла (PowerShell):
 
 ```powershell
-Get-FileHash .\CapyChat.ai-2.0.0-win-x64-portable.zip -Algorithm SHA256
-# 1b2a1e88c36e549f14d7e8ee8a7c2f1a5445a5e55c833f7b8cb5fef55ba19fc9
+Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
+# 5bf22cf0ea538c7fb9ff7ac18ff4b6f5cb8806a77582f5929efafe0917ae001f
 ```
 
 ### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> Интернет через CapyBrowser
@@ -253,6 +273,16 @@ build-windows.cmd
 
 ## 简体中文
 
+### <img src="assets/icons/capy-rocket.svg" width="28" height="28" alt="" align="absmiddle" /> 先试这三种聊天方式
+
+**用途:** CapyChat.ai 提供桌面聊天界面，回答由你选的模型生成。连接工具前，先做一个纯文本任务。
+
+**快速开始:** 下载完 Core 2B 后，在离线聊天中请它把一条简短笔记概括为三点。
+
+**试试看:** 上传文本或 PDF 让它整理清单。处理图片需要视觉模型。要联网，在侧栏连接 CapyBrowser，打开 Agent，并请它给出 Python 官方文档的链接。
+
+**注意事项:** 窗口空白时检查 WebView2；找不到引擎时重新解压整个 ZIP，并保留 `runtime`。模型加载失败时请检查磁盘空间，尝试 Core 2B 或使用 CPU 运行兼容的 GGUF。Core 4B 需要兼容的 NVIDIA 硬件。
+
 <p align="center"><img src="assets/screens/chat-zh-light.png" width="100%" alt="CapyChat.ai 中文界面，浅色主题：包含 Python 回答、代码块、表格和文件的聊天" /></p>
 
 ### <img src="assets/icons/capy-window.svg" width="40" height="40" alt="" align="absmiddle" /> 这是什么？
@@ -276,7 +306,7 @@ CapyChat.ai 是一款 Windows 桌面 AI 聊天应用。选择一个模型，下�
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> 快速开始
 
-1. 下载 **[CapyChat.ai-2.0.0-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.0/CapyChat.ai-2.0.0-win-x64-portable.zip)**（117 MB）。
+1. 下载 **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)**（117 MiB）。
 2. 解压**整个**文件夹，运行 `CapyChatAI.exe`。`runtime` 文件夹需保留在旁边。
 3. 点击顶部的模型名称 → **全部模型…** → 下载一个。大多数电脑推荐 **CapyRiver Core 2B**。
 4. 输入问题即可。
@@ -284,8 +314,8 @@ CapyChat.ai 是一款 Windows 桌面 AI 聊天应用。选择一个模型，下�
 校验下载文件（PowerShell）：
 
 ```powershell
-Get-FileHash .\CapyChat.ai-2.0.0-win-x64-portable.zip -Algorithm SHA256
-# 1b2a1e88c36e549f14d7e8ee8a7c2f1a5445a5e55c833f7b8cb5fef55ba19fc9
+Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
+# 5bf22cf0ea538c7fb9ff7ac18ff4b6f5cb8806a77582f5929efafe0917ae001f
 ```
 
 ### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> 通过 CapyBrowser 联网
@@ -352,6 +382,16 @@ build-windows.cmd
 
 ## Қазақша
 
+### <img src="assets/icons/capy-rocket.svg" width="28" height="28" alt="" align="absmiddle" /> Алғашқы үш мысал
+
+**Не істейді:** CapyChat.ai чат интерфейсін береді, ал сұраққа таңдаған модель жауап береді. Құралдарды қоспас бұрын мәтіндік тапсырмадан бастаңыз.
+
+**Жылдам бастау:** Core 2B толық жүктелген соң, қысқа жазбаны үш тармаққа қысқартуды сұраңыз. Оны офлайн жасауға болады.
+
+**Мысал:** Мәтін не PDF тіркеп, тексеру тізімін жасатыңыз. Сурет үшін көру мүмкіндігі бар модель қажет. Веб-тапсырма үшін бүйірлік мәзірден CapyBrowser қосып, агентті іске қосыңыз да, Python ресми құжаттамасының сілтемесін сұраңыз.
+
+**Ескеріңіз:** Терезе бос болса, WebView2-ні тексеріңіз. Қозғалтқыш табылмаса, ZIP-ті `runtime` бумасымен бірге ашыңыз. Модель жүктелмесе, диск орнын тексеріп, Core 2B не CPU-да үйлесімді GGUF қолданып көріңіз. Core 4B-ға үйлесімді NVIDIA қажет.
+
 <p align="center"><img src="assets/screens/home-kk-light.png" width="100%" alt="CapyChat.ai қазақ тілінде, ашық тақырып: «Немен көмектесе аламын?» бастапқы экраны" /></p>
 
 ### <img src="assets/icons/capy-window.svg" width="40" height="40" alt="" align="absmiddle" /> Бұл не?
@@ -375,7 +415,7 @@ CapyChat.ai — Windows-қа арналған ИИ чаты. Модельді т
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> Жылдам бастау
 
-1. **[CapyChat.ai-2.0.0-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.0/CapyChat.ai-2.0.0-win-x64-portable.zip)** жүктеңіз (117 МБ).
+1. **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)** жүктеңіз (117 МиБ).
 2. Қалтаны **толығымен** шығарып, `CapyChatAI.exe` іске қосыңыз. `runtime` қалтасы жанында тұруы керек.
 3. Жоғарыдағы модель атауын басыңыз → **Барлық модельдер…** → біреуін жүктеңіз. Көп компьютерге **CapyRiver Core 2B** жарайды.
 4. Сұрағыңызды жазыңыз. Болды.
@@ -383,8 +423,8 @@ CapyChat.ai — Windows-қа арналған ИИ чаты. Модельді т
 Файлды тексеру (PowerShell):
 
 ```powershell
-Get-FileHash .\CapyChat.ai-2.0.0-win-x64-portable.zip -Algorithm SHA256
-# 1b2a1e88c36e549f14d7e8ee8a7c2f1a5445a5e55c833f7b8cb5fef55ba19fc9
+Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
+# 5bf22cf0ea538c7fb9ff7ac18ff4b6f5cb8806a77582f5929efafe0917ae001f
 ```
 
 ### <img src="assets/icons/capy-globe.svg" width="40" height="40" alt="" align="absmiddle" /> CapyBrowser арқылы интернет
