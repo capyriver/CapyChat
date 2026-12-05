@@ -61,7 +61,7 @@
 
 CapyChat.ai is a desktop chat app for Windows. You pick a model, it downloads once, and from then on it answers on your own computer. There is no account and no paid API. The interface follows the layout you already know from popular AI chats: history on the left, the conversation in the middle, one input box at the bottom.
 
-When the model needs the internet, CapyChat.ai uses **[CapyBrowser](https://github.com/capyriver/CapyBrowser)**. It searches the web, opens pages and clicks or types in your own Chrome, Edge or Brave.
+When the model needs the internet, CapyChat.ai uses **[CapyLab](https://github.com/capyriver/CapyLab)**. It searches the web, opens pages and clicks or types in your own Chrome, Edge or Brave.
 
 <a id="features"></a>
 
@@ -102,7 +102,7 @@ Open **CapyBrowser** in the sidebar. The window guides you through three steps:
 
 | Step | What happens |
 |---|---|
-| **1. Install** | The app runs the same steps as `irm capybrowser.pages.dev \| iex`: `uv` installs CapyBrowser from the CapyRiver repository. |
+| **1. Install** | For a manual install, use the [CapyLab quick start](https://github.com/capyriver/CapyLab#quick-start). The old web installer is no longer available. |
 | **2. Connect** | CapyChat.ai starts the `capybrowser` MCP server and gives its tools to the model. |
 | **3. Ask** | Turn on **Agent** under the input box and write normally. The model calls `web_search` → `open_url` → `click` / `type_text` in your browser. |
 
@@ -180,7 +180,7 @@ Third-party notices are in [THIRD-PARTY.txt](THIRD-PARTY.txt), [THIRD-PARTY-MCP.
 
 CapyChat.ai — чат с ИИ для Windows. Вы выбираете модель, она скачивается один раз и дальше отвечает прямо на вашем компьютере. Без аккаунта и платных API. Интерфейс устроен привычно, как в популярных ИИ-чатах: история слева, переписка по центру, одно поле ввода внизу.
 
-Когда модели нужен интернет, CapyChat.ai использует **[CapyBrowser](https://github.com/capyriver/CapyBrowser)**. Он ищет в сети, открывает страницы, нажимает кнопки и вводит текст в вашем Chrome, Edge или Brave.
+Когда модели нужен интернет, CapyChat.ai использует **[CapyLab](https://github.com/capyriver/CapyLab)**. Он ищет в сети, открывает страницы, нажимает кнопки и вводит текст в вашем Chrome, Edge или Brave.
 
 ### <img src="assets/icons/capy-bolt.svg" width="40" height="40" alt="" align="absmiddle" /> Возможности
 
@@ -215,7 +215,7 @@ Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
 
 | Шаг | Что происходит |
 |---|---|
-| **1. Установка** | Приложение выполняет то же, что `irm capybrowser.pages.dev \| iex`: `uv` ставит CapyBrowser из репозитория CapyRiver. |
+| **1. Установка** | Для ручной установки используй [инструкцию CapyLab](https://github.com/capyriver/CapyLab#quick-start). Старый веб-установщик больше недоступен. |
 | **2. Подключение** | CapyChat.ai запускает MCP-сервер `capybrowser` и передаёт модели его инструменты. |
 | **3. Вопрос** | Включите **Агент** под полем ввода и пишите как обычно. Модель сама вызывает `web_search` → `open_url` → `click` / `type_text` в вашем браузере. |
 
@@ -289,7 +289,7 @@ build-windows.cmd
 
 CapyChat.ai 是一款 Windows 桌面 AI 聊天应用。选择一个模型，下载一次，之后就在你自己的电脑上回答。无需账户，也无需付费 API。界面布局和常见的 AI 聊天一样：左侧是历史记录，中间是对话，底部是输入框。
 
-当模型需要联网时，CapyChat.ai 使用 **[CapyBrowser](https://github.com/capyriver/CapyBrowser)**：在你自己的 Chrome、Edge 或 Brave 中搜索网页、打开页面、点击和输入。
+当模型需要联网时，CapyChat.ai 使用 **[CapyLab](https://github.com/capyriver/CapyLab)**：在你自己的 Chrome、Edge 或 Brave 中搜索网页、打开页面、点击和输入。
 
 ### <img src="assets/icons/capy-bolt.svg" width="40" height="40" alt="" align="absmiddle" /> 功能
 
@@ -324,7 +324,7 @@ Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
 
 | 步骤 | 说明 |
 |---|---|
-| **1. 安装** | 应用执行与 `irm capybrowser.pages.dev \| iex` 相同的步骤：`uv` 从 CapyRiver 仓库安装 CapyBrowser。 |
+| **1. 安装** | 手动安装请参阅 [CapyLab 快速入门](https://github.com/capyriver/CapyLab#quick-start)。旧的在线安装程序已停用。 |
 | **2. 连接** | CapyChat.ai 启动 `capybrowser` MCP 服务器，并把它的工具交给模型。 |
 | **3. 提问** | 打开输入框下方的**智能体**，像平常一样提问。模型会在你的浏览器中调用 `web_search` → `open_url` → `click` / `type_text`。 |
 
@@ -398,7 +398,7 @@ build-windows.cmd
 
 CapyChat.ai — Windows-қа арналған ИИ чаты. Модельді таңдайсыз, ол бір рет жүктеледі, содан кейін тікелей сіздің компьютеріңізде жауап береді. Аккаунт та, ақылы API да керек емес. Интерфейс танымал ИИ чаттарындағыдай: сол жақта тарих, ортада хат алмасу, төменде бір енгізу өрісі.
 
-Модельге интернет қажет болғанда CapyChat.ai **[CapyBrowser](https://github.com/capyriver/CapyBrowser)** қолданады. Ол сіздің Chrome, Edge немесе Brave браузеріңізде іздейді, беттерді ашады, түймелерді басады және мәтін енгізеді.
+Модельге интернет қажет болғанда CapyChat.ai **[CapyLab](https://github.com/capyriver/CapyLab)** қолданады. Ол сіздің Chrome, Edge немесе Brave браузеріңізде іздейді, беттерді ашады, түймелерді басады және мәтін енгізеді.
 
 ### <img src="assets/icons/capy-bolt.svg" width="40" height="40" alt="" align="absmiddle" /> Мүмкіндіктер
 
@@ -433,7 +433,7 @@ Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
 
 | Қадам | Не болады |
 |---|---|
-| **1. Орнату** | Қолданба `irm capybrowser.pages.dev \| iex` командасымен бірдей қадамдарды орындайды: `uv` CapyBrowser-ді CapyRiver репозиторийінен орнатады. |
+| **1. Орнату** | Қолмен орнату үшін [CapyLab нұсқаулығын](https://github.com/capyriver/CapyLab#quick-start) қараңыз. Ескі веб-орнатқыш енді қолжетімді емес. |
 | **2. Қосу** | CapyChat.ai `capybrowser` MCP-серверін іске қосып, оның құралдарын модельге береді. |
 | **3. Сұрау** | Енгізу өрісінің астындағы **Агент** қосып, әдеттегідей жазыңыз. Модель браузеріңізде `web_search` → `open_url` → `click` / `type_text` шақырады. |
 
@@ -491,5 +491,5 @@ build-windows.cmd
   <img src="assets/footer.svg" width="100%" alt="" />
 </p>
 <p align="center">
-  <sub>Made by <a href="https://github.com/capyriver">CapyRiver</a> · Icons from <a href="https://github.com/capyriver/CapyBrowser">CapyBrowser</a></sub>
+  <sub>Made by <a href="https://github.com/capyriver">CapyRiver</a> · Icons from <a href="https://github.com/capyriver/CapyLab">CapyLab</a></sub>
 </p>
