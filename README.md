@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.svg" width="100%" alt="CapyChat.ai: local AI chat for Windows" />
+  <img src="assets/banner.svg" width="100%" alt="CapyChat: local AI chat for Windows" />
 </p>
 
 <p align="center">
@@ -8,7 +8,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/capyriver/CapyChat.ai/releases/latest"><img src="assets/icons/capy-rocket.svg" width="30" height="30" alt="" /> Download</a>
+  <a href="https://github.com/capyriver/CapyChat/releases/latest"><img src="assets/icons/capy-rocket.svg" width="30" height="30" alt="" /> Download</a>
   &nbsp;·&nbsp;
   <a href="#features"><img src="assets/icons/capy-bolt.svg" width="30" height="30" alt="" /> Features</a>
   &nbsp;·&nbsp;
@@ -47,7 +47,7 @@
 
 ### <img src="assets/icons/capy-rocket.svg" width="28" height="28" alt="" align="absmiddle" /> Your first three chats
 
-**What it does:** CapyChat.ai is the desktop chat interface; the model you choose supplies the answers. Start with a text-only task before connecting more tools.
+**What it does:** CapyChat is the desktop chat interface; the model you choose supplies the answers. Start with a text-only task before connecting more tools.
 
 **Quick start:** For an offline chat, finish downloading Core 2B, then ask it to turn a short note into three bullet points.
 
@@ -55,13 +55,13 @@
 
 **Good to know:** Blank window? Check WebView2. Missing engine? Re-extract the full ZIP, including `runtime`. If the model won't load, check disk space and try Core 2B or a compatible GGUF on CPU. Core 4B requires compatible NVIDIA hardware.
 
-<p align="center"><img src="assets/screens/chat-en-dark.png" width="100%" alt="CapyChat.ai in English, dark theme: a chat with a Python answer, a code block, a table and a file" /></p>
+<p align="center"><img src="assets/screens/chat-en-dark.png" width="100%" alt="CapyChat in English, dark theme: a chat with a Python answer, a code block, a table and a file" /></p>
 
 ### <img src="assets/icons/capy-window.svg" width="40" height="40" alt="" align="absmiddle" /> What is it?
 
-CapyChat.ai is a desktop chat app for Windows. You pick a model, it downloads once, and from then on it answers on your own computer. There is no account and no paid API. The interface follows the layout you already know from popular AI chats: history on the left, the conversation in the middle, one input box at the bottom.
+CapyChat is a desktop chat app for Windows. You pick a model, it downloads once, and from then on it answers on your own computer. There is no account and no paid API. The interface follows the layout you already know from popular AI chats: history on the left, the conversation in the middle, one input box at the bottom.
 
-When the model needs the internet, CapyChat.ai uses **[CapyLab](https://github.com/capyriver/CapyLab)**. It searches the web, opens pages and clicks or types in your own Chrome, Edge or Brave.
+When the model needs the internet, CapyChat uses **[CapyLab](https://github.com/capyriver/CapyLab)**. It searches the web, opens pages and clicks or types in your own Chrome, Edge or Brave.
 
 <a id="features"></a>
 
@@ -82,7 +82,7 @@ When the model needs the internet, CapyChat.ai uses **[CapyLab](https://github.c
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> Quick start
 
-1. Download **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)** (117 MiB).
+1. Download **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)** (117 MiB).
 2. Extract the **whole** folder and run `CapyChatAI.exe`. Keep the `runtime` folder next to it.
 3. Click the model name at the top → **All models…** → download one. **CapyRiver Core 2B** is a good first choice for most PCs.
 4. Type your question. That's it.
@@ -103,7 +103,7 @@ Open **CapyBrowser** in the sidebar. The window guides you through three steps:
 | Step | What happens |
 |---|---|
 | **1. Install** | For a manual install, use the [CapyLab quick start](https://github.com/capyriver/CapyLab#quick-start). The old web installer is no longer available. |
-| **2. Connect** | CapyChat.ai starts the `capybrowser` MCP server and gives its tools to the model. |
+| **2. Connect** | CapyChat starts the `capybrowser` MCP server and gives its tools to the model. |
 | **3. Ask** | Turn on **Agent** under the input box and write normally. The model calls `web_search` → `open_url` → `click` / `type_text` in your browser. |
 
 Mail, GitHub, files and any other MCP server go into `capy.yaml`. The model finds them with `find_tools` and runs them with `call_tool`. Passwords and confirmation codes are always typed by you.
@@ -143,7 +143,7 @@ Yes, after a model is downloaded. Only optional features (CapyBrowser, MCP servi
 
 <details><summary><b>Was this called NORA?</b></summary>
 
-Yes. CapyChat.ai 2.0.0 is the first release under the new name; the last NORA build was 4.0.2. Old builds are kept in the releases as “legacy”.
+Yes. CapyChat 2.0.0 is the first release under the new name; the last NORA build was 4.0.2. Old builds are kept in the releases as “legacy”.
 </details>
 
 ### <img src="assets/icons/capy-terminal.svg" width="40" height="40" alt="" align="absmiddle" /> Build from source
@@ -166,7 +166,7 @@ Third-party notices are in [THIRD-PARTY.txt](THIRD-PARTY.txt), [THIRD-PARTY-MCP.
 
 ### <img src="assets/icons/capy-rocket.svg" width="28" height="28" alt="" align="absmiddle" /> Три первых сценария
 
-**Что это:** CapyChat.ai даёт интерфейс чата, а на вопросы отвечает выбранная модель. Начни с обычной текстовой задачи, прежде чем подключать инструменты.
+**Что это:** CapyChat даёт интерфейс чата, а на вопросы отвечает выбранная модель. Начни с обычной текстовой задачи, прежде чем подключать инструменты.
 
 **Быстрый старт:** Скачай Core 2B и попроси превратить короткую заметку в три пункта. После загрузки модели это можно сделать офлайн.
 
@@ -174,13 +174,13 @@ Third-party notices are in [THIRD-PARTY.txt](THIRD-PARTY.txt), [THIRD-PARTY-MCP.
 
 **Что важно:** Пустое окно? Проверь WebView2. Не найден движок? Распакуй ZIP целиком вместе с `runtime`. Не загружается модель? Проверь место на диске и попробуй Core 2B или совместимую GGUF-модель на CPU. Для Core 4B нужна совместимая NVIDIA.
 
-<p align="center"><img src="assets/screens/chat-ru-dark.png" width="100%" alt="CapyChat.ai на русском, тёмная тема: чат с ответом на Python, блоком кода, таблицей и файлом" /></p>
+<p align="center"><img src="assets/screens/chat-ru-dark.png" width="100%" alt="CapyChat на русском, тёмная тема: чат с ответом на Python, блоком кода, таблицей и файлом" /></p>
 
 ### <img src="assets/icons/capy-window.svg" width="40" height="40" alt="" align="absmiddle" /> Что это?
 
-CapyChat.ai — чат с ИИ для Windows. Вы выбираете модель, она скачивается один раз и дальше отвечает прямо на вашем компьютере. Без аккаунта и платных API. Интерфейс устроен привычно, как в популярных ИИ-чатах: история слева, переписка по центру, одно поле ввода внизу.
+CapyChat — чат с ИИ для Windows. Вы выбираете модель, она скачивается один раз и дальше отвечает прямо на вашем компьютере. Без аккаунта и платных API. Интерфейс устроен привычно, как в популярных ИИ-чатах: история слева, переписка по центру, одно поле ввода внизу.
 
-Когда модели нужен интернет, CapyChat.ai использует **[CapyLab](https://github.com/capyriver/CapyLab)**. Он ищет в сети, открывает страницы, нажимает кнопки и вводит текст в вашем Chrome, Edge или Brave.
+Когда модели нужен интернет, CapyChat использует **[CapyLab](https://github.com/capyriver/CapyLab)**. Он ищет в сети, открывает страницы, нажимает кнопки и вводит текст в вашем Chrome, Edge или Brave.
 
 ### <img src="assets/icons/capy-bolt.svg" width="40" height="40" alt="" align="absmiddle" /> Возможности
 
@@ -197,7 +197,7 @@ CapyChat.ai — чат с ИИ для Windows. Вы выбираете моде�
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> Быстрый старт
 
-1. Скачайте **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)** (117 МиБ).
+1. Скачайте **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)** (117 МиБ).
 2. Распакуйте папку **целиком** и запустите `CapyChatAI.exe`. Папка `runtime` должна лежать рядом.
 3. Нажмите на название модели вверху → **Все модели…** → скачайте одну. Для большинства ПК подойдёт **CapyRiver Core 2B**.
 4. Напишите вопрос. Готово.
@@ -216,7 +216,7 @@ Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
 | Шаг | Что происходит |
 |---|---|
 | **1. Установка** | Для ручной установки используй [инструкцию CapyLab](https://github.com/capyriver/CapyLab#quick-start). Старый веб-установщик больше недоступен. |
-| **2. Подключение** | CapyChat.ai запускает MCP-сервер `capybrowser` и передаёт модели его инструменты. |
+| **2. Подключение** | CapyChat запускает MCP-сервер `capybrowser` и передаёт модели его инструменты. |
 | **3. Вопрос** | Включите **Агент** под полем ввода и пишите как обычно. Модель сама вызывает `web_search` → `open_url` → `click` / `type_text` в вашем браузере. |
 
 Почту, GitHub, файлы и любые другие MCP-серверы добавьте в `capy.yaml`. Модель найдёт их через `find_tools` и вызовет через `call_tool`. Пароли и коды подтверждения всегда вводите вы.
@@ -252,7 +252,7 @@ Windows 10 или 11 (x64), Microsoft Edge WebView2 (в Windows 11 уже ест
 
 <details><summary><b>Раньше это называлось NORA?</b></summary>
 
-Да. CapyChat.ai 2.0.0 — первый выпуск под новым именем; последняя сборка NORA — 4.0.2. Старые сборки остались в релизах с пометкой «legacy».
+Да. CapyChat 2.0.0 — первый выпуск под новым именем; последняя сборка NORA — 4.0.2. Старые сборки остались в релизах с пометкой «legacy».
 </details>
 
 ### <img src="assets/icons/capy-terminal.svg" width="40" height="40" alt="" align="absmiddle" /> Сборка из исходников
@@ -275,7 +275,7 @@ build-windows.cmd
 
 ### <img src="assets/icons/capy-rocket.svg" width="28" height="28" alt="" align="absmiddle" /> 先试这三种聊天方式
 
-**用途:** CapyChat.ai 提供桌面聊天界面，回答由你选的模型生成。连接工具前，先做一个纯文本任务。
+**用途:** CapyChat 提供桌面聊天界面，回答由你选的模型生成。连接工具前，先做一个纯文本任务。
 
 **快速开始:** 下载完 Core 2B 后，在离线聊天中请它把一条简短笔记概括为三点。
 
@@ -283,13 +283,13 @@ build-windows.cmd
 
 **注意事项:** 窗口空白时检查 WebView2；找不到引擎时重新解压整个 ZIP，并保留 `runtime`。模型加载失败时请检查磁盘空间，尝试 Core 2B 或使用 CPU 运行兼容的 GGUF。Core 4B 需要兼容的 NVIDIA 硬件。
 
-<p align="center"><img src="assets/screens/chat-zh-light.png" width="100%" alt="CapyChat.ai 中文界面，浅色主题：包含 Python 回答、代码块、表格和文件的聊天" /></p>
+<p align="center"><img src="assets/screens/chat-zh-light.png" width="100%" alt="CapyChat 中文界面，浅色主题：包含 Python 回答、代码块、表格和文件的聊天" /></p>
 
 ### <img src="assets/icons/capy-window.svg" width="40" height="40" alt="" align="absmiddle" /> 这是什么？
 
-CapyChat.ai 是一款 Windows 桌面 AI 聊天应用。选择一个模型，下载一次，之后就在你自己的电脑上回答。无需账户，也无需付费 API。界面布局和常见的 AI 聊天一样：左侧是历史记录，中间是对话，底部是输入框。
+CapyChat 是一款 Windows 桌面 AI 聊天应用。选择一个模型，下载一次，之后就在你自己的电脑上回答。无需账户，也无需付费 API。界面布局和常见的 AI 聊天一样：左侧是历史记录，中间是对话，底部是输入框。
 
-当模型需要联网时，CapyChat.ai 使用 **[CapyLab](https://github.com/capyriver/CapyLab)**：在你自己的 Chrome、Edge 或 Brave 中搜索网页、打开页面、点击和输入。
+当模型需要联网时，CapyChat 使用 **[CapyLab](https://github.com/capyriver/CapyLab)**：在你自己的 Chrome、Edge 或 Brave 中搜索网页、打开页面、点击和输入。
 
 ### <img src="assets/icons/capy-bolt.svg" width="40" height="40" alt="" align="absmiddle" /> 功能
 
@@ -306,7 +306,7 @@ CapyChat.ai 是一款 Windows 桌面 AI 聊天应用。选择一个模型，下�
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> 快速开始
 
-1. 下载 **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)**（117 MiB）。
+1. 下载 **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)**（117 MiB）。
 2. 解压**整个**文件夹，运行 `CapyChatAI.exe`。`runtime` 文件夹需保留在旁边。
 3. 点击顶部的模型名称 → **全部模型…** → 下载一个。大多数电脑推荐 **CapyRiver Core 2B**。
 4. 输入问题即可。
@@ -325,7 +325,7 @@ Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
 | 步骤 | 说明 |
 |---|---|
 | **1. 安装** | 手动安装请参阅 [CapyLab 快速入门](https://github.com/capyriver/CapyLab#quick-start)。旧的在线安装程序已停用。 |
-| **2. 连接** | CapyChat.ai 启动 `capybrowser` MCP 服务器，并把它的工具交给模型。 |
+| **2. 连接** | CapyChat 启动 `capybrowser` MCP 服务器，并把它的工具交给模型。 |
 | **3. 提问** | 打开输入框下方的**智能体**，像平常一样提问。模型会在你的浏览器中调用 `web_search` → `open_url` → `click` / `type_text`。 |
 
 邮件、GitHub、文件和其他 MCP 服务器写入 `capy.yaml`。模型通过 `find_tools` 找到它们，并用 `call_tool` 调用。密码和验证码始终由你自己输入。
@@ -361,7 +361,7 @@ Windows 10 或 11（x64）、Microsoft Edge WebView2 运行时（Windows 11 已�
 
 <details><summary><b>它以前叫 NORA 吗？</b></summary>
 
-是的。CapyChat.ai 2.0.0 是改名后的第一个版本；NORA 的最后一个版本是 4.0.2。旧版本以“legacy”名称保留在发布页中。
+是的。CapyChat 2.0.0 是改名后的第一个版本；NORA 的最后一个版本是 4.0.2。旧版本以“legacy”名称保留在发布页中。
 </details>
 
 ### <img src="assets/icons/capy-terminal.svg" width="40" height="40" alt="" align="absmiddle" /> 从源码构建
@@ -384,7 +384,7 @@ build-windows.cmd
 
 ### <img src="assets/icons/capy-rocket.svg" width="28" height="28" alt="" align="absmiddle" /> Алғашқы үш мысал
 
-**Не істейді:** CapyChat.ai чат интерфейсін береді, ал сұраққа таңдаған модель жауап береді. Құралдарды қоспас бұрын мәтіндік тапсырмадан бастаңыз.
+**Не істейді:** CapyChat чат интерфейсін береді, ал сұраққа таңдаған модель жауап береді. Құралдарды қоспас бұрын мәтіндік тапсырмадан бастаңыз.
 
 **Жылдам бастау:** Core 2B толық жүктелген соң, қысқа жазбаны үш тармаққа қысқартуды сұраңыз. Оны офлайн жасауға болады.
 
@@ -392,13 +392,13 @@ build-windows.cmd
 
 **Ескеріңіз:** Терезе бос болса, WebView2-ні тексеріңіз. Қозғалтқыш табылмаса, ZIP-ті `runtime` бумасымен бірге ашыңыз. Модель жүктелмесе, диск орнын тексеріп, Core 2B не CPU-да үйлесімді GGUF қолданып көріңіз. Core 4B-ға үйлесімді NVIDIA қажет.
 
-<p align="center"><img src="assets/screens/home-kk-light.png" width="100%" alt="CapyChat.ai қазақ тілінде, ашық тақырып: «Немен көмектесе аламын?» бастапқы экраны" /></p>
+<p align="center"><img src="assets/screens/home-kk-light.png" width="100%" alt="CapyChat қазақ тілінде, ашық тақырып: «Немен көмектесе аламын?» бастапқы экраны" /></p>
 
 ### <img src="assets/icons/capy-window.svg" width="40" height="40" alt="" align="absmiddle" /> Бұл не?
 
-CapyChat.ai — Windows-қа арналған ИИ чаты. Модельді таңдайсыз, ол бір рет жүктеледі, содан кейін тікелей сіздің компьютеріңізде жауап береді. Аккаунт та, ақылы API да керек емес. Интерфейс танымал ИИ чаттарындағыдай: сол жақта тарих, ортада хат алмасу, төменде бір енгізу өрісі.
+CapyChat — Windows-қа арналған ИИ чаты. Модельді таңдайсыз, ол бір рет жүктеледі, содан кейін тікелей сіздің компьютеріңізде жауап береді. Аккаунт та, ақылы API да керек емес. Интерфейс танымал ИИ чаттарындағыдай: сол жақта тарих, ортада хат алмасу, төменде бір енгізу өрісі.
 
-Модельге интернет қажет болғанда CapyChat.ai **[CapyLab](https://github.com/capyriver/CapyLab)** қолданады. Ол сіздің Chrome, Edge немесе Brave браузеріңізде іздейді, беттерді ашады, түймелерді басады және мәтін енгізеді.
+Модельге интернет қажет болғанда CapyChat **[CapyLab](https://github.com/capyriver/CapyLab)** қолданады. Ол сіздің Chrome, Edge немесе Brave браузеріңізде іздейді, беттерді ашады, түймелерді басады және мәтін енгізеді.
 
 ### <img src="assets/icons/capy-bolt.svg" width="40" height="40" alt="" align="absmiddle" /> Мүмкіндіктер
 
@@ -415,7 +415,7 @@ CapyChat.ai — Windows-қа арналған ИИ чаты. Модельді т
 
 ### <img src="assets/icons/capy-rocket.svg" width="40" height="40" alt="" align="absmiddle" /> Жылдам бастау
 
-1. **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat.ai/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)** жүктеңіз (117 МиБ).
+1. **[CapyChat.ai-2.0.4-win-x64-portable.zip](https://github.com/capyriver/CapyChat/releases/download/v2.0.4/CapyChat.ai-2.0.4-win-x64-portable.zip)** жүктеңіз (117 МиБ).
 2. Қалтаны **толығымен** шығарып, `CapyChatAI.exe` іске қосыңыз. `runtime` қалтасы жанында тұруы керек.
 3. Жоғарыдағы модель атауын басыңыз → **Барлық модельдер…** → біреуін жүктеңіз. Көп компьютерге **CapyRiver Core 2B** жарайды.
 4. Сұрағыңызды жазыңыз. Болды.
@@ -434,7 +434,7 @@ Get-FileHash .\CapyChat.ai-2.0.4-win-x64-portable.zip -Algorithm SHA256
 | Қадам | Не болады |
 |---|---|
 | **1. Орнату** | Қолмен орнату үшін [CapyLab нұсқаулығын](https://github.com/capyriver/CapyLab#quick-start) қараңыз. Ескі веб-орнатқыш енді қолжетімді емес. |
-| **2. Қосу** | CapyChat.ai `capybrowser` MCP-серверін іске қосып, оның құралдарын модельге береді. |
+| **2. Қосу** | CapyChat `capybrowser` MCP-серверін іске қосып, оның құралдарын модельге береді. |
 | **3. Сұрау** | Енгізу өрісінің астындағы **Агент** қосып, әдеттегідей жазыңыз. Модель браузеріңізде `web_search` → `open_url` → `click` / `type_text` шақырады. |
 
 Поштаны, GitHub-ты, файлдарды және басқа MCP серверлерін `capy.yaml` ішіне қосыңыз. Модель оларды `find_tools` арқылы тауып, `call_tool` арқылы шақырады. Құпиясөздер мен растау кодтарын әрқашан өзіңіз енгізесіз.
@@ -470,7 +470,7 @@ Windows 10 немесе 11 (x64), Microsoft Edge WebView2 (Windows 11-де ба�
 
 <details><summary><b>Бұрын бұл NORA деп аталды ма?</b></summary>
 
-Иә. CapyChat.ai 2.0.0 — жаңа атаумен шыққан алғашқы нұсқа; NORA-ның соңғы нұсқасы — 4.0.2. Ескі нұсқалар шығарылымдарда «legacy» белгісімен қалды.
+Иә. CapyChat 2.0.0 — жаңа атаумен шыққан алғашқы нұсқа; NORA-ның соңғы нұсқасы — 4.0.2. Ескі нұсқалар шығарылымдарда «legacy» белгісімен қалды.
 </details>
 
 ### <img src="assets/icons/capy-terminal.svg" width="40" height="40" alt="" align="absmiddle" /> Бастапқы кодтан жинау
