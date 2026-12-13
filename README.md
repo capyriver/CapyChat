@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner-classic-chat.svg" width="100%" alt="CapyChat: local AI chat for Windows" />
+  <img src="https://raw.githubusercontent.com/capyriver/Capy/main/assets/capy.gif" width="100%" alt="Capy — animated capybara at sunset" />
 </p>
 
 <p align="center">
